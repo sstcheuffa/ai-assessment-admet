@@ -31,9 +31,9 @@ is allowed to vary, because TDC holds the test set fixed across all five seeds. 
 is not the uncertainty on the number.
 
 The full write-up, with the per-dataset tables and the reasoning behind each
-finding, is in **[`docs/CASE_STUDY.md`](docs/CASE_STUDY.md)**, and as a published
-page at <https://claude.ai/artifact/9nLQ8MLxxPpuRGRD9QkX6L> (the same text, built
-from `docs/case-study.html`).
+finding, is in **[`docs/CASE_STUDY.md`](docs/CASE_STUDY.md)**, and reads as a page
+at **<https://sstcheuffa.github.io/ai-assessment-admet/>** (the same text, served
+from `docs/index.html`).
 
 **Nothing here is a compliance claim.** This is an engineering assessment. It does
 not state, imply or assess whether any artefact meets GxP, 21 CFR Part 11, EMA or

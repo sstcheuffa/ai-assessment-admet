@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assessing an ADMET model</title>
-<meta name="claude:search" content="An independent reproducibility and operations assessment of the open-source ADMET-AI v2 molecular property prediction model, written as a long technical report. It covers six findings on published accuracy figures, dataset leakage and label noise, container reproducibility, scaffold versus random splits across 160 retrained models, applicability-domain monitoring, and prediction audit trails. Reads like a lab or engineering review with data tables, code snippets and citations.">
+<meta name="description" content="An independent reproducibility and operations assessment of the open-source ADMET-AI v2 molecular property prediction model, written as a long technical report. It covers six findings on published accuracy figures, dataset leakage and label noise, container reproducibility, scaffold versus random splits across 160 retrained models, applicability-domain monitoring, and prediction audit trails. Reads like a lab or engineering review with data tables, code snippets and citations.">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Layout: single measured column of running text, with full-bleed data tables
@@ -729,7 +729,7 @@ split_args.add_argument(
 
 <footer>
   <h2>Reproducing this</h2>
-  <p>Every figure in this report maps to a committed file under <code>results/</code> in the accompanying repository: <code>shipped_model_eval.json</code> (finding 1), <code>leakage/</code> and <code>label_noise.json</code> (finding 2), <code>determinism_host.json</code> and <code>determinism_container.json</code> (finding 3), <code>panel_results.json</code> (finding 4), <code>monitoring_demo.json</code> and <code>domain_breakdown.json</code> (finding 5), and <code>audit/*.jsonl</code> (finding 6). The pipelines that produced them are numbered in execution order, the container is built from a two-stage <code>Dockerfile</code>, and the operational layer carries 36 tests.</p>
+  <p>Every figure in this report maps to a committed file under <code>results/</code> in the accompanying repository: <code>shipped_model_eval.json</code> (finding 1), <code>leakage/</code> and <code>label_noise.json</code> (finding 2), <code>determinism_host.json</code> and <code>determinism_container.json</code> (finding 3), <code>panel_results.json</code> (finding 4), <code>monitoring_demo.json</code> and <code>domain_breakdown.json</code> (finding 5), and <code>audit/*.jsonl</code> (finding 6). The pipelines that produced them are numbered in execution order, the container is built from a two-stage <code>Dockerfile</code>, and the operational layer carries 36 tests. The repository, with per-finding reproduction commands, is at <a href="https://github.com/sstcheuffa/ai-assessment-admet">github.com/sstcheuffa/ai-assessment-admet</a>.</p>
 
   <h2>Sources</h2>
   <ul>
