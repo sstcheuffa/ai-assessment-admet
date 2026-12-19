@@ -35,6 +35,11 @@ finding, is in **[`docs/CASE_STUDY.md`](docs/CASE_STUDY.md)**, and reads as a pa
 at **<https://sstcheuffa.github.io/ai-assessment-admet/>** (the same text, served
 from `docs/index.html`).
 
+A one-page question sheet drawn from these findings, for lab scientists evaluating
+any in silico ADMET vendor, is at
+**<https://sstcheuffa.github.io/ai-assessment-admet/vendor-questions.html>**
+(`docs/vendor-questions.html`, prints on one A4 or Letter page).
+
 **Nothing here is a compliance claim.** This is an engineering assessment. It does
 not state, imply or assess whether any artefact meets GxP, 21 CFR Part 11, EMA or
 ICH expectations, and it is not a legal opinion. Where a regulatory question is

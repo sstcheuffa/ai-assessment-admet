@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight questions for an ADMET prediction vendor</title>
+<meta name="claude:search" content="A one-page question sheet for lab scientists evaluating a vendor's in silico ADMET or molecular property prediction tool. Eight plain-language questions, each with what a good answer sounds like, what answer should concern you, and the published finding behind it. Printable, set like a lab handout or checklist.">
+<meta name="description" content="Eight questions a bench scientist or lab head should ask any vendor of an in silico ADMET or molecular property prediction tool, with good and worrying answers and the evidence behind each.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#fbfaf7,#12161b);
+  --ink:light-dark(#16202b,#e7e4dc);
+  --soft:light-dark(#46586b,#a3aab4);
+  --rule:light-dark(#d9d5cc,#2c343d);
+  --accent:light-dark(#0f6b6b,#4fc3bd);
+  --warn:light-dark(#9a5212,#e3a765);
+  --panel:light-dark(#f3f1ea,#1a2026);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 20px 56px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 40px;align-items:end}
+h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.05;letter-spacing:-.01em;margin:0}
+.lede{margin:0;color:var(--soft);font-size:15.5px}
+.lede b{color:var(--ink);font-weight:600}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;counter-reset:q}
+li{counter-increment:q;border-top:1px solid var(--rule);padding-top:12px;break-inside:avoid}
+h2{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:1.22rem;line-height:1.2;margin:0 0 8px;display:flex;gap:10px}
+h2::before{content:counter(q);color:var(--accent);flex:none}
+p{margin:0 0 5px;font-size:15px}
+p span{font-weight:600}
+.good span{color:var(--accent)}
+.bad span{color:var(--warn)}
+.why{color:var(--soft);font-size:13.5px}
+.why span{color:var(--ink);font-weight:500}
+footer{margin-top:28px;border-top:2px solid var(--ink);padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px;font-size:13px;color:var(--soft)}
+footer p{font-size:13px;margin:0 0 4px}
+footer strong{color:var(--ink);font-weight:600}
+a{color:var(--accent)}
+@media(max-width:760px){
+  header,footer{grid-template-columns:minmax(0,1fr)}
+  ol{grid-template-columns:minmax(0,1fr)}
+}
+@page{size:auto;margin:9mm 11mm}
+@media print{
+  :root,:root[data-theme=dark]{color-scheme:light}
+  body{font-size:9pt;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  header{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding-bottom:7pt;margin-bottom:9pt;gap:4pt 22pt}
+  h1{font-size:20pt}
+  .lede{font-size:8.4pt;line-height:1.35}
+  ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:6pt 18pt}
+  li{padding-top:5pt}
+  h2{font-size:10.3pt;margin-bottom:3pt;gap:6pt}
+  p{font-size:7.9pt;line-height:1.32;margin-bottom:2.5pt}
+  .why{font-size:7.3pt}
+  footer{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:7pt;padding-top:5pt;gap:2pt 18pt}
+  footer p{font-size:7.2pt;line-height:1.3;margin:0 0 1.5pt}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Eight questions to ask before you rely on an in silico ADMET prediction</h1>
+  <p class="lede">For anyone evaluating a vendor's property prediction tool, commercial or open source. <b>Each question comes from a problem that has actually been found in a published model or benchmark.</b> A vendor who can answer all eight plainly has done the work. One who cannot is asking you to do it after you have bought.</p>
+</header>
+
+<ol>
+  <li>
+    <h2>Which molecules was the headline accuracy measured on, and could they or close analogues have been in training?</h2>
+    <p class="good"><span>A good answer:</span> a named test set split by scaffold or by date, never used for training, tuning or pretraining, and published so you can check it.</p>
+    <p class="bad"><span>Be concerned by:</span> a random split or "cross-validation on our data". Near-twins of the test molecules then sit in training, so the figure describes chemistry the model has effectively seen, not your next series.</p>
+    <p class="why"><span>Behind this:</span> ADMET-AI's shipped accuracy comes from a random split. Re-checked on the standard benchmark test set it looked even better (Caco-2 R² 0.85 against 0.71), only because those molecules were in training. Receptor.AI found test molecules leaking into the tuning sets of top-ranked models; once corrected, one fell from 2nd to 8th.</p>
+  </li>
+  <li>
+    <h2>What does the "±" on your accuracy figure actually cover?</h2>
+    <p class="good"><span>A good answer:</span> it comes from varying which molecules are in the test set, by resampling or several independent splits, and they can say what was held fixed.</p>
+    <p class="bad"><span>Be concerned by:</span> "five training runs with different random starting points" on one fixed test set. That shows how stable training is, not how the number would hold up on different molecules.</p>
+    <p class="why"><span>Behind this:</span> on the standard public ADMET benchmark (TDC) the test set is identical across runs, and the quoted ± is about 5 times smaller than the spread seen when the test molecules are allowed to vary.</p>
+  </li>
+  <li>
+    <h2>Is the model I would install the exact model behind your published numbers?</h2>
+    <p class="good"><span>A good answer:</span> a version number or file fingerprint tied to every accuracy figure, and a record of what changed and what was re-tested at each release.</p>
+    <p class="bad"><span>Be concerned by:</span> "the paper describes our method". A retrained model is a different model, and its predictions can change while the name stays the same.</p>
+    <p class="why"><span>Behind this:</span> the ADMET-AI paper and public web server describe version 1. The installable package is version 2, retrained from scratch, and its own documentation says predictions will not match.</p>
+  </li>
+  <li>
+    <h2>How consistent is the measured data behind this endpoint, and what is the best accuracy it allows?</h2>
+    <p class="good"><span>A good answer:</span> they have looked for repeat measurements of the same compound, can say how far they disagree, and can state the ceiling that puts on any model.</p>
+    <p class="bad"><span>Be concerned by:</span> no view of assay reproducibility at all, or a claimed accuracy better than the assay agrees with itself.</p>
+    <p class="why"><span>Behind this:</span> in the public plasma protein binding set (PPBR_AZ), 64% of test rows are repeats of the same molecule and every repeat group disagrees, by up to 63 percentage points, capping R² near 0.91 for any model. Schuh, Daniluk and Sieber found conflicting labels and train/test overlap across widely used benchmarks.</p>
+  </li>
+  <li>
+    <h2>Will the tool tell me when a molecule is outside what it was trained on, and how does it decide?</h2>
+    <p class="good"><span>A good answer:</span> a flag on each molecule that checks both structural similarity to the training set and whether properties such as size, charge and lipophilicity fall inside its range, with limits set from the training data.</p>
+    <p class="bad"><span>Be concerned by:</span> no flag, or similarity alone. A molecule built from familiar fragments can still be far outside anything the model learned from.</p>
+    <p class="why"><span>Behind this:</span> of 120 short peptides run through ADMET-AI, none was flagged by structural similarity; 112 were caught on property ranges. The model returned plausible-looking numbers for all 120.</p>
+  </li>
+  <li>
+    <h2>What happens to molecules it cannot handle, such as salts, metal complexes or mixtures?</h2>
+    <p class="good"><span>A good answer:</span> structures are standardised (desalted, neutralised) by documented rules, and anything still refused comes back with a stated reason.</p>
+    <p class="bad"><span>Be concerned by:</span> blanks with no message. A missing value in a spreadsheet can quietly become a zero or drop out of an average.</p>
+    <p class="why"><span>Behind this:</span> in a sample of 1,000 approved drugs, 126 (13%) needed standardising before they could be scored, mostly salts and metal-containing drugs. ADMET-AI drops molecules it cannot process without raising an error.</p>
+  </li>
+  <li>
+    <h2>Beyond benchmark rankings, what shows it works on chemistry like ours?</h2>
+    <p class="good"><span>A good answer:</span> results on independent data the developers never touched, and willingness to run a blind test on compounds you have measured.</p>
+    <p class="bad"><span>Be concerned by:</span> "we are top of the leaderboard". A leaderboard place can be reached by tuning to the test set.</p>
+    <p class="why"><span>Behind this:</span> Receptor.AI deliberately overfitted models and placed them in the top three on 10 of 22 benchmark endpoints, against 2 of 22 for honestly built ones. Of the 10 top-ranked models they audited, 3 passed every check.</p>
+  </li>
+  <li>
+    <h2>If QA or a regulator asks about one prediction a year from now, what can you produce?</h2>
+    <p class="good"><span>A good answer:</span> a record per prediction of input, model, software and data versions, plus who ran it as an authenticated person, change control, and validation for the stated intended use.</p>
+    <p class="bad"><span>Be concerned by:</span> "we log everything". A log can show where a number came from without showing that the process producing it was under control.</p>
+    <p class="why"><span>Behind this:</span> even the full tamper-evident trail built for the ADMET-AI assessment records a computer account, not a signed-in person, uses an unverified clock, and is tested rather than validated.</p>
+  </li>
+</ol>
+
+<footer>
+  <div>
+    <p><strong>Serge Tcheuffa, Tcheuffa Assurance</strong></p>
+    <p>Independent assessment of AI models used in regulated pharma decisions. Free to share unchanged.</p>
+  </div>
+  <div>
+    <p>ADMET-AI findings: <em>What a reproducibility and operations review of an ADMET model actually finds</em>, Dec 2026, <a href="https://sstcheuffa.github.io/ai-assessment-admet/">sstcheuffa.github.io/ai-assessment-admet</a></p>
+    <p>Koleiev et al. (Receptor.AI), J. Chem. Inf. Model. 2026, 66, 8045. <a href="https://doi.org/10.1021/acs.jcim.6c00819">doi:10.1021/acs.jcim.6c00819</a></p>
+    <p>Schuh, Daniluk and Sieber, Chem. Sci. 2026, 17, 17455.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>
