@@ -1,0 +1,58 @@
+{
+  "thresholds": {
+    "similarity_threshold": 0.32960712909698486,
+    "mahalanobis_threshold": 4.057064860389188,
+    "flag_percentile": 5.0,
+    "k": 5
+  },
+  "batches": {
+    "drugbank": {
+      "n_released_with_a_domain_score": 874,
+      "n_in_domain": 743,
+      "flagged_by_similarity_only": 52,
+      "flagged_by_descriptor_distance_only": 72,
+      "flagged_by_both": 7,
+      "knn_similarity": {
+        "median": 0.7077,
+        "min": 0.0865,
+        "max": 1.0
+      },
+      "mahalanobis": {
+        "median": 2.218,
+        "max": 26.95
+      }
+    },
+    "malformed": {
+      "n_released_with_a_domain_score": 3,
+      "n_in_domain": 3,
+      "flagged_by_similarity_only": 0,
+      "flagged_by_descriptor_distance_only": 0,
+      "flagged_by_both": 0,
+      "knn_similarity": {
+        "median": 0.6105,
+        "min": 0.5333,
+        "max": 0.7451
+      },
+      "mahalanobis": {
+        "median": 2.446,
+        "max": 3.963
+      }
+    },
+    "peptides": {
+      "n_released_with_a_domain_score": 120,
+      "n_in_domain": 8,
+      "flagged_by_similarity_only": 0,
+      "flagged_by_descriptor_distance_only": 112,
+      "flagged_by_both": 0,
+      "knn_similarity": {
+        "median": 0.4791,
+        "min": 0.3343,
+        "max": 0.6773
+      },
+      "mahalanobis": {
+        "median": 8.917,
+        "max": 18.393
+      }
+    }
+  }
+}

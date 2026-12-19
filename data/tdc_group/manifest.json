@@ -1,0 +1,1147 @@
+{
+  "datasets": {
+    "ames": {
+      "n_test": 1457,
+      "n_total": 7278,
+      "n_train_val": 5821,
+      "n_unique_smiles": 7255,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "bbb_martins": {
+      "n_test": 406,
+      "n_total": 2030,
+      "n_train_val": 1624,
+      "n_unique_smiles": 1975,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "bioavailability_ma": {
+      "n_test": 128,
+      "n_total": 640,
+      "n_train_val": 512,
+      "n_unique_smiles": 640,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "caco2_wang": {
+      "n_test": 182,
+      "n_total": 910,
+      "n_train_val": 728,
+      "n_unique_smiles": 906,
+      "y_max": -3.51,
+      "y_min": -7.7600002
+    },
+    "clearance_hepatocyte_az": {
+      "n_test": 243,
+      "n_total": 1213,
+      "n_train_val": 970,
+      "n_unique_smiles": 1020,
+      "y_max": 150.0,
+      "y_min": 3.0
+    },
+    "clearance_microsome_az": {
+      "n_test": 221,
+      "n_total": 1102,
+      "n_train_val": 881,
+      "n_unique_smiles": 1102,
+      "y_max": 150.0,
+      "y_min": 3.0
+    },
+    "cyp2c9_substrate_carbonmangels": {
+      "n_test": 135,
+      "n_total": 669,
+      "n_train_val": 534,
+      "n_unique_smiles": 666,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "cyp2c9_veith": {
+      "n_test": 2419,
+      "n_total": 12092,
+      "n_train_val": 9673,
+      "n_unique_smiles": 12092,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "cyp2d6_substrate_carbonmangels": {
+      "n_test": 135,
+      "n_total": 667,
+      "n_train_val": 532,
+      "n_unique_smiles": 664,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "cyp2d6_veith": {
+      "n_test": 2626,
+      "n_total": 13130,
+      "n_train_val": 10504,
+      "n_unique_smiles": 13130,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "cyp3a4_substrate_carbonmangels": {
+      "n_test": 135,
+      "n_total": 670,
+      "n_train_val": 535,
+      "n_unique_smiles": 667,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "cyp3a4_veith": {
+      "n_test": 2467,
+      "n_total": 12328,
+      "n_train_val": 9861,
+      "n_unique_smiles": 12328,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "dili": {
+      "n_test": 96,
+      "n_total": 475,
+      "n_train_val": 379,
+      "n_unique_smiles": 475,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "half_life_obach": {
+      "n_test": 135,
+      "n_total": 667,
+      "n_train_val": 532,
+      "n_unique_smiles": 665,
+      "y_max": 1200.0,
+      "y_min": 0.065
+    },
+    "herg": {
+      "n_test": 132,
+      "n_total": 655,
+      "n_train_val": 523,
+      "n_unique_smiles": 648,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "hia_hou": {
+      "n_test": 117,
+      "n_total": 578,
+      "n_train_val": 461,
+      "n_unique_smiles": 578,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "ld50_zhu": {
+      "n_test": 1478,
+      "n_total": 7385,
+      "n_train_val": 5907,
+      "n_unique_smiles": 7342,
+      "y_max": 10.207,
+      "y_min": -0.34299999999999997
+    },
+    "lipophilicity_astrazeneca": {
+      "n_test": 840,
+      "n_total": 4200,
+      "n_train_val": 3360,
+      "n_unique_smiles": 4200,
+      "y_max": 4.5,
+      "y_min": -1.5
+    },
+    "pgp_broccatelli": {
+      "n_test": 245,
+      "n_total": 1218,
+      "n_train_val": 973,
+      "n_unique_smiles": 1212,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "ppbr_az": {
+      "n_test": 559,
+      "n_total": 2790,
+      "n_train_val": 2231,
+      "n_unique_smiles": 1797,
+      "y_max": 99.95,
+      "y_min": 10.09
+    },
+    "solubility_aqsoldb": {
+      "n_test": 1997,
+      "n_total": 9982,
+      "n_train_val": 7985,
+      "n_unique_smiles": 9982,
+      "y_max": 2.1376816201,
+      "y_min": -13.1719
+    },
+    "vdss_lombardo": {
+      "n_test": 226,
+      "n_total": 1130,
+      "n_train_val": 904,
+      "n_unique_smiles": 1111,
+      "y_max": 700.0,
+      "y_min": 0.01
+    }
+  },
+  "files": {
+    "ames/1/data.csv": {
+      "n_test": 1457,
+      "n_train": 5093,
+      "n_val": 728,
+      "rows": 7278,
+      "sha256": "ddbd0ab763fff32a3b762bf88e32dfe363c9828f6b0164af4428f74151501ddc"
+    },
+    "ames/2/data.csv": {
+      "n_test": 1457,
+      "n_train": 4553,
+      "n_val": 1268,
+      "rows": 7278,
+      "sha256": "47a218f5cf9ce8db743cc64cf9475de5274eb2e16a826344a000d0c9ed7c9498"
+    },
+    "ames/3/data.csv": {
+      "n_test": 1457,
+      "n_train": 5093,
+      "n_val": 728,
+      "rows": 7278,
+      "sha256": "2ee6021ce37ab38456a9c5e730a1853d046ca080042553e91f729d20e560148b"
+    },
+    "ames/4/data.csv": {
+      "n_test": 1457,
+      "n_train": 5093,
+      "n_val": 728,
+      "rows": 7278,
+      "sha256": "89b011120608ce11dbdab9a6cf90da7a3b952b05342709946342e425dd2ebb33"
+    },
+    "ames/5/data.csv": {
+      "n_test": 1457,
+      "n_train": 5093,
+      "n_val": 728,
+      "rows": 7278,
+      "sha256": "4893fdd2c76d4fa461f2523562a3c104e4524c98ac6376aa59d72a3f218e745d"
+    },
+    "bbb_martins/1/data.csv": {
+      "n_test": 406,
+      "n_train": 1421,
+      "n_val": 203,
+      "rows": 2030,
+      "sha256": "c27d66c499bed25f52a3705f66f9810c334dc87d3531be9020eaf44e2d211400"
+    },
+    "bbb_martins/2/data.csv": {
+      "n_test": 406,
+      "n_train": 1421,
+      "n_val": 203,
+      "rows": 2030,
+      "sha256": "f133c0b984557e5578c6a24e86687582208bc6ab4a901e395350b2ee8033e60d"
+    },
+    "bbb_martins/3/data.csv": {
+      "n_test": 406,
+      "n_train": 1421,
+      "n_val": 203,
+      "rows": 2030,
+      "sha256": "5bb425ddf9488ea50352b965666c8f3aa7d1ab92c596eb71c8cff35db3c394bd"
+    },
+    "bbb_martins/4/data.csv": {
+      "n_test": 406,
+      "n_train": 1421,
+      "n_val": 203,
+      "rows": 2030,
+      "sha256": "32a319eddacd46d8b705266b258901b41ea818c999299d010bead90f2d8ed138"
+    },
+    "bbb_martins/5/data.csv": {
+      "n_test": 406,
+      "n_train": 1421,
+      "n_val": 203,
+      "rows": 2030,
+      "sha256": "f150ab22b9656bb6ac980d4d6e046b495820197e5d12415ab30212f718291632"
+    },
+    "bioavailability_ma/1/data.csv": {
+      "n_test": 128,
+      "n_train": 448,
+      "n_val": 64,
+      "rows": 640,
+      "sha256": "b740f3abe50daa345b4140e33dd04a41354eb90f9beef277a101c52c4140052d"
+    },
+    "bioavailability_ma/2/data.csv": {
+      "n_test": 128,
+      "n_train": 448,
+      "n_val": 64,
+      "rows": 640,
+      "sha256": "ef9ab042023ae84fae159125f651a2bb7d0c735ac28b9587036666763993b8c0"
+    },
+    "bioavailability_ma/3/data.csv": {
+      "n_test": 128,
+      "n_train": 448,
+      "n_val": 64,
+      "rows": 640,
+      "sha256": "4548f50f328181066e67b7e6a8c59fb10e063c33b219a410bec76391fc866db9"
+    },
+    "bioavailability_ma/4/data.csv": {
+      "n_test": 128,
+      "n_train": 448,
+      "n_val": 64,
+      "rows": 640,
+      "sha256": "b0b1b2b0f688bb7a49dd81a157bfc710aa56aab67ef423f4ef3a0176d96b5aca"
+    },
+    "bioavailability_ma/5/data.csv": {
+      "n_test": 128,
+      "n_train": 448,
+      "n_val": 64,
+      "rows": 640,
+      "sha256": "dd442313c15cfa69cf74492a614836f14a62e1f5a0ea76774bd33ce4f2665b58"
+    },
+    "caco2_wang/1/data.csv": {
+      "n_test": 182,
+      "n_train": 637,
+      "n_val": 91,
+      "rows": 910,
+      "sha256": "f102b5d12e27ed58032e5ec64f6c31505f0da0f4013476aecf95329a5e02e9cf"
+    },
+    "caco2_wang/2/data.csv": {
+      "n_test": 182,
+      "n_train": 637,
+      "n_val": 91,
+      "rows": 910,
+      "sha256": "3639d21049c6a6a8e104db031e78a41343cf77d5dd55741c5a5cb39e6b37f0b8"
+    },
+    "caco2_wang/3/data.csv": {
+      "n_test": 182,
+      "n_train": 637,
+      "n_val": 91,
+      "rows": 910,
+      "sha256": "414e38571b8cd939b86d9d7a4f702772ace78c3975a1c0c21eaa3e47cff1524c"
+    },
+    "caco2_wang/4/data.csv": {
+      "n_test": 182,
+      "n_train": 637,
+      "n_val": 91,
+      "rows": 910,
+      "sha256": "124088e4c68c3e810d0a1d2cc6e9b0b87ffab217a5aef59f8940d1f1a28b9f99"
+    },
+    "caco2_wang/5/data.csv": {
+      "n_test": 182,
+      "n_train": 637,
+      "n_val": 91,
+      "rows": 910,
+      "sha256": "640e82bb3baf09cd6e2e19c0152ffa755b96c94181b16bc3b9d77d5269d13bb8"
+    },
+    "clearance_hepatocyte_az/1/data.csv": {
+      "n_test": 243,
+      "n_train": 848,
+      "n_val": 122,
+      "rows": 1213,
+      "sha256": "9c2ba407e73f10210a2cbeedf8dbe9f0f272f6e2b3401c12b3d4b81280a8a094"
+    },
+    "clearance_hepatocyte_az/2/data.csv": {
+      "n_test": 243,
+      "n_train": 848,
+      "n_val": 122,
+      "rows": 1213,
+      "sha256": "696d92fa2b1d0eb0742cbffe6d528760276078799d1c26efc523ee67dcff792d"
+    },
+    "clearance_hepatocyte_az/3/data.csv": {
+      "n_test": 243,
+      "n_train": 848,
+      "n_val": 122,
+      "rows": 1213,
+      "sha256": "ff54d3a1f30102d9219c3f84b74f00cd0b105fba3ddecaecc887e2436ea762a0"
+    },
+    "clearance_hepatocyte_az/4/data.csv": {
+      "n_test": 243,
+      "n_train": 848,
+      "n_val": 122,
+      "rows": 1213,
+      "sha256": "59f65943d072f2bd042c69a4d1fedf38f8c22fe94dddfbd38d59f3389e768e24"
+    },
+    "clearance_hepatocyte_az/5/data.csv": {
+      "n_test": 243,
+      "n_train": 848,
+      "n_val": 122,
+      "rows": 1213,
+      "sha256": "c0bceafc8f25e8ff7212407cc9069bd714e9b73266a4fae2fe19aa13a7dafb52"
+    },
+    "clearance_microsome_az/1/data.csv": {
+      "n_test": 221,
+      "n_train": 770,
+      "n_val": 111,
+      "rows": 1102,
+      "sha256": "d2172aed0610e4db273844a3552e65a939a34e7c99714592fa24a60f01a33b4e"
+    },
+    "clearance_microsome_az/2/data.csv": {
+      "n_test": 221,
+      "n_train": 770,
+      "n_val": 111,
+      "rows": 1102,
+      "sha256": "71c00659db0b510f38c5f74164c30baabfa19955b096972e3407f1d9402ad38f"
+    },
+    "clearance_microsome_az/3/data.csv": {
+      "n_test": 221,
+      "n_train": 770,
+      "n_val": 111,
+      "rows": 1102,
+      "sha256": "dc99476a7b2a9b2ee0279d6544d724ea051c1f95fb96e84d81d7d33dd5e88c5b"
+    },
+    "clearance_microsome_az/4/data.csv": {
+      "n_test": 221,
+      "n_train": 770,
+      "n_val": 111,
+      "rows": 1102,
+      "sha256": "9ead6f0a8349db659c54efc7c82ad0b9e598e7f2214235f93e9e38cb6820e10f"
+    },
+    "clearance_microsome_az/5/data.csv": {
+      "n_test": 221,
+      "n_train": 770,
+      "n_val": 111,
+      "rows": 1102,
+      "sha256": "315c8c50fe7b13717f55006da26569b165688a17472a67d022f1b3d236b7d749"
+    },
+    "cyp2c9_substrate_carbonmangels/1/data.csv": {
+      "n_test": 135,
+      "n_train": 467,
+      "n_val": 67,
+      "rows": 669,
+      "sha256": "96b46bc48c538754db979b7fff763e6ad65ba0ce4b08550b09e177488c110c11"
+    },
+    "cyp2c9_substrate_carbonmangels/2/data.csv": {
+      "n_test": 135,
+      "n_train": 467,
+      "n_val": 67,
+      "rows": 669,
+      "sha256": "0fdba2c7ffe6d204f2f8adf92eb8ad4c78a6390ff5321372cbab1747100461dd"
+    },
+    "cyp2c9_substrate_carbonmangels/3/data.csv": {
+      "n_test": 135,
+      "n_train": 467,
+      "n_val": 67,
+      "rows": 669,
+      "sha256": "0e96bfcdd57d2c7e0d2dc8bd676ef1b038f65fe37668fd4faca622a01602525b"
+    },
+    "cyp2c9_substrate_carbonmangels/4/data.csv": {
+      "n_test": 135,
+      "n_train": 467,
+      "n_val": 67,
+      "rows": 669,
+      "sha256": "897281b6c0a0c0a4f3b46fb0faf0ed48b5a343620abb0b7cf86c1066a1b905c3"
+    },
+    "cyp2c9_substrate_carbonmangels/5/data.csv": {
+      "n_test": 135,
+      "n_train": 467,
+      "n_val": 67,
+      "rows": 669,
+      "sha256": "bbca04590bca7c2ec3a3e1bc1b85f13fc2d26bf4120ebbd2d3e489edefe75a0b"
+    },
+    "cyp2c9_veith/1/data.csv": {
+      "n_test": 2419,
+      "n_train": 8463,
+      "n_val": 1210,
+      "rows": 12092,
+      "sha256": "187ab875f872510919dd5849b8f3d935cdfef136b95780e0abfdfd93bc95cdb9"
+    },
+    "cyp2c9_veith/2/data.csv": {
+      "n_test": 2419,
+      "n_train": 8463,
+      "n_val": 1210,
+      "rows": 12092,
+      "sha256": "742987afa2897682a1117f39b57501dd21f8db591abb28ed82839ff4938f6457"
+    },
+    "cyp2c9_veith/3/data.csv": {
+      "n_test": 2419,
+      "n_train": 8463,
+      "n_val": 1210,
+      "rows": 12092,
+      "sha256": "dff92d3cabf4f1a76b22941dd2a903b9793b2cb3e9fbd010e94e637c1d5f9b43"
+    },
+    "cyp2c9_veith/4/data.csv": {
+      "n_test": 2419,
+      "n_train": 8463,
+      "n_val": 1210,
+      "rows": 12092,
+      "sha256": "af689b743f471be613da62ea6a8b6fff56e2fc6794639bcf1c8feeb97e76f51b"
+    },
+    "cyp2c9_veith/5/data.csv": {
+      "n_test": 2419,
+      "n_train": 8463,
+      "n_val": 1210,
+      "rows": 12092,
+      "sha256": "4d6683460a8bbe9d418547288c0d98553f54196ffc14a8bf7137104f12fb089d"
+    },
+    "cyp2d6_substrate_carbonmangels/1/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "f4738f53d5b5d78d74eacd79b04f22d4a9555ef806c5749db1a66b1b726ee556"
+    },
+    "cyp2d6_substrate_carbonmangels/2/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "c0415107782d4a33de15a90fec8690d4d0f85718d5cadfbfeabb6cdcf9dd2276"
+    },
+    "cyp2d6_substrate_carbonmangels/3/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "7ab5fe873f1be55d134f075f32a27117caf84d985d467dffb762528a993c2188"
+    },
+    "cyp2d6_substrate_carbonmangels/4/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "5c5d7400b8e0e88d40745d871f0f48d54dbef735325b407bd778c650e1f28c19"
+    },
+    "cyp2d6_substrate_carbonmangels/5/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "3f08e3b1c9d877ae288829e349482b7670bcede140b19190df550df23a2ad2ef"
+    },
+    "cyp2d6_veith/1/data.csv": {
+      "n_test": 2626,
+      "n_train": 9191,
+      "n_val": 1313,
+      "rows": 13130,
+      "sha256": "26352616b0760ef521a6eb049d296dc5996b7bb511dd44723e5566b2448227d4"
+    },
+    "cyp2d6_veith/2/data.csv": {
+      "n_test": 2626,
+      "n_train": 9191,
+      "n_val": 1313,
+      "rows": 13130,
+      "sha256": "b1b0e2e64c67828e1e9cfaad8d9e1cba35f6b3f194c219f0bd4b793e7593895d"
+    },
+    "cyp2d6_veith/3/data.csv": {
+      "n_test": 2626,
+      "n_train": 9191,
+      "n_val": 1313,
+      "rows": 13130,
+      "sha256": "e0e6b699ab3e2e8f509e3b3578cb12aa18b643c085618bbcd81fbf15a4601c9d"
+    },
+    "cyp2d6_veith/4/data.csv": {
+      "n_test": 2626,
+      "n_train": 9191,
+      "n_val": 1313,
+      "rows": 13130,
+      "sha256": "2e1919f3c3ce1046c093718908800e085ab28923c578752a231cac0a2acd37ee"
+    },
+    "cyp2d6_veith/5/data.csv": {
+      "n_test": 2626,
+      "n_train": 9191,
+      "n_val": 1313,
+      "rows": 13130,
+      "sha256": "35d0fd1b76991e0fb673b88fd743bb36deacda0fcf11c33c4c35bed549d3b2b0"
+    },
+    "cyp3a4_substrate_carbonmangels/1/data.csv": {
+      "n_test": 135,
+      "n_train": 468,
+      "n_val": 67,
+      "rows": 670,
+      "sha256": "64dbcd40630326ffd7c15551614245f71afa91ff0550bae768448817a82194fa"
+    },
+    "cyp3a4_substrate_carbonmangels/2/data.csv": {
+      "n_test": 135,
+      "n_train": 468,
+      "n_val": 67,
+      "rows": 670,
+      "sha256": "227e03754c488a1224749c2c28bf46904195b5909318aaa66909d719550a7b27"
+    },
+    "cyp3a4_substrate_carbonmangels/3/data.csv": {
+      "n_test": 135,
+      "n_train": 468,
+      "n_val": 67,
+      "rows": 670,
+      "sha256": "f63271439f39abebe79ebfc9d70cacb2df21083bf7a3a65e72dd6239018a8bf9"
+    },
+    "cyp3a4_substrate_carbonmangels/4/data.csv": {
+      "n_test": 135,
+      "n_train": 468,
+      "n_val": 67,
+      "rows": 670,
+      "sha256": "93b11a103363f2baaa5bc62d61ad35805bc949f57a7eeb1fb0cc21c74e68b530"
+    },
+    "cyp3a4_substrate_carbonmangels/5/data.csv": {
+      "n_test": 135,
+      "n_train": 468,
+      "n_val": 67,
+      "rows": 670,
+      "sha256": "6c4cb6dc54e213e4fdc934e843d09f2b635ded02e5fadcbab5db007bf4dcb1dc"
+    },
+    "cyp3a4_veith/1/data.csv": {
+      "n_test": 2467,
+      "n_train": 8628,
+      "n_val": 1233,
+      "rows": 12328,
+      "sha256": "8da6c8d8979888529ef3a3f5987b59126c6fa75a886a18e73360a477af5ed415"
+    },
+    "cyp3a4_veith/2/data.csv": {
+      "n_test": 2467,
+      "n_train": 8628,
+      "n_val": 1233,
+      "rows": 12328,
+      "sha256": "be297bbdd1f6a2dc3bbc401dc1bdd0a626c5bf388f1df2efaea178bbe0ece703"
+    },
+    "cyp3a4_veith/3/data.csv": {
+      "n_test": 2467,
+      "n_train": 8628,
+      "n_val": 1233,
+      "rows": 12328,
+      "sha256": "77fc4dbf17086be3b524e52b94e53ae0495813c9554e93aed7e4fa47b1d35457"
+    },
+    "cyp3a4_veith/4/data.csv": {
+      "n_test": 2467,
+      "n_train": 8628,
+      "n_val": 1233,
+      "rows": 12328,
+      "sha256": "99f54f22c43a2d99f32afd145dc23709dc876698bc84c6ff3026c9536a802afa"
+    },
+    "cyp3a4_veith/5/data.csv": {
+      "n_test": 2467,
+      "n_train": 8628,
+      "n_val": 1233,
+      "rows": 12328,
+      "sha256": "c3373236c4fdb9178b1dc20ef9d72395ad92d43118489a7310065dfc5a931632"
+    },
+    "dili/1/data.csv": {
+      "n_test": 96,
+      "n_train": 325,
+      "n_val": 54,
+      "rows": 475,
+      "sha256": "f8e1f212ca42a43645385037867201f0b86e09521107c3662a5c15614fec2168"
+    },
+    "dili/2/data.csv": {
+      "n_test": 96,
+      "n_train": 331,
+      "n_val": 48,
+      "rows": 475,
+      "sha256": "fa6ddf948b6bfe28b704c27e5d6b594e7e637eb2b7b74e86c1be76ade00fa7ef"
+    },
+    "dili/3/data.csv": {
+      "n_test": 96,
+      "n_train": 331,
+      "n_val": 48,
+      "rows": 475,
+      "sha256": "0556bd11a6b5a08dcbd2d0af10fc451111740e138c58b85a06f361953fe06552"
+    },
+    "dili/4/data.csv": {
+      "n_test": 96,
+      "n_train": 331,
+      "n_val": 48,
+      "rows": 475,
+      "sha256": "36d27a25d129fd0fe0adb1266b4f4bff38b3d8c5f6351cb5aa9d7dec042f68aa"
+    },
+    "dili/5/data.csv": {
+      "n_test": 96,
+      "n_train": 331,
+      "n_val": 48,
+      "rows": 475,
+      "sha256": "d3eceb4be4e63cf2d4ea1b69abb87ef6fb0e57fb04facf8d5deca896d273bb70"
+    },
+    "half_life_obach/1/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "f165a3c0c9e7efe6b548c6678319183189ad1afc5cf6f9f3a2f25b9385dc6da1"
+    },
+    "half_life_obach/2/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "b5be0d7bbd6aabd36128535e90a979ee8fe0e4a2fc0e0b376e3790dce8c60be7"
+    },
+    "half_life_obach/3/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "552bbd2191f562fae2e805b4ac41f6fadd7abf2395daa5eaf63e01147feb0514"
+    },
+    "half_life_obach/4/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "19dc790be192e66fc34444f51e85e8e1e7223430562d14a335cdf56a669bcfad"
+    },
+    "half_life_obach/5/data.csv": {
+      "n_test": 135,
+      "n_train": 465,
+      "n_val": 67,
+      "rows": 667,
+      "sha256": "ad46634bec9c9567ab354fe589ef0ddf76dfc6572fec7519fdfc23bb0041848d"
+    },
+    "herg/1/data.csv": {
+      "n_test": 132,
+      "n_train": 457,
+      "n_val": 66,
+      "rows": 655,
+      "sha256": "09beaac67cace69d50e2520ad5e93db95706670b32e9c4952b99b66611b6186a"
+    },
+    "herg/2/data.csv": {
+      "n_test": 132,
+      "n_train": 457,
+      "n_val": 66,
+      "rows": 655,
+      "sha256": "1a38eff162d4859bd34cc1c0ae8a804c7a8bff71a979fd1e676b6def94a8717a"
+    },
+    "herg/3/data.csv": {
+      "n_test": 132,
+      "n_train": 457,
+      "n_val": 66,
+      "rows": 655,
+      "sha256": "26cd97a27204db4f67684908a8fc84d8c7ababe5b92641556b49200f54c741ba"
+    },
+    "herg/4/data.csv": {
+      "n_test": 132,
+      "n_train": 457,
+      "n_val": 66,
+      "rows": 655,
+      "sha256": "6d349edbf50790732a0afde82a9a5c7d36248540b7069bc5b22946d8c7563f1f"
+    },
+    "herg/5/data.csv": {
+      "n_test": 132,
+      "n_train": 457,
+      "n_val": 66,
+      "rows": 655,
+      "sha256": "8f79b42489e4e37719f18383585960a9f3d97fdea11a0922733c636866bc55b5"
+    },
+    "hia_hou/1/data.csv": {
+      "n_test": 117,
+      "n_train": 403,
+      "n_val": 58,
+      "rows": 578,
+      "sha256": "cfa7dc6fb8ada15936a741ee7f3ee2d734e12471a5a828870a9d3b047414e5ee"
+    },
+    "hia_hou/2/data.csv": {
+      "n_test": 117,
+      "n_train": 403,
+      "n_val": 58,
+      "rows": 578,
+      "sha256": "85128d567b58df1c53f35150489e61be4478835b6d94bbe9a3e69ec9e5570816"
+    },
+    "hia_hou/3/data.csv": {
+      "n_test": 117,
+      "n_train": 403,
+      "n_val": 58,
+      "rows": 578,
+      "sha256": "89a6ffbf726831da66f05b73c108dd9319467f9aeb2d4b16f21ca82ec6a07c96"
+    },
+    "hia_hou/4/data.csv": {
+      "n_test": 117,
+      "n_train": 403,
+      "n_val": 58,
+      "rows": 578,
+      "sha256": "57be0740edeb51898e45841a8cb5b0a4614d7cd85af04a834e0a9f1181f25051"
+    },
+    "hia_hou/5/data.csv": {
+      "n_test": 117,
+      "n_train": 397,
+      "n_val": 64,
+      "rows": 578,
+      "sha256": "ed744c9d35ccbb9f3fde00c5ab349f8073e9c6e119decca03ff612bd7c692ac1"
+    },
+    "ld50_zhu/1/data.csv": {
+      "n_test": 1478,
+      "n_train": 5168,
+      "n_val": 739,
+      "rows": 7385,
+      "sha256": "54541fd94f6e444820efcc31e74ce355e546e19ea1839a70c10e50b3a45f7de0"
+    },
+    "ld50_zhu/2/data.csv": {
+      "n_test": 1478,
+      "n_train": 5168,
+      "n_val": 739,
+      "rows": 7385,
+      "sha256": "760d0f0d5ec90ca4f50dc6825dc211b8aa4a9b35382b73848cf8d34b86e24e5a"
+    },
+    "ld50_zhu/3/data.csv": {
+      "n_test": 1478,
+      "n_train": 3970,
+      "n_val": 1937,
+      "rows": 7385,
+      "sha256": "e408867dbdb845df84528f668ce91584fe30faefd3aecedbde48f3aa0ec960de"
+    },
+    "ld50_zhu/4/data.csv": {
+      "n_test": 1478,
+      "n_train": 5168,
+      "n_val": 739,
+      "rows": 7385,
+      "sha256": "b36ca6628419a31cfdfc071a0a294fc8cd500e113c32e9ec2ec5990664c9328a"
+    },
+    "ld50_zhu/5/data.csv": {
+      "n_test": 1478,
+      "n_train": 4367,
+      "n_val": 1540,
+      "rows": 7385,
+      "sha256": "f6362bcc860d1411fb7efbab4ce92f97efa55a61cb24523b604baf96f7454862"
+    },
+    "lipophilicity_astrazeneca/1/data.csv": {
+      "n_test": 840,
+      "n_train": 2940,
+      "n_val": 420,
+      "rows": 4200,
+      "sha256": "eedb19e6fb4eb65e842dbcdf902689ac40a7beb650addd61da8256bda7c0fedf"
+    },
+    "lipophilicity_astrazeneca/2/data.csv": {
+      "n_test": 840,
+      "n_train": 2940,
+      "n_val": 420,
+      "rows": 4200,
+      "sha256": "d6b20d135028a2fede581958ad5179484e8de1b64782ab20b829cca36402c1ae"
+    },
+    "lipophilicity_astrazeneca/3/data.csv": {
+      "n_test": 840,
+      "n_train": 2940,
+      "n_val": 420,
+      "rows": 4200,
+      "sha256": "5c46585f17edfb75d1feef0742ba16532c1cc8adeb2065c2e05fea5cdafa384a"
+    },
+    "lipophilicity_astrazeneca/4/data.csv": {
+      "n_test": 840,
+      "n_train": 2940,
+      "n_val": 420,
+      "rows": 4200,
+      "sha256": "4509bb023438c41450df539e08058e5e17af32648469fb4e0bb651dd90625554"
+    },
+    "lipophilicity_astrazeneca/5/data.csv": {
+      "n_test": 840,
+      "n_train": 2940,
+      "n_val": 420,
+      "rows": 4200,
+      "sha256": "f6e41ca38889aa5ca70b988c91c860fe8026705b883d94277f15c4d733a6b6e8"
+    },
+    "pgp_broccatelli/1/data.csv": {
+      "n_test": 245,
+      "n_train": 851,
+      "n_val": 122,
+      "rows": 1218,
+      "sha256": "62e0d7c5fc8d26fabcb863b71b32fe1c54a46cc64fbb0d3a70e9ec9d5c51e293"
+    },
+    "pgp_broccatelli/2/data.csv": {
+      "n_test": 245,
+      "n_train": 851,
+      "n_val": 122,
+      "rows": 1218,
+      "sha256": "1fc37f950d68dd2ebb794cff4a417ea5d3de759699797ff4159dfe8ec8970d5f"
+    },
+    "pgp_broccatelli/3/data.csv": {
+      "n_test": 245,
+      "n_train": 851,
+      "n_val": 122,
+      "rows": 1218,
+      "sha256": "0f9bc8fb672b957fe57c394669d574676d7f4e0918cb360211b49e7c22bec0ed"
+    },
+    "pgp_broccatelli/4/data.csv": {
+      "n_test": 245,
+      "n_train": 851,
+      "n_val": 122,
+      "rows": 1218,
+      "sha256": "9bf5553f8485edc1bc81bd6a4f54d75899fc080ce4b7ad53975880e903027bb4"
+    },
+    "pgp_broccatelli/5/data.csv": {
+      "n_test": 245,
+      "n_train": 851,
+      "n_val": 122,
+      "rows": 1218,
+      "sha256": "66d5c1658b20d73bc738dba56b9b263b4678ed88d7d7a6a9d888b9af4cf38e64"
+    },
+    "ppbr_az/1/data.csv": {
+      "n_test": 559,
+      "n_train": 1952,
+      "n_val": 279,
+      "rows": 2790,
+      "sha256": "5dae8a9f9c8c149359ddfb1405a4b2df900e90a0a86ef23693a5a928f98928f9"
+    },
+    "ppbr_az/2/data.csv": {
+      "n_test": 559,
+      "n_train": 1952,
+      "n_val": 279,
+      "rows": 2790,
+      "sha256": "9aec6b083295271ba2b09ffbd2709cacc6ac883176db78b70a07eb5b82b23a9b"
+    },
+    "ppbr_az/3/data.csv": {
+      "n_test": 559,
+      "n_train": 1952,
+      "n_val": 279,
+      "rows": 2790,
+      "sha256": "974da127386f34547c862506e7244e22a8c883c749eb9d785cdb0bea8c55f684"
+    },
+    "ppbr_az/4/data.csv": {
+      "n_test": 559,
+      "n_train": 1952,
+      "n_val": 279,
+      "rows": 2790,
+      "sha256": "bd5431d73f827a465c3ee7f01661afba6e592d8197c092ef7a563964697e15ae"
+    },
+    "ppbr_az/5/data.csv": {
+      "n_test": 559,
+      "n_train": 1952,
+      "n_val": 279,
+      "rows": 2790,
+      "sha256": "f15c2fda4878e199ec653f1e1bb972dac3bc00472129ed31b2670185a52dd0a9"
+    },
+    "solubility_aqsoldb/1/data.csv": {
+      "n_test": 1997,
+      "n_train": 6986,
+      "n_val": 999,
+      "rows": 9982,
+      "sha256": "2888d0013fad15d4507ee2b7176966c06275297ecee52f45ecb1154530cc1edb"
+    },
+    "solubility_aqsoldb/2/data.csv": {
+      "n_test": 1997,
+      "n_train": 6986,
+      "n_val": 999,
+      "rows": 9982,
+      "sha256": "e39a074a13689f714a986bfc6bd702876346d180a183987a0e3208cf8f141d06"
+    },
+    "solubility_aqsoldb/3/data.csv": {
+      "n_test": 1997,
+      "n_train": 6986,
+      "n_val": 999,
+      "rows": 9982,
+      "sha256": "024548ec15d6871b008387fb8bc19ec78b15593abbf61dd41238c8b32efb3b33"
+    },
+    "solubility_aqsoldb/4/data.csv": {
+      "n_test": 1997,
+      "n_train": 6986,
+      "n_val": 999,
+      "rows": 9982,
+      "sha256": "2ed2dd987672ceb6cb2e2ea4b7e1e76cf861a9798d2eb0263f4cb27ad66e4a5a"
+    },
+    "solubility_aqsoldb/5/data.csv": {
+      "n_test": 1997,
+      "n_train": 5045,
+      "n_val": 2940,
+      "rows": 9982,
+      "sha256": "dc4eb6c998bd4b4db35700e509efa5f573a7c31d2421a5f61a6a003cff0ba6a9"
+    },
+    "vdss_lombardo/1/data.csv": {
+      "n_test": 226,
+      "n_train": 791,
+      "n_val": 113,
+      "rows": 1130,
+      "sha256": "dfb4f406e7bba2913f3531b3d27bc1751ac86fff7503929e38ea1130f6a9735c"
+    },
+    "vdss_lombardo/2/data.csv": {
+      "n_test": 226,
+      "n_train": 791,
+      "n_val": 113,
+      "rows": 1130,
+      "sha256": "25d71e85aa076f3bec477d748b76d41e810fa38ef49f4f3970ab6042fb9a78ab"
+    },
+    "vdss_lombardo/3/data.csv": {
+      "n_test": 226,
+      "n_train": 791,
+      "n_val": 113,
+      "rows": 1130,
+      "sha256": "46bedaaed84ca8e359b110d20f55d55b699e6c7d6eac75686447db4981508451"
+    },
+    "vdss_lombardo/4/data.csv": {
+      "n_test": 226,
+      "n_train": 791,
+      "n_val": 113,
+      "rows": 1130,
+      "sha256": "289439ce904160b4d79b75dee20e25a615e9ff82bdeef8cc8069fbf49021b3da"
+    },
+    "vdss_lombardo/5/data.csv": {
+      "n_test": 226,
+      "n_train": 791,
+      "n_val": 113,
+      "rows": 1130,
+      "sha256": "640e151d9df2a87a5687284b3b036ed25b4061778070bd7f5f573104fa910ece"
+    }
+  },
+  "generator": "pipelines/01_prepare_data.py",
+  "pandas_version": "3.1.2",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "pytdc_version": "1.1.15",
+  "python_version": "3.13.18",
+  "raw_artifacts": {
+    "admet_group.zip": {
+      "bytes": 1472501,
+      "sha256": "bd0005246cb6f1672333c28ad202112a8bf071ab65d847848715030308faf1f1"
+    },
+    "admet_group/ames/test.csv": {
+      "bytes": 69441,
+      "sha256": "d87e29ad1f188d6ee4fcdd5c3c3aa4ba15e4fec657553353d0d951ad8df02d3f"
+    },
+    "admet_group/ames/train_val.csv": {
+      "bytes": 245590,
+      "sha256": "8b3add847978ec60685541e07696c837f116b7cb245d44f86eb8f4f69da8e44d"
+    },
+    "admet_group/bbb_martins/test.csv": {
+      "bytes": 22353,
+      "sha256": "82d4fa96f671a8382e9d8e6de3dde8385b9f337854c83e6fde2e69a7be93754f"
+    },
+    "admet_group/bbb_martins/train_val.csv": {
+      "bytes": 107016,
+      "sha256": "5035139072311f4cb0a1a54cffe11bc727004886ace4629b98f6db20c431e4af"
+    },
+    "admet_group/bioavailability_ma/test.csv": {
+      "bytes": 8515,
+      "sha256": "329a4a20a82975658d15bc488ad4f68d58bc68c511273360d9fdcaef61a9f281"
+    },
+    "admet_group/bioavailability_ma/train_val.csv": {
+      "bytes": 32596,
+      "sha256": "f2b9eb265aed8261cb4033668b20d78e082dd9f43ccdbd1b3781d05596b5b137"
+    },
+    "admet_group/caco2_wang/test.csv": {
+      "bytes": 17322,
+      "sha256": "5380c15b0dd9c11e22d3e3843083362d535dae36062dfee08056d3af4cb444df"
+    },
+    "admet_group/caco2_wang/train_val.csv": {
+      "bytes": 61694,
+      "sha256": "e0965b4a0617a3aa2978ef28794e3467d55655090f282a120355ea575ebed6b2"
+    },
+    "admet_group/clearance_hepatocyte_az/test.csv": {
+      "bytes": 17054,
+      "sha256": "23e061c3fdc2627707c099be6a3082a55fd928a1f19e555f6f4f4b734ed8d314"
+    },
+    "admet_group/clearance_hepatocyte_az/train_val.csv": {
+      "bytes": 69682,
+      "sha256": "dcb4e04024bee243ff4c55c182bd450b89e43a605f9947d57417a2fcd11a2687"
+    },
+    "admet_group/clearance_microsome_az/test.csv": {
+      "bytes": 15515,
+      "sha256": "832c4479f007ea7b11a41301d20e55e226aa5f52ebbaa1ca7783854f64e4fdf5"
+    },
+    "admet_group/clearance_microsome_az/train_val.csv": {
+      "bytes": 61761,
+      "sha256": "736ffa13d70b38d68ab0b956200292084dcbd5e970e8d72a62eb715d8763b660"
+    },
+    "admet_group/cyp2c9_substrate_carbonmangels/test.csv": {
+      "bytes": 9351,
+      "sha256": "2b4c4fc9babd751ff0cfdc7f04e671aa8d1d2ced0051825380711c1cbe2a8d2a"
+    },
+    "admet_group/cyp2c9_substrate_carbonmangels/train_val.csv": {
+      "bytes": 33590,
+      "sha256": "64bfc7ba07896486b9cf4253a9e31e6551586a1d868a4fef14b4981137b19371"
+    },
+    "admet_group/cyp2c9_veith/test.csv": {
+      "bytes": 139376,
+      "sha256": "e62409b62d6adc69c25eb47d83bfb88379878d70656e0191a8f555ef733e2519"
+    },
+    "admet_group/cyp2c9_veith/train_val.csv": {
+      "bytes": 576176,
+      "sha256": "f7d1cb85adac9b1c4bca33936c7ecde2d0e3c127258846786ca7bf6418ddb1a4"
+    },
+    "admet_group/cyp2d6_substrate_carbonmangels/test.csv": {
+      "bytes": 9427,
+      "sha256": "18b78567d7c0a0add39dae9e329c71c338db7666be42d3e81729ed3edb74d0da"
+    },
+    "admet_group/cyp2d6_substrate_carbonmangels/train_val.csv": {
+      "bytes": 33310,
+      "sha256": "4257760cccc9f903d230708192afb399e56b78d8f1c6f2f4569b65b489bcd693"
+    },
+    "admet_group/cyp2d6_veith/test.csv": {
+      "bytes": 143144,
+      "sha256": "8e8f9ec13df932e38b6467051a1ac496d498bd87ef9d893fde3490757e676c16"
+    },
+    "admet_group/cyp2d6_veith/train_val.csv": {
+      "bytes": 630120,
+      "sha256": "e9e65ba87e09d23aa49fa068bdbb6a16dc686d7916d15f1028569bf6fc3bc5c8"
+    },
+    "admet_group/cyp3a4_substrate_carbonmangels/test.csv": {
+      "bytes": 9289,
+      "sha256": "6a1a41df7eacb6f7a98a9cf81d9117ec0d74b1f4ca5d3930579dcc8b861772f7"
+    },
+    "admet_group/cyp3a4_substrate_carbonmangels/train_val.csv": {
+      "bytes": 34093,
+      "sha256": "f34d74d38b59100f8218645120ce028a91383bfa318cbb951a33418ba42eddc3"
+    },
+    "admet_group/cyp3a4_veith/test.csv": {
+      "bytes": 148130,
+      "sha256": "5b7d31656dd28ad48e2a1c9ee9b59cce39b6dfa268f5f285f939629a339ec9bc"
+    },
+    "admet_group/cyp3a4_veith/train_val.csv": {
+      "bytes": 573412,
+      "sha256": "df6944a7a01cf8ba0a56b87214ea9e25ac40a8f8a64d92da454f12fbc50d179f"
+    },
+    "admet_group/dili/test.csv": {
+      "bytes": 5726,
+      "sha256": "eb4cacff67a3f25d1d5e6a4c15ada68239af630ec19979097c4c832b185478e8"
+    },
+    "admet_group/dili/train_val.csv": {
+      "bytes": 20016,
+      "sha256": "0a5c221e3a62b204a990586be505ae1373884b7ef10e983bea1821901755c908"
+    },
+    "admet_group/half_life_obach/test.csv": {
+      "bytes": 10529,
+      "sha256": "ec68952751525bee83c40ad23be420da183b787b04319cbbf9877d3a2eb02316"
+    },
+    "admet_group/half_life_obach/train_val.csv": {
+      "bytes": 40409,
+      "sha256": "31ad09226c2d3a86ac5dd312f5f93aa1ba5153c45d0aaf90c8e2c69ba6d46d37"
+    },
+    "admet_group/herg/test.csv": {
+      "bytes": 9147,
+      "sha256": "14277bd932dce885e2f7a8d706effb455816f983e05b230f4f1c9590eb6c4248"
+    },
+    "admet_group/herg/train_val.csv": {
+      "bytes": 38458,
+      "sha256": "22fc4c4b6079f72b392cf2ae675d99c6927a6351377ee50c4f9f98c586a3f206"
+    },
+    "admet_group/hia_hou/test.csv": {
+      "bytes": 8149,
+      "sha256": "da702497c3c0a50dbdff77471517562a8813859f53f069ac5bb43126aa534351"
+    },
+    "admet_group/hia_hou/train_val.csv": {
+      "bytes": 29694,
+      "sha256": "87f35dc1767174efa245ee71644229b5073a8490988527a3fe6d2f1e7522c7db"
+    },
+    "admet_group/ld50_zhu/test.csv": {
+      "bytes": 154225,
+      "sha256": "8a3fcc8311d78acd05594ffff6abcb610610f6ed15a60f8eb01dc3677f9b4fbe"
+    },
+    "admet_group/ld50_zhu/train_val.csv": {
+      "bytes": 534081,
+      "sha256": "0624ac7c370393c8a2dc0398acc83aeb624e2589bbde74cf58a2b3ebb3bb3290"
+    },
+    "admet_group/lipophilicity_astrazeneca/test.csv": {
+      "bytes": 57467,
+      "sha256": "69f3870c9b6f2cec79a992a31d59d2e940962f7e2c4b27dabaed1fe1e767e2d8"
+    },
+    "admet_group/lipophilicity_astrazeneca/train_val.csv": {
+      "bytes": 223630,
+      "sha256": "a54636f85cf31eb4c914ea15e2c3a15364b0b8b51986262ea229203637e08f31"
+    },
+    "admet_group/pgp_broccatelli/test.csv": {
+      "bytes": 22937,
+      "sha256": "959e448d2b8927d65ede864838c2eee5b2075d4c01ca544aeec4c90d663b4ccb"
+    },
+    "admet_group/pgp_broccatelli/train_val.csv": {
+      "bytes": 98234,
+      "sha256": "4a9183cf40c01881c6cfdeee7b68fed6dbe31348081099a323b9b76351a1dae0"
+    },
+    "admet_group/ppbr_az/test.csv": {
+      "bytes": 41047,
+      "sha256": "c3a0acbca0053a0d7aa8b6ed01e9873abeddde88fa1340c1edfb63d9cf728f42"
+    },
+    "admet_group/ppbr_az/train_val.csv": {
+      "bytes": 161449,
+      "sha256": "edc4416f46b0e463b3c5f26b10e0ac2ba013db53813ac9546c4780bbb5f81720"
+    },
+    "admet_group/solubility_aqsoldb/test.csv": {
+      "bytes": 187313,
+      "sha256": "18cd02deec4e06c611a6e7e38fb44a1731bc0c0a96bc5d4ded098ff29da645fe"
+    },
+    "admet_group/solubility_aqsoldb/train_val.csv": {
+      "bytes": 632718,
+      "sha256": "adbee092423fe0cb0f4219520f2f93730b6ba5bb1d0ef8dd7764c2d32b3393b9"
+    },
+    "admet_group/vdss_lombardo/test.csv": {
+      "bytes": 16167,
+      "sha256": "de60a8bf6752ec6795f836708da1eeb6e9b5b97cdde0776d8c7f279cb5020740"
+    },
+    "admet_group/vdss_lombardo/train_val.csv": {
+      "bytes": 69288,
+      "sha256": "943bef20ab9ce2387399f947850e2743b09eccf9cc03bdc1b48cf336a8b1631e"
+    }
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "split_note": "test rows are TDC's official held-out scaffold split, identical across seeds; train/val is TDC's 5-fold resplit of train_val via get_train_valid_split(split_type='default')"
+}

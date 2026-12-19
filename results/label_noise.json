@@ -1,0 +1,227 @@
+{
+  "caco2_wang": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 182,
+      "n_distinct_molecules": 181,
+      "n_repeated_molecules": 1,
+      "n_rows_in_repeated_groups": 2,
+      "frac_rows_repeated": 0.011,
+      "mae_floor": 0.002,
+      "r2_ceiling": 0.9992,
+      "label_sd_within_repeated_groups_mean": 0.2541,
+      "y_sd_overall": 0.6864
+    },
+    "train_pool": {
+      "n_rows": 728,
+      "n_distinct_molecules": 725,
+      "n_repeated_molecules": 3,
+      "n_rows_in_repeated_groups": 6,
+      "frac_rows_repeated": 0.0082,
+      "mae_floor": 0.0021,
+      "r2_ceiling": 0.9988,
+      "label_sd_within_repeated_groups_mean": 0.3614,
+      "y_sd_overall": 0.7963
+    }
+  },
+  "clearance_hepatocyte_az": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 243,
+      "n_distinct_molecules": 203,
+      "n_repeated_molecules": 40,
+      "n_rows_in_repeated_groups": 80,
+      "frac_rows_repeated": 0.3292,
+      "mae_floor": 6.1596,
+      "r2_ceiling": 0.8842,
+      "label_sd_within_repeated_groups_mean": 26.4596,
+      "y_sd_overall": 48.0059
+    },
+    "train_pool": {
+      "n_rows": 970,
+      "n_distinct_molecules": 817,
+      "n_repeated_molecules": 153,
+      "n_rows_in_repeated_groups": 306,
+      "frac_rows_repeated": 0.3155,
+      "mae_floor": 6.3382,
+      "r2_ceiling": 0.8817,
+      "label_sd_within_repeated_groups_mean": 28.4139,
+      "y_sd_overall": 50.261
+    }
+  },
+  "clearance_microsome_az": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 221,
+      "n_distinct_molecules": 221,
+      "n_repeated_molecules": 0,
+      "n_rows_in_repeated_groups": 0,
+      "frac_rows_repeated": 0.0,
+      "mae_floor": 0.0,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 0.0,
+      "y_sd_overall": 43.0804
+    },
+    "train_pool": {
+      "n_rows": 881,
+      "n_distinct_molecules": 881,
+      "n_repeated_molecules": 0,
+      "n_rows_in_repeated_groups": 0,
+      "frac_rows_repeated": 0.0,
+      "mae_floor": 0.0,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 0.0,
+      "y_sd_overall": 45.1024
+    }
+  },
+  "half_life_obach": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 135,
+      "n_distinct_molecules": 134,
+      "n_repeated_molecules": 1,
+      "n_rows_in_repeated_groups": 2,
+      "frac_rows_repeated": 0.0148,
+      "mae_floor": 0.0163,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 1.5556,
+      "y_sd_overall": 21.6991
+    },
+    "train_pool": {
+      "n_rows": 532,
+      "n_distinct_molecules": 531,
+      "n_repeated_molecules": 1,
+      "n_rows_in_repeated_groups": 2,
+      "frac_rows_repeated": 0.0038,
+      "mae_floor": 0.015,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 5.6569,
+      "y_sd_overall": 90.8342
+    }
+  },
+  "ld50_zhu": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 1478,
+      "n_distinct_molecules": 1466,
+      "n_repeated_molecules": 11,
+      "n_rows_in_repeated_groups": 23,
+      "frac_rows_repeated": 0.0156,
+      "mae_floor": 0.0029,
+      "r2_ceiling": 0.9992,
+      "label_sd_within_repeated_groups_mean": 0.271,
+      "y_sd_overall": 1.0586
+    },
+    "train_pool": {
+      "n_rows": 5907,
+      "n_distinct_molecules": 5876,
+      "n_repeated_molecules": 26,
+      "n_rows_in_repeated_groups": 57,
+      "frac_rows_repeated": 0.0096,
+      "mae_floor": 0.0016,
+      "r2_ceiling": 0.9985,
+      "label_sd_within_repeated_groups_mean": 0.2519,
+      "y_sd_overall": 0.9209
+    }
+  },
+  "lipophilicity_astrazeneca": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 840,
+      "n_distinct_molecules": 840,
+      "n_repeated_molecules": 0,
+      "n_rows_in_repeated_groups": 0,
+      "frac_rows_repeated": 0.0,
+      "mae_floor": 0.0,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 0.0,
+      "y_sd_overall": 1.1869
+    },
+    "train_pool": {
+      "n_rows": 3360,
+      "n_distinct_molecules": 3360,
+      "n_repeated_molecules": 0,
+      "n_rows_in_repeated_groups": 0,
+      "frac_rows_repeated": 0.0,
+      "mae_floor": 0.0,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 0.0,
+      "y_sd_overall": 1.2035
+    }
+  },
+  "ppbr_az": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 559,
+      "n_distinct_molecules": 343,
+      "n_repeated_molecules": 140,
+      "n_rows_in_repeated_groups": 356,
+      "frac_rows_repeated": 0.6369,
+      "mae_floor": 1.9637,
+      "r2_ceiling": 0.9127,
+      "label_sd_within_repeated_groups_mean": 4.3629,
+      "y_sd_overall": 15.1523
+    },
+    "train_pool": {
+      "n_rows": 2231,
+      "n_distinct_molecules": 1454,
+      "n_repeated_molecules": 551,
+      "n_rows_in_repeated_groups": 1328,
+      "frac_rows_repeated": 0.5952,
+      "mae_floor": 1.8135,
+      "r2_ceiling": 0.9388,
+      "label_sd_within_repeated_groups_mean": 4.2448,
+      "y_sd_overall": 18.7807
+    }
+  },
+  "solubility_aqsoldb": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 1997,
+      "n_distinct_molecules": 1997,
+      "n_repeated_molecules": 0,
+      "n_rows_in_repeated_groups": 0,
+      "frac_rows_repeated": 0.0,
+      "mae_floor": 0.0,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 0.0,
+      "y_sd_overall": 2.2946
+    },
+    "train_pool": {
+      "n_rows": 7985,
+      "n_distinct_molecules": 7985,
+      "n_repeated_molecules": 0,
+      "n_rows_in_repeated_groups": 0,
+      "frac_rows_repeated": 0.0,
+      "mae_floor": 0.0,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 0.0,
+      "y_sd_overall": 2.3688
+    }
+  },
+  "vdss_lombardo": {
+    "task_type": "regression",
+    "test_split": {
+      "n_rows": 226,
+      "n_distinct_molecules": 221,
+      "n_repeated_molecules": 5,
+      "n_rows_in_repeated_groups": 10,
+      "frac_rows_repeated": 0.0442,
+      "mae_floor": 0.0062,
+      "r2_ceiling": 1.0,
+      "label_sd_within_repeated_groups_mean": 0.1994,
+      "y_sd_overall": 5.4224
+    },
+    "train_pool": {
+      "n_rows": 904,
+      "n_distinct_molecules": 890,
+      "n_repeated_molecules": 14,
+      "n_rows_in_repeated_groups": 28,
+      "frac_rows_repeated": 0.031,
+      "mae_floor": 0.0442,
+      "r2_ceiling": 0.9994,
+      "label_sd_within_repeated_groups_mean": 2.0198,
+      "y_sd_overall": 24.8148
+    }
+  }
+}

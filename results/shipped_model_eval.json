@@ -1,0 +1,501 @@
+{
+  "note": "measured_on_official_test_split uses the distributed ADMET-AI checkpoints against TDC's official held-out scaffold test molecules. Those molecules are inside the corpus the distributed checkpoints were trained on, so these numbers are not a held-out evaluation and must not be read as one.",
+  "shipped_table_provenance": "admet_ai/resources/data/admet.csv, produced by scripts/train_tdc_admet_all.py (chemprop train with its default random split of the merged multitask corpus) and scripts/evaluate_tdc_admet_all_multitask.py",
+  "datasets": {
+    "caco2_wang": {
+      "column": "Caco2_Wang",
+      "task_type": "regression",
+      "n_test": 182,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 0.2177,
+        "r2": 0.8479,
+        "spearman": 0.9012
+      },
+      "shipped_accuracy_table": {
+        "mae": 0.3115,
+        "r2": 0.7065
+      },
+      "seconds": 2.73,
+      "prediction_sha256": "652b3825dbb029230dc96573739eea5752f9c5ee35e10f12cfe5503a5836da1b"
+    },
+    "hia_hou": {
+      "column": "HIA_Hou",
+      "task_type": "classification",
+      "n_test": 117,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9988,
+        "prc_auc": 0.9996
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.994,
+        "prc_auc": 0.9995
+      },
+      "seconds": 1.48,
+      "prediction_sha256": "a95c53fb736bdce64112559f64c229e982a998779b0bb98d201abb4fd014d8f9"
+    },
+    "pgp_broccatelli": {
+      "column": "Pgp_Broccatelli",
+      "task_type": "classification",
+      "n_test": 245,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9651,
+        "prc_auc": 0.9663
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.9475,
+        "prc_auc": 0.9581
+      },
+      "seconds": 3.56,
+      "prediction_sha256": "23c28347a743861a02515fac83f50c2b52985583ee50db1d38ffafc518957e97"
+    },
+    "bioavailability_ma": {
+      "column": "Bioavailability_Ma",
+      "task_type": "classification",
+      "n_test": 128,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.8407,
+        "prc_auc": 0.9324
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.7164,
+        "prc_auc": 0.87
+      },
+      "seconds": 1.99,
+      "prediction_sha256": "cb399f08cf08c783c4af5695dd56f0f07d4b3e1a22796fe28e291bdd85b5ea81"
+    },
+    "lipophilicity_astrazeneca": {
+      "column": "Lipophilicity_AstraZeneca",
+      "task_type": "regression",
+      "n_test": 840,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 0.2914,
+        "r2": 0.8918,
+        "spearman": 0.9402
+      },
+      "shipped_accuracy_table": {
+        "mae": 0.407,
+        "r2": 0.7712
+      },
+      "seconds": 13.11,
+      "prediction_sha256": "6835a1454a643f996405c26ff2176aa4d17520b110cb6fe87b1008286cd69742"
+    },
+    "solubility_aqsoldb": {
+      "column": "Solubility_AqSolDB",
+      "task_type": "regression",
+      "n_test": 1997,
+      "n_test_without_a_prediction": 2,
+      "measured_on_official_test_split": {
+        "mae": 0.537,
+        "r2": 0.8955,
+        "spearman": 0.9395
+      },
+      "shipped_accuracy_table": {
+        "mae": 0.6921,
+        "r2": 0.8166
+      },
+      "seconds": 23.45,
+      "prediction_sha256": "1ecbbd4568314961a0a3690c7f9aa4476ed28a70d4e8f47325ed71997906e02a"
+    },
+    "bbb_martins": {
+      "column": "BBB_Martins",
+      "task_type": "classification",
+      "n_test": 406,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9504,
+        "prc_auc": 0.9823
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.9004,
+        "prc_auc": 0.959
+      },
+      "seconds": 5.13,
+      "prediction_sha256": "1803591bf84a80cc4b573406559776ff3255dd6a605a294b5c167a5a616b0949"
+    },
+    "ppbr_az": {
+      "column": "PPBR_AZ",
+      "task_type": "regression",
+      "n_test": 559,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 5.6757,
+        "r2": 0.6638,
+        "spearman": 0.7639
+      },
+      "shipped_accuracy_table": {
+        "mae": 6.8517,
+        "r2": 0.5889
+      },
+      "seconds": 8.76,
+      "prediction_sha256": "728b332c0b2647bf13a404e3da48121366b841a604868810dec6ec1f294e2855"
+    },
+    "vdss_lombardo": {
+      "column": "VDss_Lombardo",
+      "task_type": "regression",
+      "n_test": 226,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 3.6388,
+        "r2": -0.302,
+        "spearman": 0.4777
+      },
+      "shipped_accuracy_table": {
+        "mae": 5.0394,
+        "r2": -1.2107
+      },
+      "seconds": 3.32,
+      "prediction_sha256": "83cc04ec1a126f2748209c58729d5328785240e0ba6d43d873fbf7e1c0ef41fa"
+    },
+    "cyp2d6_veith": {
+      "column": "CYP2D6_Veith",
+      "task_type": "classification",
+      "n_test": 2626,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9353,
+        "prc_auc": 0.8052
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.8861,
+        "prc_auc": 0.7255
+      },
+      "seconds": 32.89,
+      "prediction_sha256": "1cca9b57c0e49409a87c08f247acfb1d8f09edb9f983706cca0f785f6fa45f72"
+    },
+    "cyp3a4_veith": {
+      "column": "CYP3A4_Veith",
+      "task_type": "classification",
+      "n_test": 2467,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9447,
+        "prc_auc": 0.9311
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.9116,
+        "prc_auc": 0.8734
+      },
+      "seconds": 35.1,
+      "prediction_sha256": "eff5381bed87e2d8142c246a6e52695f837f20a764122c943721bf7cefe07644"
+    },
+    "cyp2c9_veith": {
+      "column": "CYP2C9_Veith",
+      "task_type": "classification",
+      "n_test": 2419,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9396,
+        "prc_auc": 0.8709
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.9077,
+        "prc_auc": 0.8224
+      },
+      "seconds": 30.49,
+      "prediction_sha256": "d4663ee219ebde88fc0caecec81f1859316acf92576cc7f2d196ae7aee0643cf"
+    },
+    "cyp2d6_substrate_carbonmangels": {
+      "column": "CYP2D6_Substrate_CarbonMangels",
+      "task_type": "classification",
+      "n_test": 135,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.8808,
+        "prc_auc": 0.7905
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.82,
+        "prc_auc": 0.6602
+      },
+      "seconds": 1.96,
+      "prediction_sha256": "5ea24479aafe58900ce837397d094c4620ec3c5e15134a5ca61b334179075051"
+    },
+    "cyp3a4_substrate_carbonmangels": {
+      "column": "CYP3A4_Substrate_CarbonMangels",
+      "task_type": "classification",
+      "n_test": 135,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.7509,
+        "prc_auc": 0.792
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.7048,
+        "prc_auc": 0.7272
+      },
+      "seconds": 2.12,
+      "prediction_sha256": "f13049001c871808f2418e94701a0c52e440bb77cad2631154d53208b7cf212f"
+    },
+    "cyp2c9_substrate_carbonmangels": {
+      "column": "CYP2C9_Substrate_CarbonMangels",
+      "task_type": "classification",
+      "n_test": 135,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.7802,
+        "prc_auc": 0.5684
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.6279,
+        "prc_auc": 0.3696
+      },
+      "seconds": 1.93,
+      "prediction_sha256": "b8ac9f3526ccd54dbb87e747255bbec7a699841d1f58a85fae3e9731227f2315"
+    },
+    "half_life_obach": {
+      "column": "Half_Life_Obach",
+      "task_type": "regression",
+      "n_test": 135,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 15.446,
+        "r2": -0.0914,
+        "spearman": 0.4487
+      },
+      "shipped_accuracy_table": {
+        "mae": 31.8474,
+        "r2": -2.3857
+      },
+      "seconds": 2.17,
+      "prediction_sha256": "838d704b1f952e6635cdae75e9280d7c9bd38432448c0fc3b60f65972820fe60"
+    },
+    "clearance_microsome_az": {
+      "column": "Clearance_Microsome_AZ",
+      "task_type": "regression",
+      "n_test": 221,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 15.6802,
+        "r2": 0.7074,
+        "spearman": 0.7582
+      },
+      "shipped_accuracy_table": {
+        "mae": 26.7376,
+        "r2": 0.2767
+      },
+      "seconds": 3.41,
+      "prediction_sha256": "4222d2de7211c9773b4f5b795a1194ba7ae13e854e0af1958f6d051afe89c5c1"
+    },
+    "clearance_hepatocyte_az": {
+      "column": "Clearance_Hepatocyte_AZ",
+      "task_type": "regression",
+      "n_test": 243,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 25.2054,
+        "r2": 0.4732,
+        "spearman": 0.6727
+      },
+      "shipped_accuracy_table": {
+        "mae": 32.7257,
+        "r2": 0.264
+      },
+      "seconds": 3.56,
+      "prediction_sha256": "4e79a0fefcb92d3f2bcf4dcd87bfd477e91236252a2c4c98a0e7946d1aa5eb31"
+    },
+    "herg": {
+      "column": "hERG",
+      "task_type": "classification",
+      "n_test": 132,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9115,
+        "prc_auc": 0.957
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.8388,
+        "prc_auc": 0.9062
+      },
+      "seconds": 2.06,
+      "prediction_sha256": "c1c16351755125b9358a680753dd2803820f2bc418473217d8c701fced2cd62f"
+    },
+    "ames": {
+      "column": "AMES",
+      "task_type": "classification",
+      "n_test": 1457,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9303,
+        "prc_auc": 0.951
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.8816,
+        "prc_auc": 0.8958
+      },
+      "seconds": 20.72,
+      "prediction_sha256": "f64017a36c9090ecdab42803ff382c16db8b5a833e067dd115ccd04cf60cb2b2"
+    },
+    "dili": {
+      "column": "DILI",
+      "task_type": "classification",
+      "n_test": 96,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "roc_auc": 0.9557,
+        "prc_auc": 0.9648
+      },
+      "shipped_accuracy_table": {
+        "roc_auc": 0.8815,
+        "prc_auc": 0.8777
+      },
+      "seconds": 2.77,
+      "prediction_sha256": "5ec2ced7dc88f5c1970ac97be87017c332281bdfaa40a3c42674e935482b3860"
+    },
+    "ld50_zhu": {
+      "column": "LD50_Zhu",
+      "task_type": "regression",
+      "n_test": 1478,
+      "n_test_without_a_prediction": 0,
+      "measured_on_official_test_split": {
+        "mae": 0.3361,
+        "r2": 0.8085,
+        "spearman": 0.8767
+      },
+      "shipped_accuracy_table": {
+        "mae": 0.4515,
+        "r2": 0.5959
+      },
+      "seconds": 23.71,
+      "prediction_sha256": "22af0c1106f32f6cd84cd9e7d9f4ee379596945c90914db04dc75ae1ed90473f"
+    }
+  },
+  "inference_determinism": {
+    "caco2_wang": {
+      "n_molecules": 182,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "hia_hou": {
+      "n_molecules": 117,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "pgp_broccatelli": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "bioavailability_ma": {
+      "n_molecules": 128,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "lipophilicity_astrazeneca": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "solubility_aqsoldb": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "bbb_martins": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "ppbr_az": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "vdss_lombardo": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "cyp2d6_veith": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "cyp3a4_veith": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "cyp2c9_veith": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "cyp2d6_substrate_carbonmangels": {
+      "n_molecules": 135,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "cyp3a4_substrate_carbonmangels": {
+      "n_molecules": 135,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "cyp2c9_substrate_carbonmangels": {
+      "n_molecules": 135,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "half_life_obach": {
+      "n_molecules": 135,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "clearance_microsome_az": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "clearance_hepatocyte_az": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "herg": {
+      "n_molecules": 132,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "ames": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "dili": {
+      "n_molecules": 96,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    },
+    "ld50_zhu": {
+      "n_molecules": 200,
+      "repeats": 3,
+      "identical_digests": true,
+      "max_abs_difference": 0.0
+    }
+  }
+}

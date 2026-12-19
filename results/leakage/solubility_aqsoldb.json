@@ -1,0 +1,156 @@
+{
+  "dataset": "solubility_aqsoldb",
+  "source_file": "data/tdc_group/solubility_aqsoldb/1/data.csv",
+  "n_rows_total": 9982,
+  "n_unparseable_smiles": 2,
+  "n_train_pool": 7985,
+  "n_test": 1997,
+  "cross_split_overlap": {
+    "exact_canonical_smiles": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    },
+    "inchikey_skeleton": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    },
+    "desalted_uncharged_parent": {
+      "n_test_with_match_in_train_pool": 11,
+      "frac_test": 0.0055,
+      "n_distinct_matched": 10
+    }
+  },
+  "within_split_duplication": {
+    "train_pool_canonical": {
+      "n_rows": 7985,
+      "n_distinct": 7985,
+      "n_duplicate_rows": 0,
+      "n_duplicate_groups": 0
+    },
+    "test_canonical": {
+      "n_rows": 1997,
+      "n_distinct": 1995,
+      "n_duplicate_rows": 0,
+      "n_duplicate_groups": 0
+    },
+    "train_pool_skeleton": {
+      "n_rows": 7985,
+      "n_distinct": 7741,
+      "n_duplicate_rows": 244,
+      "n_duplicate_groups": 221
+    },
+    "test_skeleton": {
+      "n_rows": 1997,
+      "n_distinct": 1928,
+      "n_duplicate_rows": 67,
+      "n_duplicate_groups": 57
+    }
+  },
+  "label_consistency": {
+    "canonical": {
+      "n_groups_with_conflicting_labels": 0,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 0.0
+    },
+    "skeleton": {
+      "n_groups_with_conflicting_labels": 258,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 2.3997
+    },
+    "parent": {
+      "n_groups_with_conflicting_labels": 240,
+      "n_such_groups_spanning_the_split": 10,
+      "max_label_spread": 9.6786
+    }
+  },
+  "near_duplicates_ecfp4": {
+    "frac_test_nn_sim_ge_0.5": 0.4221,
+    "frac_test_nn_sim_ge_0.7": 0.0622,
+    "frac_test_nn_sim_ge_0.9": 0.015,
+    "frac_test_nn_sim_ge_0.99": 0.01,
+    "nn_sim_mean": 0.475,
+    "nn_sim_median": 0.4667,
+    "nn_sim_quantiles": {
+      "10": 0.3,
+      "25": 0.373,
+      "50": 0.4667,
+      "75": 0.5614,
+      "90": 0.6491,
+      "95": 0.7222
+    }
+  },
+  "nearest_neighbour_examples": [
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "C1=C\\CCCCCC/1",
+      "test_y": -3.770339988,
+      "nearest_train_smiles": "C1=CCCCCC1",
+      "nearest_train_y": -3.18
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "c1ccc2c(c1)ccc1c2ccc2c3ccccc3ccc21",
+      "test_y": -7.87,
+      "nearest_train_smiles": "c1ccc2c(c1)ccc1c3ccccc3ccc21",
+      "nearest_train_y": -8.0575
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "OCC1OC2OC3C(CO)OC(OC4C(CO)OC(OC5C(CO)OC(OC6C(CO)OC(OC7C(CO)OC(OC1C(O)C2O)C(O)C7O)C(O)C6O)C(O)C5O)C(O)C4O)C(O)C3O",
+      "test_y": -0.91,
+      "nearest_train_smiles": "OCC1OC2OC3C(CO)OC(OC4C(CO)OC(OC5C(CO)OC(OC6C(CO)OC(OC7C(CO)OC(OC8C(CO)OC(OC9C(CO)OC(OC1C(O)C2O)C(O)C9O)C(O)C8O)C(O)C7O)C(O)C6O)C(O)C5O)C(O)C4O)C(O)C3O",
+      "nearest_train_y": -0.75
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "OC1CCCCC1",
+      "test_y": -0.3774,
+      "nearest_train_smiles": "OC1CCCCCCC1",
+      "nearest_train_y": -1.29
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "O=C1NC(=O)C2(CCCCCCCCCCC2)C(=O)N1",
+      "test_y": -5.8,
+      "nearest_train_smiles": "O=C1NC(=O)C2(CCCCC2)C(=O)N1",
+      "nearest_train_y": -3.06
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "O=C1CCCCCCCCCCCCN1",
+      "test_y": -2.6260000000000003,
+      "nearest_train_smiles": "O=C1CCCCCCCCN1",
+      "nearest_train_y": -1.0737
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "O=C1CCCCCO1",
+      "test_y": 0.9425469123,
+      "nearest_train_smiles": "O=C1CCCCCCCCCCCCCCO1",
+      "nearest_train_y": -5.9037897228
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "O=C1CCCCCCCCCCCC(=O)OCCO1",
+      "test_y": -4.2616951793,
+      "nearest_train_smiles": "O=C1CCCCCCCCCCC(=O)OCCO1",
+      "nearest_train_y": -3.533758505
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "C1=C\\CC/C=C/CC/C=C\\CC/1",
+      "test_y": -5.3651562541,
+      "nearest_train_smiles": "C1=C\\CC/C=C\\CC/1",
+      "nearest_train_y": -2.9659771733
+    },
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "O=C1CCCCCCCCCN1",
+      "test_y": -1.8862,
+      "nearest_train_smiles": "O=C1CCCCCCCCN1",
+      "nearest_train_y": -1.0737
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "dataset": "cyp3a4_substrate_carbonmangels",
+  "source_file": "data/tdc_group/cyp3a4_substrate_carbonmangels/1/data.csv",
+  "n_rows_total": 670,
+  "n_unparseable_smiles": 0,
+  "n_train_pool": 535,
+  "n_test": 135,
+  "cross_split_overlap": {
+    "exact_canonical_smiles": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    },
+    "inchikey_skeleton": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    },
+    "desalted_uncharged_parent": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    }
+  },
+  "within_split_duplication": {
+    "train_pool_canonical": {
+      "n_rows": 535,
+      "n_distinct": 533,
+      "n_duplicate_rows": 2,
+      "n_duplicate_groups": 2
+    },
+    "test_canonical": {
+      "n_rows": 135,
+      "n_distinct": 134,
+      "n_duplicate_rows": 1,
+      "n_duplicate_groups": 1
+    },
+    "train_pool_skeleton": {
+      "n_rows": 535,
+      "n_distinct": 533,
+      "n_duplicate_rows": 2,
+      "n_duplicate_groups": 2
+    },
+    "test_skeleton": {
+      "n_rows": 135,
+      "n_distinct": 133,
+      "n_duplicate_rows": 2,
+      "n_duplicate_groups": 2
+    }
+  },
+  "label_consistency": {
+    "canonical": {
+      "n_groups_with_conflicting_labels": 0,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 0.0
+    },
+    "skeleton": {
+      "n_groups_with_conflicting_labels": 1,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 1.0
+    },
+    "parent": {
+      "n_groups_with_conflicting_labels": 0,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 0.0
+    }
+  },
+  "near_duplicates_ecfp4": {
+    "frac_test_nn_sim_ge_0.5": 0.3333,
+    "frac_test_nn_sim_ge_0.7": 0.0444,
+    "frac_test_nn_sim_ge_0.9": 0.0,
+    "frac_test_nn_sim_ge_0.99": 0.0,
+    "nn_sim_mean": 0.4364,
+    "nn_sim_median": 0.4151,
+    "nn_sim_quantiles": {
+      "10": 0.2513,
+      "25": 0.3161,
+      "50": 0.4151,
+      "75": 0.5468,
+      "90": 0.6609,
+      "95": 0.6937
+    }
+  },
+  "nearest_neighbour_examples": [
+    {
+      "tanimoto": 0.87,
+      "test_smiles": "CO[C@H]1C=CO[C@@]2(C)Oc3c(C)c(O)c4c(O)c(c(/C=N\\N5CCN(C6CCCC6)CC5)c(O)c4c3C2=O)NC(=O)C(C)=CC=C[C@H](C)[C@H](O)[C@@H](C)[C@@H](O)[C@@H](C)[C@H](OC(C)=O)[C@H]1C",
+      "test_y": 0.0,
+      "nearest_train_smiles": "CO[C@H]1C=CO[C@@]2(C)Oc3c(C)c(O)c4c(O)c(c(/C=N\\N5CCN(C)CC5)c(O)c4c3C2=O)NC(=O)C(C)=CC=C[C@H](C)[C@H](O)[C@@H](C)[C@@H](O)[C@@H](C)[C@H](OC(C)=O)[C@H]1C",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.7647,
+      "test_smiles": "Clc1ccc([C@@H](Cn2ccnc2)OCc2ccsc2Cl)c(Cl)c1",
+      "test_y": 0.0,
+      "nearest_train_smiles": "Clc1ccc(CO[C@@H](Cn2ccnc2)c2ccc(Cl)cc2Cl)c(Cl)c1",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.7531,
+      "test_smiles": "COc1cc([C@@H]2c3cc4c(cc3[C@@H](O[C@@H]3O[C@@H]5CO[C@@H](C)O[C@H]5[C@H](O)[C@H]3O)[C@H]3COC(=O)[C@H]23)OCO4)cc(OC)c1O",
+      "test_y": 1.0,
+      "nearest_train_smiles": "COc1cc([C@@H]2c3cc4c(cc3[C@@H](O[C@@H]3O[C@@H]5CO[C@@H](c6cccs6)O[C@H]5[C@H](O)[C@H]3O)[C@H]3COC(=O)[C@H]23)OCO4)cc(OC)c1O",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.75,
+      "test_smiles": "CCc1nn(CCCN2CCN(c3cccc(Cl)c3)CC2)c(=O)n1CC",
+      "test_y": 1.0,
+      "nearest_train_smiles": "CCc1nn(CCCN2CCN(c3cccc(Cl)c3)CC2)c(=O)n1CCOc1ccccc1",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.7387,
+      "test_smiles": "CCC1=C[C@@H]2CN(C1)Cc1c([nH]c3ccccc13)[C@@](C(=O)OC)(c1cc3c(cc1OC)N(C)[C@H]1[C@@](O)(C(=O)OC)[C@H](OC(C)=O)[C@]4(CC)C=CCN5CC[C@]31[C@@H]54)C2",
+      "test_y": 1.0,
+      "nearest_train_smiles": "CC[C@]1(O)C[C@H]2CN(CCc3c([nH]c4ccccc34)[C@@](C(=O)OC)(c3cc4c(cc3OC)N(C)[C@H]3[C@@](O)(C(=O)OC)[C@H](OC(C)=O)[C@]5(CC)C=CCN6CC[C@]43[C@@H]65)C2)C1",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.7167,
+      "test_smiles": "C#C[C@]1(O)CC[C@H]2[C@@H]3CCC4=CCCC[C@@H]4[C@H]3C(=C)C[C@@]21CC",
+      "test_y": 0.0,
+      "nearest_train_smiles": "C#C[C@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@@H]4[C@H]3C(=C)C[C@@]21CC",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.697,
+      "test_smiles": "CO[C@H]1C=CO[C@@]2(C)Oc3c(C)c(O)c4c(O)c(cc(O)c4c3C2=O)NC(=O)C(C)=CC=C[C@H](C)[C@H](O)[C@@H](C)[C@@H](O)[C@@H](C)[C@H](OC(C)=O)[C@H]1C",
+      "test_y": 0.0,
+      "nearest_train_smiles": "CO[C@H]1C=CO[C@@]2(C)Oc3c(C)c(O)c4c(O)c(c(/C=N\\N5CCN(C)CC5)c(O)c4c3C2=O)NC(=O)C(C)=CC=C[C@H](C)[C@H](O)[C@@H](C)[C@@H](O)[C@@H](C)[C@H](OC(C)=O)[C@H]1C",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.6923,
+      "test_smiles": "CN1C(C(=O)Nc2ccccn2)=C(O)c2ccccc2S1(=O)=O",
+      "test_y": 0.0,
+      "nearest_train_smiles": "CN1C(C(=O)Nc2ccccn2)=C(O)c2sccc2S1(=O)=O",
+      "nearest_train_y": 0.0
+    },
+    {
+      "tanimoto": 0.6885,
+      "test_smiles": "COC(=O)C1=C(C)NC(C)=C(C(=O)OCCN(C)Cc2ccccc2)[C@H]1c1cccc([N+](=O)[O-])c1",
+      "test_y": 1.0,
+      "nearest_train_smiles": "CCOC(=O)C1=C(C)NC(C)=C(C(=O)OC)[C@@H]1c1cccc([N+](=O)[O-])c1",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.6842,
+      "test_smiles": "CC[C@]1(c2ccc(N)cc2)CCC(=O)NC1=O",
+      "test_y": 0.0,
+      "nearest_train_smiles": "CC[C@@]1(c2ccncc2)CCC(=O)NC1=O",
+      "nearest_train_y": 0.0
+    }
+  ]
+}

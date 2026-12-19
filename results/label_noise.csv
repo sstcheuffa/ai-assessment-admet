@@ -1,0 +1,10 @@
+dataset,n_test,frac_test_rows_repeated,mae_floor,r2_ceiling,y_sd
+caco2_wang,182,0.011,0.002,0.9992,0.6864
+clearance_hepatocyte_az,243,0.3292,6.1596,0.8842,48.0059
+clearance_microsome_az,221,0.0,0.0,1.0,43.0804
+half_life_obach,135,0.0148,0.0163,1.0,21.6991
+ld50_zhu,1478,0.0156,0.0029,0.9992,1.0586
+lipophilicity_astrazeneca,840,0.0,0.0,1.0,1.1869
+ppbr_az,559,0.6369,1.9637,0.9127,15.1523
+solubility_aqsoldb,1997,0.0,0.0,1.0,2.2946
+vdss_lombardo,226,0.0442,0.0062,1.0,5.4224

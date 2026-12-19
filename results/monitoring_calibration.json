@@ -1,0 +1,343 @@
+{
+  "corpus": {
+    "n_files": 41,
+    "n_rows_total": 188279,
+    "n_unique_smiles": 52665,
+    "files": {
+      "AMES.csv": {
+        "rows": 7255,
+        "sha256": "3bfbc3560dde6dd2ff69c88c42b624819c1ff121f3bb7eeeedb2bc9184096e39"
+      },
+      "BBB_Martins.csv": {
+        "rows": 1975,
+        "sha256": "3773a7e94221f10c309a1e463ff14570394042620daa3aaf1ccdbfed4637f928"
+      },
+      "Bioavailability_Ma.csv": {
+        "rows": 640,
+        "sha256": "5d7fc5af021125c1b2c6dbb42e6dae36d7449e046f89e4b7804b5e314b115d41"
+      },
+      "CYP1A2_Veith.csv": {
+        "rows": 12579,
+        "sha256": "a4ff15c00599d443f9f8d548c0b4b91dbd26279572031f03e37c978877398811"
+      },
+      "CYP2C19_Veith.csv": {
+        "rows": 12665,
+        "sha256": "85a0d44827c83eaa47a6a1595fbb6afa0648a35750e4c190aac2ae1849526ad2"
+      },
+      "CYP2C9_Substrate_CarbonMangels.csv": {
+        "rows": 666,
+        "sha256": "5bf8aa83ce5401c1e94a4b9657a3e8e219a2085512c45e99bfc2c4e92d37c82b"
+      },
+      "CYP2C9_Veith.csv": {
+        "rows": 12092,
+        "sha256": "c0375843ec08883f9c2126e441788e321b876eb1c037db4670e527aa0f0d10e6"
+      },
+      "CYP2D6_Substrate_CarbonMangels.csv": {
+        "rows": 664,
+        "sha256": "16991e1883ec8266fe8ec26e4f7f78e54ca10344b8d1f0442ad5c0a641a3d3e9"
+      },
+      "CYP2D6_Veith.csv": {
+        "rows": 13130,
+        "sha256": "593a3c442e343e4ca81de35829116e934bceb0302e1451206c0b8ccb62737021"
+      },
+      "CYP3A4_Substrate_CarbonMangels.csv": {
+        "rows": 667,
+        "sha256": "8bb6333f90975e0d12c9860ede18b798c3b991608c63c963469721f68bceb48c"
+      },
+      "CYP3A4_Veith.csv": {
+        "rows": 12328,
+        "sha256": "1c1f0eb81ae304bf74334f06bc999391970fe04924750a19bfd2859deb050d7a"
+      },
+      "Caco2_Wang.csv": {
+        "rows": 906,
+        "sha256": "02dbd48090f1058938e1da21cebdd7325d53e3fdb51160664c71f033602bd696"
+      },
+      "Carcinogens_Lagunin.csv": {
+        "rows": 278,
+        "sha256": "e19a1cf0d1a94db6bd8be72e83dc093c50d5143ac02e1af2c9b2bf4e9a04fd96"
+      },
+      "Clearance_Hepatocyte_AZ.csv": {
+        "rows": 1020,
+        "sha256": "af9fce647811ed170cb5df19b31e585f949b9d1676d78eef485180e777ed5bd7"
+      },
+      "Clearance_Microsome_AZ.csv": {
+        "rows": 1102,
+        "sha256": "1fe7e5d39872b67441080dd52416160715ec405beca357ee5d26edb7263e6d0e"
+      },
+      "ClinTox.csv": {
+        "rows": 1459,
+        "sha256": "f15d8ab79ae6a1a08e71116d30d2f6b63cf134277a3440755d5d7bb0431f7f26"
+      },
+      "DILI.csv": {
+        "rows": 475,
+        "sha256": "18f101315925fbe7feb4ec7a3a1cbef74817fbe2f627f41875185cdf89561987"
+      },
+      "HIA_Hou.csv": {
+        "rows": 578,
+        "sha256": "dd2f4820d31cd407670e2bc5302b29d5c4dfd188095f7f331374a43787437f76"
+      },
+      "Half_Life_Obach.csv": {
+        "rows": 665,
+        "sha256": "6949eced84bb6f7cc6fc7a77bde8bb6119566d3e21b058e298fb766c7019e027"
+      },
+      "HydrationFreeEnergy_FreeSolv.csv": {
+        "rows": 642,
+        "sha256": "a910af1d5641894b6ae8938e543017ccbe992fe2bd7d53e30c0a173399925ed1"
+      },
+      "LD50_Zhu.csv": {
+        "rows": 7342,
+        "sha256": "4bbbd347df0142055d6bf1457ce7dc42276819faa98345e97b7a915e90459a6a"
+      },
+      "Lipophilicity_AstraZeneca.csv": {
+        "rows": 4200,
+        "sha256": "0d6f6a66e07e21b6ce2bb7adaf8423b222f54ae296f73661d17c14a861e5cefb"
+      },
+      "NR-AR-LBD.csv": {
+        "rows": 6758,
+        "sha256": "df3b8ed786b4e14d8b10b0880b0cb7bdbd928c2d57562064ebc958bef4278245"
+      },
+      "NR-AR.csv": {
+        "rows": 7265,
+        "sha256": "b30c63cb725292eb9513e7214f1a0df88331295dd3ca9560086a040082c596e1"
+      },
+      "NR-AhR.csv": {
+        "rows": 6549,
+        "sha256": "9cff49c064d6f86c1890b178b6c0bfbdbff125367584731ad0686e37cad2acf2"
+      },
+      "NR-Aromatase.csv": {
+        "rows": 5821,
+        "sha256": "afceff497cf697a3388e07beec3313718b757662dc37d6d54baf6d1708b943f3"
+      },
+      "NR-ER-LBD.csv": {
+        "rows": 6955,
+        "sha256": "83f2c4d0234c4d8cff5aa4a18e541dbb8d74b9d850633b49867b7b9659da57f7"
+      },
+      "NR-ER.csv": {
+        "rows": 6193,
+        "sha256": "8e845027197bc600dcf815c390c78f4a94076fc96ed0e1228f1fd57a3e06d59d"
+      },
+      "NR-PPAR-gamma.csv": {
+        "rows": 6450,
+        "sha256": "bc4e9a9b1498273175575d74d84ab345e6e8331d9311f8dd58f07f8a15a55d07"
+      },
+      "PAMPA_NCATS.csv": {
+        "rows": 2034,
+        "sha256": "df00f8ee3b1f50888e733e83ab2555b75843dcbcc276cab89da8db6b7f769402"
+      },
+      "PPBR_AZ.csv": {
+        "rows": 1614,
+        "sha256": "70c65b98cbea170bd4ae5f935b71ddd12451d09d70a7f911f7662e320163376f"
+      },
+      "Pgp_Broccatelli.csv": {
+        "rows": 1212,
+        "sha256": "b9c002e757aea617bd1b78af6f3a6adf9f64b0da535e3451e560121171ab8614"
+      },
+      "SR-ARE.csv": {
+        "rows": 5832,
+        "sha256": "115d7e005616661af36fe4919d5a8107dc2f10aeac8798240d82f2b495e20bae"
+      },
+      "SR-ATAD5.csv": {
+        "rows": 7072,
+        "sha256": "b7a0b574ac7a3c2becbecc61167cef0099e242be9b8ef6d0a54a530af1a42828"
+      },
+      "SR-HSE.csv": {
+        "rows": 6467,
+        "sha256": "141b2387edcecfda5b7a08235a6a630fcc64f6736f02fa94570db14e9c7aa2ee"
+      },
+      "SR-MMP.csv": {
+        "rows": 5810,
+        "sha256": "40e4e1472359f24ac285c9b438bc8d85a31007b0cb6b29894b194492a5063fec"
+      },
+      "SR-p53.csv": {
+        "rows": 6774,
+        "sha256": "c4bfe7af51d50abcbccd86265f11d7a30267468076235d85948f646bcea02bb7"
+      },
+      "Skin_Reaction.csv": {
+        "rows": 404,
+        "sha256": "760cdafd4a8eddec03dd7faaadd942cef04ec58b997c98eb53dfdc6a9f8f98b3"
+      },
+      "Solubility_AqSolDB.csv": {
+        "rows": 9982,
+        "sha256": "7d43000a5e7a635a53f7f3b53f8b47a19a46c7dae8c3f786d4950cba68f13fc0"
+      },
+      "VDss_Lombardo.csv": {
+        "rows": 1111,
+        "sha256": "126d848091ec4f05e09692608e4407a606381919ad504331fbd95db039ca4af4"
+      },
+      "hERG.csv": {
+        "rows": 648,
+        "sha256": "3a805fe3fd080f1add23893c4c435a5b4acbf44a7b9e1523624bc0c45be713b4"
+      }
+    }
+  },
+  "corpus_composition": {
+    "n_molecules": 52665,
+    "n_unparseable": 10,
+    "n_with_element_outside_common_organic_set": 1213,
+    "frac_with_element_outside_common_organic_set": 0.02303,
+    "element_counts_outside_common_organic_set": {
+      "Na": 496,
+      "K": 68,
+      "Zn": 54,
+      "Ca": 53,
+      "Sn": 44,
+      "As": 44,
+      "Cu": 40,
+      "Fe": 36,
+      "Co": 31,
+      "Al": 31,
+      "Li": 31,
+      "Hg": 28,
+      "Cr": 26,
+      "Mn": 26,
+      "Ba": 19,
+      "Ni": 17,
+      "Mo": 16,
+      "Ti": 16,
+      "Mg": 15,
+      "Pt": 15,
+      "Sb": 14,
+      "Pb": 14,
+      "Sr": 12,
+      "Pd": 11,
+      "Zr": 11,
+      "V": 10,
+      "Au": 9,
+      "Cd": 9,
+      "Bi": 8,
+      "Cs": 7,
+      "Rh": 6,
+      "Y": 6,
+      "Gd": 6,
+      "Ag": 6,
+      "In": 6,
+      "Nd": 6,
+      "La": 5,
+      "Ce": 5,
+      "Nb": 4,
+      "W": 4,
+      "Dy": 3,
+      "Te": 3,
+      "Be": 3,
+      "Ru": 2,
+      "Ge": 2,
+      "Tl": 2,
+      "Lu": 2,
+      "Pr": 2,
+      "Sm": 2,
+      "Hf": 2,
+      "*": 1,
+      "Yb": 1,
+      "Tc": 1,
+      "Ir": 1,
+      "Re": 1,
+      "Ta": 1
+    },
+    "n_with_dummy_atom": 1,
+    "n_multi_fragment": 2161,
+    "n_formal_charge_above_2": 95,
+    "common_organic_set": [
+      "B",
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "H",
+      "I",
+      "N",
+      "O",
+      "P",
+      "S",
+      "Se",
+      "Si"
+    ]
+  },
+  "validation_policy": {
+    "allowed_elements": [
+      "B",
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "H",
+      "I",
+      "N",
+      "O",
+      "P",
+      "S",
+      "Se",
+      "Si"
+    ],
+    "min_heavy_atoms": 4,
+    "max_heavy_atoms": 70,
+    "min_mol_weight": 73.07748,
+    "max_mol_weight": 1038.1010600000122,
+    "max_formal_charge": 2,
+    "allow_multi_fragment": false,
+    "source": "size, weight and charge bounds from the central 99% of the union of the 41 TDC ADMET datasets ADMET-AI trains on; element whitelist curated (common organic set), not corpus-derived, because the corpus itself contains organometallics and dummy atoms"
+  },
+  "applicability_domain": {
+    "n_reference_molecules": 52655,
+    "n_input_smiles": 52665,
+    "n_unparseable": 10,
+    "k": 5,
+    "flag_percentile": 5.0,
+    "holdout_size": 2000,
+    "calibration_sample_cap": 2000,
+    "similarity_threshold": 0.32960712909698486,
+    "mahalanobis_threshold": 4.057064860389188,
+    "pca_components_retained": 7,
+    "pca_variance_target": 0.95,
+    "descriptors": [
+      "MolWt",
+      "MolLogP",
+      "TPSA",
+      "NumHDonors",
+      "NumHAcceptors",
+      "NumRotatableBonds",
+      "RingCount",
+      "FractionCSP3",
+      "NumAromaticRings",
+      "HeavyAtomCount",
+      "NumSaturatedRings",
+      "qed"
+    ],
+    "holdout_similarity_quantiles": {
+      "1": 0.2746348977088928,
+      "5": 0.32960712909698486,
+      "10": 0.37673553824424744,
+      "25": 0.4592750370502472,
+      "50": 0.5774812698364258,
+      "75": 0.7089393734931946,
+      "90": 0.7983638048171997
+    }
+  },
+  "drift_reference_features": [
+    "MolWt",
+    "MolLogP",
+    "TPSA",
+    "NumHDonors",
+    "NumHAcceptors",
+    "NumRotatableBonds",
+    "RingCount",
+    "FractionCSP3",
+    "NumAromaticRings",
+    "HeavyAtomCount",
+    "NumSaturatedRings",
+    "qed"
+  ],
+  "artifacts": {
+    "validation_policy.json": {
+      "sha256": "f790226dcc6302278373b4669619cffc8efed24961232ce5c808b36fd198bb42",
+      "bytes": 593
+    },
+    "applicability_domain.npz": {
+      "sha256": "55b414a44d0ddc4302a6f8328bbbb265f81331da1b1814f414eb31b630fadf96",
+      "bytes": 2026502
+    },
+    "drift_reference.npz": {
+      "sha256": "91c46cdf21ca76798bff9795e36b42b3f1f018c7ee5b0c7a4dcc270d34ebbc77",
+      "bytes": 1202398
+    }
+  }
+}

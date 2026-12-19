@@ -1,0 +1,156 @@
+{
+  "dataset": "bioavailability_ma",
+  "source_file": "data/tdc_group/bioavailability_ma/1/data.csv",
+  "n_rows_total": 640,
+  "n_unparseable_smiles": 0,
+  "n_train_pool": 512,
+  "n_test": 128,
+  "cross_split_overlap": {
+    "exact_canonical_smiles": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    },
+    "inchikey_skeleton": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    },
+    "desalted_uncharged_parent": {
+      "n_test_with_match_in_train_pool": 0,
+      "frac_test": 0.0,
+      "n_distinct_matched": 0
+    }
+  },
+  "within_split_duplication": {
+    "train_pool_canonical": {
+      "n_rows": 512,
+      "n_distinct": 512,
+      "n_duplicate_rows": 0,
+      "n_duplicate_groups": 0
+    },
+    "test_canonical": {
+      "n_rows": 128,
+      "n_distinct": 128,
+      "n_duplicate_rows": 0,
+      "n_duplicate_groups": 0
+    },
+    "train_pool_skeleton": {
+      "n_rows": 512,
+      "n_distinct": 512,
+      "n_duplicate_rows": 0,
+      "n_duplicate_groups": 0
+    },
+    "test_skeleton": {
+      "n_rows": 128,
+      "n_distinct": 124,
+      "n_duplicate_rows": 4,
+      "n_duplicate_groups": 4
+    }
+  },
+  "label_consistency": {
+    "canonical": {
+      "n_groups_with_conflicting_labels": 0,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 0.0
+    },
+    "skeleton": {
+      "n_groups_with_conflicting_labels": 0,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 0.0
+    },
+    "parent": {
+      "n_groups_with_conflicting_labels": 0,
+      "n_such_groups_spanning_the_split": 0,
+      "max_label_spread": 0.0
+    }
+  },
+  "near_duplicates_ecfp4": {
+    "frac_test_nn_sim_ge_0.5": 0.3516,
+    "frac_test_nn_sim_ge_0.7": 0.0469,
+    "frac_test_nn_sim_ge_0.9": 0.0156,
+    "frac_test_nn_sim_ge_0.99": 0.0078,
+    "nn_sim_mean": 0.435,
+    "nn_sim_median": 0.4054,
+    "nn_sim_quantiles": {
+      "10": 0.248,
+      "25": 0.3011,
+      "50": 0.4054,
+      "75": 0.5603,
+      "90": 0.6524,
+      "95": 0.687
+    }
+  },
+  "nearest_neighbour_examples": [
+    {
+      "tanimoto": 1.0,
+      "test_smiles": "OC(CCN1CCCCC1)(c1ccccc1)C1CCCCC1",
+      "test_y": 1.0,
+      "nearest_train_smiles": "OC(CCN1CCCC1)(c1ccccc1)C1CCCCC1",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.9636,
+      "test_smiles": "CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@H]2CCCC[C@@H]21",
+      "test_y": 0.0,
+      "nearest_train_smiles": "CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.7903,
+      "test_smiles": "CC(=O)O[C@H]1C[C@@H]2CC[C@@H]3[C@H](CC[C@@]4(C)[C@H]3C[C@H]([N+]3(C)CCCCC3)[C@@H]4OC(C)=O)[C@@]2(C)C[C@@H]1[N+]1(C)CCCCC1",
+      "test_y": 0.0,
+      "nearest_train_smiles": "CC(=O)O[C@H]1C[C@@H]2CC[C@@H]3[C@H](CC[C@@]4(C)[C@H]3C[C@H]([N+]3(C)CCCCC3)[C@@H]4OC(C)=O)[C@@]2(C)C[C@@H]1N1CCCCC1",
+      "nearest_train_y": 0.0
+    },
+    {
+      "tanimoto": 0.7541,
+      "test_smiles": "O=C1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5",
+      "test_y": 1.0,
+      "nearest_train_smiles": "C=CCN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)CC[C@@]3(O)[C@H]1C5",
+      "nearest_train_y": 0.0
+    },
+    {
+      "tanimoto": 0.7531,
+      "test_smiles": "COc1cc([C@@H]2c3cc4c(cc3[C@@H](O[C@@H]3O[C@@H]5CO[C@@H](c6cccs6)O[C@H]5[C@H](O)[C@H]3O)[C@H]3COC(=O)[C@H]23)OCO4)cc(OC)c1O",
+      "test_y": 1.0,
+      "nearest_train_smiles": "COc1cc([C@@H]2c3cc4c(cc3[C@@H](O[C@@H]3O[C@@H]5CO[C@@H](C)O[C@H]5[C@H](O)[C@H]3O)[C@H]3COC(=O)[C@H]23)OCO4)cc(OC)c1O",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.7059,
+      "test_smiles": "COc1c(N2C[C@@H]3CCCN[C@@H]3C2)c(F)cc2c(=O)c(C(=O)O)cn(C3CC3)c12",
+      "test_y": 1.0,
+      "nearest_train_smiles": "COc1c(N2CCNC(C)C2)c(F)cc2c(=O)c(C(=O)O)cn(C3CC3)c12",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.6885,
+      "test_smiles": "CCOC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1cccc([N+](=O)[O-])c1",
+      "test_y": 0.0,
+      "nearest_train_smiles": "COC(=O)C1=C(C)NC(C)=C(C(=O)OCCN(C)Cc2ccccc2)C1c1cccc([N+](=O)[O-])c1",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.6842,
+      "test_smiles": "CN(C)CCC=C1c2ccccc2COc2ccccc21",
+      "test_y": 1.0,
+      "nearest_train_smiles": "CN(C)CCC=C1c2ccccc2CCc2ccccc21",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.6727,
+      "test_smiles": "CCn1cc(C(=O)O)c(=O)c2cc(F)c(N3CCNCC3)cc21",
+      "test_y": 1.0,
+      "nearest_train_smiles": "O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O",
+      "nearest_train_y": 1.0
+    },
+    {
+      "tanimoto": 0.661,
+      "test_smiles": "COc1ccc2c3c1O[C@H]1[C@@H](O)C=C[C@H]4[C@@H](C2)N(C)CC[C@]314",
+      "test_y": 1.0,
+      "nearest_train_smiles": "COc1ccc2c3c1O[C@H]1[C@@H](O)CC[C@H]4[C@@H](C2)N(C)CC[C@]314",
+      "nearest_train_y": 0.0
+    }
+  ]
+}
