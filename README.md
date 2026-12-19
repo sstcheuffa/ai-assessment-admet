@@ -18,8 +18,10 @@ ICH expectations, and it is not a legal opinion. Where a regulatory question is
 adjacent, the document says what evidence exists and what a reviewer would still
 have to ask for.
 
-The write-up is in [`docs/CASE_STUDY.md`](docs/CASE_STUDY.md). Every number in it
-comes from a run in this repository; `results/` holds the raw output of those runs.
+The write-up is in [`docs/CASE_STUDY.md`](docs/CASE_STUDY.md), and as a published
+page at <https://claude.ai/artifact/9nLQ8MLxxPpuRGRD9QkX6L> (the same text, built
+from `docs/case-study.html`). Every number in it comes from a run in this
+repository; `results/` holds the raw output of those runs.
 
 ## What was done
 

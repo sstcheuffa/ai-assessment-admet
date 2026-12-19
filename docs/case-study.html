@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessing an ADMET model</title>
+<meta name="claude:search" content="An independent reproducibility and operations assessment of the open-source ADMET-AI v2 molecular property prediction model, written as a long technical report. It covers six findings on published accuracy figures, dataset leakage and label noise, container reproducibility, scaffold versus random splits across 160 retrained models, applicability-domain monitoring, and prediction audit trails. Reads like a lab or engineering review with data tables, code snippets and citations.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: single measured column of running text, with full-bleed data tables
+   that scroll on their own. Palette: cold slate neutrals, assay-teal accent. */
+:root {
+  --ink: #16202b;
+  --ink-soft: #46586b;
+  --paper: #fbfaf7;
+  --rule: #d9d5cc;
+  --accent: #0f6b6b;
+  --warn: #9a5212;
+  --panel: #f3f1ea;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e7e4dc;
+    --ink-soft: #a3aab4;
+    --paper: #12161b;
+    --rule: #2c343d;
+    --accent: #4fc3bd;
+    --warn: #e3a765;
+    --panel: #1a2026;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e7e4dc;
+  --ink-soft: #a3aab4;
+  --paper: #12161b;
+  --rule: #2c343d;
+  --accent: #4fc3bd;
+  --warn: #e3a765;
+  --panel: #1a2026;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px 96px; }
+main { max-width: 68ch; }
+
+header.masthead {
+  border-bottom: 1px solid var(--rule);
+  padding: 56px 0 28px;
+  margin-bottom: 40px;
+}
+.eyebrow {
+  font-size: 12.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+  max-width: 20ch;
+}
+.standfirst {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 60ch;
+  margin: 0 0 22px;
+}
+.byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.byline a { color: var(--accent); }
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.72rem;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  margin: 64px 0 6px;
+  text-wrap: balance;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+h2 .num {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.04rem;
+  letter-spacing: 0.005em;
+  margin: 38px 0 4px;
+}
+p { margin: 0 0 1.05em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--panel);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 0 0 1.3em;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+ul, ol { margin: 0 0 1.2em; padding-left: 1.35em; }
+li { margin-bottom: 0.45em; }
+li::marker { color: var(--ink-soft); }
+
+.callout {
+  border-left: 3px solid var(--warn);
+  background: var(--panel);
+  padding: 14px 18px;
+  margin: 0 0 1.4em;
+  font-size: 15.5px;
+}
+.callout p:last-child { margin-bottom: 0; }
+
+.note {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+figure { margin: 26px 0 30px; max-width: 1060px; }
+figure figcaption {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 10px;
+  max-width: 72ch;
+}
+.scroller { overflow-x: auto; border: 1px solid var(--rule); border-radius: 5px; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  font-size: 14.5px;
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 14px 10px;
+  color: var(--ink);
+}
+th, td {
+  text-align: right;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 14ch; }
+thead th {
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--ink-soft);
+}
+tbody tr:last-child td { border-bottom: none; }
+td.up { color: var(--warn); font-weight: 600; }
+td.flat { color: var(--ink-soft); }
+.pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+.pill.sig { color: var(--warn); }
+.pill.ok { color: var(--accent); }
+
+.summary-list { list-style: none; padding: 0; counter-reset: f; }
+.summary-list > li {
+  counter-increment: f;
+  position: relative;
+  padding-left: 42px;
+  margin-bottom: 20px;
+}
+.summary-list > li::before {
+  content: counter(f);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.disclaimer {
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 16px 18px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0 0 1.4em;
+}
+.disclaimer strong { color: var(--ink); }
+
+footer {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+footer h2 { border-top: none; padding-top: 0; margin-top: 32px; }
+footer ul { padding-left: 1.2em; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px 72px; }
+  h2 { margin-top: 48px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Independent assessment</p>
+  <h1>What a reproducibility review of an ADMET model actually finds</h1>
+  <p class="standfirst">Six findings from 160 retrained models, 22 audited benchmark datasets and three monitored prediction batches, on one of the better open ADMET predictors.</p>
+  <p class="byline">
+    <span>Subject: <a href="https://github.com/swansonk14/admet_ai">ADMET-AI</a> v2, commit <code>c65bf04</code></span>
+    <span>December 2026</span>
+    <span>Self-funded, unsolicited</span>
+  </p>
+</header>
+
+<main>
+
+<div class="disclaimer">
+  <p><strong>This is not a compliance assessment and contains no legal opinion.</strong> It does not state or imply that any artefact here meets GxP, 21&nbsp;CFR Part&nbsp;11, Annex&nbsp;11, ICH or EMA expectations. Where a regulatory question is adjacent, it says what evidence exists and what a reviewer would still have to ask for.</p>
+</div>
+
+<h2 style="border-top:none;padding-top:0;margin-top:32px;">Summary</h2>
+
+<p>Every number below traces to a run in the accompanying repository. Nothing is estimated, and nothing is quoted from a paper without saying so.</p>
+
+<ol class="summary-list">
+  <li><strong>The accuracy figures ADMET-AI ships inside the package, and displays in its web UI, are not held-out numbers.</strong> They come from Chemprop's default <em>random</em> 80/10/10 split of the all-TDC corpus, not the scaffold split the leaderboard uses. Re-scoring the distributed checkpoints on TDC's official test molecules gives a more optimistic figure in <strong>all 22 datasets without exception</strong> — BBB AUROC 0.950 against a shipped 0.900, Caco-2 R² 0.848 against 0.707 — because those molecules were in the training corpus.</li>
+  <li><strong>TDC's splits are clean. Its datasets are not.</strong> Zero exact duplicates cross the train/test boundary in any of the 22 sets. But 64% of PPBR_AZ's test rows are repeat measurements of the same molecule, every duplicate group disagrees with itself, and the widest disagreement is 62.8 percentage points. That puts a hard ceiling of R²&nbsp;≈&nbsp;0.91 on the endpoint for any structure-based model.</li>
+  <li><strong>Inference is bit-for-bit reproducible; training provenance is not.</strong> Predictions hash identically across a host virtualenv and a container. Base images are tag-pinned, the upstream datasets have no content-addressed release, and the paper describes a different model version than the one you can install.</li>
+  <li><strong>The split explains some of finding&nbsp;1, but not most of it.</strong> Under a controlled comparison — same data, same architecture, only the split changed — random splitting buys a mean of +0.026 AUROC and +0.074 Spearman, not the +0.05 to +0.20 seen in finding&nbsp;1. Two endpoints are worse than they look: Bioavailability_Ma scores AUROC <strong>0.462</strong> under the honest protocol, below chance, consistently.</li>
+  <li><strong>A similarity-only applicability domain would have missed every out-of-domain molecule that mattered.</strong> Of 120 peptides fed to the model, zero were refused by input validation and zero were flagged on fingerprint similarity — but 112 were caught in descriptor space. The model returned confident numbers for all of them.</li>
+  <li><strong>The audit trail answers "where did this number come from" and not "was the process under control".</strong> It is tamper-evident, not tamper-proof; it records an OS account, not an authenticated person; and nothing in it is validated in the sense this industry means by that word.</li>
+</ol>
+
+<p>There is also a methodological aside in finding&nbsp;4 that applies to every TDC leaderboard: the quoted ± is <strong>5.3× smaller</strong> than the seed-to-seed variation when the test set is allowed to vary, because TDC holds the test set fixed across all five seeds. It is not the uncertainty on the number.</p>
+
+<h2>Why this exists</h2>
+
+<p>A medicinal chemistry team reads a number out of a property-prediction model and makes a decision with it: synthesise this analogue, drop that series, flag this compound for a cardiac safety assay. The model's headline accuracy figure is what justifies the weight placed on that number.</p>
+
+<p>This report asks a narrow engineering question about one specific, good, openly available model: <strong>if you had to defend a prediction from it, what evidence would you actually have?</strong> Not whether the science is right — that is not my field — but whether the number is reproducible, whether the accuracy figure attached to it describes the situation it is being used in, and whether a deployment would notice when it stopped being true.</p>
+
+<p>I am not a drug scientist. I build and operate regulated infrastructure. What follows is the kind of review an SRE gives a service before taking it on call, applied to a model instead of a service.</p>
+
+<h3>What was assessed</h3>
+
+<p><a href="https://github.com/swansonk14/admet_ai">ADMET-AI</a> v2, commit <code>c65bf0418e19c65d7228f9e40da5d0152aade756</code> (21 February 2026) — Chemprop multitask models trained on the Therapeutics Data Commons (TDC) ADMET datasets, published by Swanson, Walther, Leitz, Mukherjee, Wu, Shivnaraine and Zou (<a href="https://doi.org/10.1093/bioinformatics/btae416"><em>Bioinformatics</em> 40(7):btae416, 2024</a>).</p>
+
+<p>It was chosen because it is one of the better open models in this space, is MIT licensed, is actively maintained, ships with reproduction instructions, and provides a public web server that non-specialists actually use. The point of reviewing a good model is that its weaknesses are the ones that survive peer review, and therefore the ones a deployment inherits.</p>
+
+<h2><span class="num">Finding 1</span>The accuracy figures the model ships are not held-out numbers</h2>
+
+<p>ADMET-AI ships a table of per-endpoint accuracy figures inside the Python package, at <code>admet_ai/resources/data/admet.csv</code>. The web application reads that table and displays the figure next to the corresponding prediction. If you use ADMET-AI, this table is the accuracy claim you are relying on.</p>
+
+<p>Reading the authors' own reproduction pipeline, those figures are produced by <code>scripts/train_tdc_admet_all.py</code>, which runs <code>chemprop train</code> on the merged all-TDC multitask corpus, and <code>scripts/evaluate_tdc_admet_all_multitask.py</code>, which scores the <code>test_predictions.csv</code> those runs emit.</p>
+
+<p>Neither script passes a split argument. Chemprop 2.2.2's CLI defaults are <code>--split RANDOM</code> and <code>--split-sizes 0.8 0.1 0.1</code>:</p>
+
+<pre><code>split_args.add_argument(
+    "--split", "--split-type",
+    type=uppercase,
+    default="RANDOM",
+    choices=list(SplitType.keys()),
+    ...
+)
+split_args.add_argument(
+    "--split-sizes", type=float, nargs=3,
+    default=[0.8, 0.1, 0.1], ...
+)</code></pre>
+
+<p class="note">— <code>chemprop/cli/train.py</code>, lines 531–546 of the installed package.</p>
+
+<p>So the shipped figures are a <strong>uniform random</strong> 10% hold-out of the merged corpus. Not the scaffold split the TDC ADMET leaderboard uses, and not the protocol the paper's benchmark results use. The <code>docs/reproduce.md</code> step that generates them is captioned "Evaluate Chemprop ADMET predictors trained on the TDC ADMET Benchmark Group data", which is not what the preceding step trains.</p>
+
+<p>That matters because random and scaffold splits measure different things. A random split lets near-identical analogues of a test molecule sit in training; a scaffold split is designed to prevent exactly that. For a model used to score <em>new</em> chemical series, the scaffold number is the relevant one.</p>
+
+<h3>What you measure if you do the obvious QA check</h3>
+
+<p>The first thing a QA engineer does is take the distributed artefact and run it over a known held-out test set. I did that: the ten checkpoints that ship inside the package, run over TDC's official held-out test molecules for all 22 benchmark datasets.</p>
+
+<div class="callout">
+  <p>Those molecules are inside the corpus the distributed checkpoints were trained on, so this is <strong>not</strong> a held-out evaluation, and the right-hand column below must not be read as one. The point is to quantify how far wrong that check goes.</p>
+</div>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Distributed ADMET-AI v2 checkpoints, scored on TDC's official test molecules</caption>
+<thead><tr><th>Dataset</th><th>Metric</th><th>Shipped table</th><th>Re-scored</th><th>Direction</th></tr></thead>
+<tbody>
+<tr><td>BBB_Martins</td><td>AUROC</td><td>0.900</td><td class="up">0.950</td><td>more optimistic</td></tr>
+<tr><td>hERG</td><td>AUROC</td><td>0.839</td><td class="up">0.912</td><td>more optimistic</td></tr>
+<tr><td>DILI</td><td>AUROC</td><td>0.882</td><td class="up">0.956</td><td>more optimistic</td></tr>
+<tr><td>AMES</td><td>AUROC</td><td>0.882</td><td class="up">0.930</td><td>more optimistic</td></tr>
+<tr><td>Bioavailability_Ma</td><td>AUROC</td><td>0.716</td><td class="up">0.841</td><td>more optimistic</td></tr>
+<tr><td>CYP2C9_Substrate</td><td>AUPRC</td><td>0.370</td><td class="up">0.568</td><td>more optimistic</td></tr>
+<tr><td>Caco2_Wang</td><td>R²</td><td>0.707</td><td class="up">0.848</td><td>more optimistic</td></tr>
+<tr><td>Lipophilicity_AZ</td><td>R²</td><td>0.771</td><td class="up">0.892</td><td>more optimistic</td></tr>
+<tr><td>Solubility_AqSolDB</td><td>R²</td><td>0.817</td><td class="up">0.896</td><td>more optimistic</td></tr>
+<tr><td>LD50_Zhu</td><td>R²</td><td>0.596</td><td class="up">0.809</td><td>more optimistic</td></tr>
+<tr><td>Clearance_Microsome_AZ</td><td>R²</td><td>0.277</td><td class="up">0.707</td><td>more optimistic</td></tr>
+<tr><td>Half_Life_Obach</td><td>R²</td><td>−2.39</td><td class="up">−0.09</td><td>more optimistic</td></tr>
+<tr><td>VDss_Lombardo</td><td>R²</td><td>−1.21</td><td class="up">−0.30</td><td>more optimistic</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>13 of the 22 datasets shown. The full table, including the nine omitted for space, is in <code>results/shipped_model_eval.json</code>.</figcaption>
+</figure>
+
+<p><strong>Every single one of the 22 datasets moves in the optimistic direction. Not one gets worse.</strong> A uniform direction across 22 independent datasets is what memorisation looks like. It is not what sampling noise looks like.</p>
+
+<p>For scale, TDC's own architecture-matched baseline, <em>Chemprop-RDKit</em>, scores <strong>0.869 ± 0.027</strong> AUROC on BBB_Martins under the official scaffold protocol (<a href="https://tdcommons.ai/benchmark/admet_group/07bbb/">TDC leaderboard</a>). So for this one endpoint there are three numbers in circulation — roughly 0.87 under the honest protocol, 0.900 in the shipped table, 0.950 if you re-score the distributed model on the benchmark — and nothing in the package distinguishes them. ADMET-AI does not appear on that leaderboard under its own name; the paper reports benchmark-group results in a supplementary table I was not able to retrieve, so Chemprop-RDKit is used here as the architecture-matched reference point, not as a stand-in for ADMET-AI's own submission.</p>
+
+<h3>A second, quieter mismatch</h3>
+
+<p>TDC's leaderboard scores VDss, Half-Life and both Clearance endpoints with <strong>Spearman correlation</strong>, and the CYP inhibition and substrate endpoints with <strong>AUPRC</strong> (<a href="https://tdcommons.ai/benchmark/admet_group/overview/">protocol</a>). The shipped table reports R²/MAE and AUROC for those same endpoints. So even setting the split aside, several shipped figures are not comparable to the leaderboard figures a reader would mentally place beside them. R² in particular is brutal on these endpoints — it goes negative — while Spearman stays usable, because rank order survives where calibration does not.</p>
+
+<h3>What I am not saying</h3>
+
+<p>I am not saying the model is bad, that the authors did anything improper, or that the predictions are wrong. The paper is explicit that the production models are multitask models trained on all the data, and a different thing from the benchmark models. The failure is one of <strong>artefact packaging</strong>: the accuracy claim that travels with the artefact, into a UI a non-specialist reads, describes a different model under a different protocol than the one being used, and nothing in the artefact says so.</p>
+
+<p>That is a class of defect I see constantly in production systems. The metric is correct somewhere, and is displayed somewhere else.</p>
+
+<h2><span class="num">Finding 2</span>The splits are sound. The datasets under them are not.</h2>
+
+<p>I audited all 22 benchmark datasets for leakage across the train/test boundary. I expected to find some. I did not.</p>
+
+<p><strong>Exact duplicates across the split boundary: zero, in all 22 datasets.</strong> TDC's scaffold split does the job it claims to do. Near-duplicate pressure is low too: the median test molecule's nearest training neighbour sits at ECFP4 Tanimoto 0.29–0.60 depending on the dataset, and only 0–3.3% of test molecules have a neighbour at ≥ 0.90. That is a well-constructed split, and it deserves saying plainly.</p>
+
+<p>Three narrower leakage channels do exist, and a string comparison misses all three.</p>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Test molecules matching a training molecule under a looser identity</caption>
+<thead><tr><th>Dataset</th><th>Same heavy-atom skeleton</th><th>Same desalted parent</th></tr></thead>
+<tbody>
+<tr><td>hERG</td><td class="up">6 / 132 (4.5%)</td><td>6 / 132</td></tr>
+<tr><td>Solubility_AqSolDB</td><td>0 / 1997</td><td>11 / 1997</td></tr>
+<tr><td>CYP2C9_Veith</td><td>1 / 2419</td><td>6 / 2419</td></tr>
+<tr><td>CYP2D6_Veith</td><td>1 / 2626</td><td>4 / 2626</td></tr>
+<tr><td>CYP3A4_Veith</td><td>1 / 2467</td><td>2 / 2467</td></tr>
+<tr><td>AMES</td><td>3 / 1457</td><td>0 / 1457</td></tr>
+<tr><td>BBB_Martins</td><td>1 / 406</td><td>1 / 406</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>Skeleton identity is the first block of the InChIKey: the same heavy-atom graph, differing at most in stereochemistry, isotopes or protonation. Datasets with no matches on either measure are omitted.</figcaption>
+</figure>
+
+<p>Small in absolute terms. But on hERG — 648 molecules, the dataset most likely to be used for a safety call — 4.5% of the test set is a stereoisomer or protonation variant of something in training. One of those hERG pairs carries <em>opposite</em> labels across the split, which means part of that test set is not answerable by any structure-based model.</p>
+
+<h3>The real problem is inside the splits</h3>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Duplicate rows and label disagreement within each split</caption>
+<thead><tr><th>Dataset</th><th>Dup. rows, train pool</th><th>Dup. rows, test</th><th>Groups disagreeing with themselves</th><th>Widest disagreement</th></tr></thead>
+<tbody>
+<tr><td>PPBR_AZ</td><td class="up">777 / 2231 (35%)</td><td class="up">216 / 559 (39%)</td><td class="up">691</td><td>62.8 pp</td></tr>
+<tr><td>Clearance_Hepatocyte_AZ</td><td class="up">153 / 970 (16%)</td><td>40 / 243 (16%)</td><td class="up">193</td><td>145.4 µL/min/10⁶ cells</td></tr>
+<tr><td>LD50_Zhu</td><td>31 / 5907</td><td>12 / 1478</td><td>30</td><td>—</td></tr>
+<tr><td>BBB_Martins</td><td>43 / 1624</td><td>12 / 406</td><td>10</td><td>label flip</td></tr>
+<tr><td>VDss_Lombardo</td><td>14 / 904</td><td>5 / 226</td><td>17</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</figure>
+
+<p>In PPBR_AZ, <em>every</em> duplicate group disagrees with itself. The same molecule is recorded with plasma protein binding values up to 62.8 percentage points apart. In Clearance_Hepatocyte_AZ the same molecule appears at both ends of a 3–150 range.</p>
+
+<p>A model takes a structure and returns one number. It cannot distinguish those rows. So the disagreement is a hard floor under the achievable error, independent of architecture, data volume or training budget. I computed that floor on the official test splits by treating each group of identical molecules as repeated measurements and scoring the best possible structure-based predictor.</p>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Best accuracy any structure-based model can reach on these test sets</caption>
+<thead><tr><th>Dataset</th><th>Test rows that are repeats</th><th>Best achievable MAE</th><th>Best achievable R²</th></tr></thead>
+<tbody>
+<tr><td>PPBR_AZ</td><td class="up">63.7%</td><td>1.96</td><td class="up">0.913</td></tr>
+<tr><td>Clearance_Hepatocyte_AZ</td><td class="up">32.9%</td><td>6.16</td><td class="up">0.884</td></tr>
+<tr><td>VDss_Lombardo</td><td>4.4%</td><td>0.006</td><td class="flat">~1.00</td></tr>
+<tr><td>LD50_Zhu</td><td>1.6%</td><td>0.003</td><td class="flat">0.999</td></tr>
+<tr><td>Caco2_Wang</td><td>1.1%</td><td>0.002</td><td class="flat">0.999</td></tr>
+<tr><td>Half_Life_Obach</td><td>1.5%</td><td>0.016</td><td class="flat">~1.00</td></tr>
+<tr><td>Lipophilicity_AZ</td><td>0.0%</td><td>0.000</td><td class="flat">1.000</td></tr>
+<tr><td>Solubility_AqSolDB</td><td>0.0%</td><td>0.000</td><td class="flat">1.000</td></tr>
+<tr><td>Clearance_Microsome_AZ</td><td>0.0%</td><td>0.000</td><td class="flat">1.000</td></tr>
+</tbody>
+</table>
+</div>
+</figure>
+
+<p>Two consequences, and they pull in opposite directions, which is why both need stating.</p>
+
+<ul>
+  <li>On PPBR_AZ and Clearance_Hepatocyte_AZ, R² can never exceed ~0.91 and ~0.88. A reported 0.59 against a ceiling of 0.91 is a different claim from 0.59 against 1.00. It is closer to the ceiling than it looks.</li>
+  <li>But the MAE floors (1.96 and 6.16) are far below the reported MAEs (6.85 and 32.7). So on these two datasets label noise is <strong>not</strong> the binding constraint. The model has room to improve that the data does not forbid.</li>
+</ul>
+
+<p>Reporting only the first half of that would have been the convenient story. It is not the whole one.</p>
+
+<p>This is a dataset-provenance finding, not an ADMET-AI finding. ADMET-AI consumed TDC as given, which is the normal and correct thing to do. But anyone building a decision process on these endpoints needs to know that a third of PPBR_AZ's test set is repeat measurements of the same compounds disagreeing with each other.</p>
+
+<h2><span class="num">Finding 3</span>Reproducibility: the inference path is solid, the training path is not pinned</h2>
+
+<h3>What reproduces</h3>
+
+<p>Predictions on a fixed ten-molecule probe produce a byte-identical SHA-256 in a host virtualenv and in the container built from the repository's <code>Dockerfile</code>. Within a process, three repeated runs over each of the 22 test sets gave a maximum absolute difference of exactly 0.0: there is no nondeterminism in the forward pass on CPU.</p>
+
+<p>That is a real and non-trivial property. A great many deployed models cannot say it.</p>
+
+<p>The container also builds, the 36-test suite passes inside it, and running the whole monitoring demo inside the container reproduced the host run exactly — same release counts, same flag counts, same drift verdicts. The environment is not just specified but exercised.</p>
+
+<h3>What does not</h3>
+
+<ul>
+  <li><strong>Base images are pinned by tag, not digest.</strong> <code>python:3.13-slim</code> resolves to whatever that tag points at today. I deliberately did not invent a digest to write in: a digest the builder did not resolve themselves is a guess, and a wrong one fails the build in a way that looks like a network fault. The <code>Dockerfile</code> says where to put the real one.</li>
+  <li><strong>The datasets have no content-addressed release.</strong> TDC serves its ADMET archives from a Dataverse endpoint with no immutable version identifier exposed through the API. I recorded a SHA-256 for every materialised split file and raw archive instead, which lets a later run prove it got the same bytes, but cannot make the upstream reissue them.</li>
+  <li><strong>ADMET-AI v1 and v2 are different models.</strong> The paper and the public web server are v1 (Chemprop with RDKit descriptors). The installable package is v2 (Chemprop 2, no RDKit features), retrained from scratch, and the README is explicit that predictions will not match. A citation to the paper is therefore not a citation to the artefact you installed. The 1.4.0 tag is still available, which is more than most projects manage.</li>
+  <li><strong>Two mutually incompatible environments.</strong> PyTDC 1.1.15 pins <code>cellxgene-census==1.15.0</code>, which has no wheel for current Python versions and has nothing to do with ADMET. Installing PyTDC alongside Chemprop is impossible; ADMET-AI's own documentation tells you to keep a separate Python 3.10 environment purely to download data. I resolved it by installing PyTDC with <code>--no-deps</code> and pinning the packages its loaders actually import, which also let both stages run on the same Python 3.13. It works, but "install this with dependency resolution disabled" is a step that will not survive a validated software process unaltered.</li>
+  <li><strong>Training is not bit-reproducible across hardware.</strong> Everything here ran on four CPU cores with no GPU. I make no claim that GPU training reproduces these checkpoints.</li>
+</ul>
+
+<h3>Did the published numbers reproduce?</h3>
+
+<p>Partly, and the honest answer has three parts. The <strong>shipped accuracy table</strong> could not be reproduced as a held-out evaluation, because it is not one; I reproduced its <em>provenance</em> from source instead, which is the more useful result. The <strong>inference artefact</strong> reproduces exactly across environments. The <strong>benchmark-group numbers</strong> I regenerated myself under the official protocol, below — but with Chemprop 2.2.2 single-task models, not a replication of the paper's v1 Chemprop-RDKit runs, and the paper's own per-dataset table was in a supplementary file I could not retrieve. So I can neither claim to have reproduced it nor to have failed to.</p>
+
+<h2><span class="num">Finding 4</span>How much of a headline number is the split</h2>
+
+<p>To separate "the split was generous" from "the model is good", the two have to be varied one at a time. I retrained <strong>160 Chemprop models</strong>: 16 of the 22 benchmark datasets, two split regimes, five seeds each. Identical architecture, identical epochs, identical Chemprop version. The only difference between arms is how the test set was drawn.</p>
+
+<ul>
+  <li><strong>scaffold</strong> — TDC's official held-out scaffold test split, with TDC's own 5-fold train/validation resplit of the remaining pool. The leaderboard protocol.</li>
+  <li><strong>random</strong> — the same molecules, the same train/validation/test <em>sizes</em>, test set drawn uniformly at random. The regime ADMET-AI's shipped table uses.</li>
+</ul>
+
+<p class="note">The six largest datasets (the three CYP inhibition panels at 12k–13k molecules, Solubility_AqSolDB at 10k, AMES and LD50_Zhu at ~7k) were excluded for compute cost on four CPU cores, not for their results. These are single-task models where ADMET-AI's production models are multitask, so the arms are comparable to each other but not directly to ADMET-AI's own figures.</p>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Classification: mean of five seeds</caption>
+<thead><tr><th>Dataset</th><th>Scaffold AUROC</th><th>Random AUROC</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td>Bioavailability_Ma</td><td>0.462 ± 0.010</td><td>0.643 ± 0.064</td><td class="up">+0.181</td></tr>
+<tr><td>CYP3A4_Substrate</td><td>0.567 ± 0.003</td><td>0.639 ± 0.035</td><td class="up">+0.072</td></tr>
+<tr><td>hERG</td><td>0.776 ± 0.007</td><td>0.816 ± 0.034</td><td class="up">+0.041</td></tr>
+<tr><td>BBB_Martins</td><td>0.871 ± 0.006</td><td>0.911 ± 0.014</td><td class="up">+0.040</td></tr>
+<tr><td>Pgp_Broccatelli</td><td>0.909 ± 0.004</td><td>0.924 ± 0.022</td><td class="up">+0.015</td></tr>
+<tr><td>CYP2D6_Substrate</td><td>0.776 ± 0.005</td><td>0.762 ± 0.024</td><td class="flat">−0.014</td></tr>
+<tr><td>DILI</td><td>0.914 ± 0.005</td><td>0.883 ± 0.034</td><td class="flat">−0.032</td></tr>
+<tr><td>HIA_Hou</td><td>0.941 ± 0.013</td><td>0.909 ± 0.035</td><td class="flat">−0.032</td></tr>
+<tr><td>CYP2C9_Substrate</td><td>0.628 ± 0.004</td><td>0.593 ± 0.043</td><td class="flat">−0.035</td></tr>
+</tbody>
+</table>
+</div>
+</figure>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Regression: mean of five seeds</caption>
+<thead><tr><th>Dataset</th><th>Scaffold ρ</th><th>Random ρ</th><th>Gap</th><th>Scaffold R²</th><th>Random R²</th></tr></thead>
+<tbody>
+<tr><td>Half_Life_Obach</td><td>0.104</td><td>0.281</td><td class="up">+0.177</td><td>−0.238</td><td>−0.203</td></tr>
+<tr><td>Clearance_Hepatocyte_AZ</td><td>0.343</td><td>0.473</td><td class="up">+0.129</td><td>0.059</td><td>0.177</td></tr>
+<tr><td>PPBR_AZ</td><td>0.647</td><td>0.731</td><td class="up">+0.084</td><td>0.357</td><td>0.572</td></tr>
+<tr><td>Clearance_Microsome_AZ</td><td>0.451</td><td>0.509</td><td class="up">+0.058</td><td>0.128</td><td>0.198</td></tr>
+<tr><td>VDss_Lombardo</td><td>0.475</td><td>0.529</td><td class="up">+0.054</td><td>−0.094</td><td>−0.067</td></tr>
+<tr><td>Caco2_Wang</td><td>0.798</td><td>0.813</td><td>+0.015</td><td>0.700</td><td>0.695</td></tr>
+<tr><td>Lipophilicity_AZ</td><td>0.860</td><td>0.863</td><td>+0.003</td><td>0.758</td><td>0.722</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>ρ is Spearman rank correlation, the metric TDC uses for these four excretion and distribution endpoints.</figcaption>
+</figure>
+
+<h3>What this says</h3>
+
+<p><strong>The split effect is real, modest on average, and highly heterogeneous.</strong> Mean AUROC gap +0.026 (median +0.015), positive in 5 of 9 datasets. Spearman is the consistent one: positive in <strong>7 of 7</strong> regression datasets, mean +0.074. R² mean +0.060.</p>
+
+<p>So a random split does make a model look better, but typically by one to four AUROC points, not by the five to twenty points seen in finding 1. <strong>Split choice alone does not explain the finding 1 gap.</strong> The remainder has to come from somewhere else, and the obvious candidate is that the distributed checkpoints were trained on the molecules being scored. I cannot prove that decomposition rigorously, because my panel is single-task and ADMET-AI's production models are multitask, so I will not claim it as proven. But the magnitudes do not permit the split to be the whole story.</p>
+
+<p>Taking BBB_Martins as the one endpoint where all four numbers exist: <strong>0.871</strong> (my scaffold arm, matching TDC's own Chemprop-RDKit baseline at 0.869 almost exactly, which is a useful check that my pipeline is sane) → <strong>0.911</strong> (my random arm) → <strong>0.900</strong> (ADMET-AI's shipped table) → <strong>0.950</strong> (distributed model re-scored on molecules it saw in training). Each step up is a change in protocol, not in capability.</p>
+
+<p><strong>Two endpoints are worse than they look.</strong> Bioavailability_Ma scores AUROC 0.462 under the honest protocol — below chance, consistently, across five seeds with a standard deviation of 0.010. CYP3A4_Substrate manages 0.567. A single-task graph model on these endpoints is not learning anything transferable to a new scaffold. Anyone using an oral-bioavailability prediction to triage a novel series should know that. ADMET-AI's multitask model does better here, 0.716 in its own table, which is a genuine argument for multitask learning on small, hard endpoints, and worth saying since most of this section is critical.</p>
+
+<h3>The finding I did not expect: the error bars mean something different in each arm</h3>
+
+<p>Averaged across the panel, the standard deviation across five seeds is <strong>5.3× larger in the random arm than in the scaffold arm</strong> for AUROC (0.034 against 0.006), 2.4× for R², 1.4× for Spearman.</p>
+
+<p>That is not because random splits produce noisier models. It is because in TDC's protocol <strong>the test set is identical across all five seeds</strong> — only the train/validation partition is resampled. In the random arm the test set is redrawn every seed. So the ± on a TDC leaderboard entry measures sensitivity to the train/validation partition, and says nothing at all about sensitivity to which molecules landed in the test set.</p>
+
+<p>That matters when reading any of these leaderboards. A quoted 0.871 ± 0.006 invites the reading "±0.006 is the uncertainty on this number". It is not. On a 406-molecule test set the binomial uncertainty alone is far larger, and my random arm, where the test set does vary, shows 0.014 on the same endpoint. The honest reading of a TDC error bar is "this is how much the number moves if you reshuffle training, holding the test set fixed", which is a narrower claim than readers give it credit for.</p>
+
+<h2><span class="num">Finding 5</span>A deployed model cannot tell you it is out of its depth</h2>
+
+<p>Everything above is about the accuracy claim. This section is about the thing that has no claim attached at all.</p>
+
+<p>ADMET-AI returns a number for every molecule it can featurise. There is no signal in the output distinguishing a molecule from the middle of its training distribution from one it has never seen anything like. For a platform whose stated purpose is screening <em>large-scale chemical libraries</em>, that is the gap that matters operationally: the published accuracy is an average over molecules drawn from the training distribution, and a library is not that.</p>
+
+<p>So I built the missing layer and ran it.</p>
+
+<p><strong>Input validation.</strong> Rules split explicitly into <em>error</em> (prediction withheld) and <em>warning</em> (prediction issued, flag attached). Size, weight and charge bounds derived from the model's own training corpus at the central 99%, not asserted.</p>
+
+<p><strong>Applicability domain.</strong> Two views, because they catch different things. Mean ECFP4 Tanimoto to the five nearest training molecules answers "has the model seen anything like this". A PCA-whitened Mahalanobis distance over twelve interpretable descriptors catches molecules that share substructures with the corpus but sit outside it in size or lipophilicity. Thresholds are <strong>calibrated, not chosen</strong>: a held-out sample of the training corpus is scored against the rest, and the flag fires below that sample's 5th percentile. A flag therefore means "more novel than 95% of the model's own training data", which is a statement a reviewer can check. Calibrated against the 52,655 usable molecules of the 52,665 unique SMILES in the 41 TDC ADMET datasets ADMET-AI trains on — ten do not parse under RDKit 2025.09.5, itself a small provenance signal.</p>
+
+<p><strong>Drift detection.</strong> Population Stability Index on fixed reference quantile bins, plus a two-sample Kolmogorov–Smirnov test, per descriptor and per prediction column, against a stored reference. Both are reported because they disagree informatively: KS p-values go significant on trivial shifts once a batch is large, while PSI ignores sample size entirely.</p>
+
+<h3>What it catches</h3>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Three batches through the guarded service</caption>
+<thead><tr><th>Batch</th><th>n</th><th>Released</th><th>Refused</th><th>Flagged out-of-domain</th><th>Input drift</th></tr></thead>
+<tbody>
+<tr><td>Approved drugs (DrugBank sample)</td><td>1000</td><td>874</td><td>126</td><td>131</td><td><span class="pill sig">moderate</span></td></tr>
+<tr><td>Linear peptides, 3–12 residues</td><td>120</td><td>120</td><td>0</td><td class="up">112 (93%)</td><td><span class="pill sig">significant</span></td></tr>
+<tr><td>Malformed intake inputs</td><td>15</td><td>3</td><td>12</td><td>0</td><td><span class="pill sig">significant</span></td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>Max PSI: 0.17 for DrugBank, 12.6 for peptides. Conventional reading of PSI is &lt; 0.1 no material shift, 0.1–0.25 moderate, &gt; 0.25 significant.</figcaption>
+</figure>
+
+<p>The peptide row is the one to look at. <strong>Not one peptide was refused.</strong> They are perfectly valid organic molecules and every parser accepts them. Validation alone would have let all 120 through with confident-looking numbers: mean predicted Caco-2 permeability of −8.70 log units, mean BBB penetration 0.06. Those numbers are not obviously wrong, which is precisely the danger. The direction is chemically plausible, so nobody would query them.</p>
+
+<p>It is worth being precise about <em>which</em> criterion flagged them, because the result argues against the obvious single-metric design.</p>
+
+<figure>
+<div class="scroller">
+<table>
+<caption>Which applicability-domain criterion fired</caption>
+<thead><tr><th>Batch</th><th>Similarity only</th><th>Descriptor distance only</th><th>Both</th><th>In domain</th></tr></thead>
+<tbody>
+<tr><td>DrugBank</td><td>52</td><td>72</td><td>7</td><td>743</td></tr>
+<tr><td>Peptides</td><td class="up">0</td><td class="up">112</td><td>0</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+</figure>
+
+<p><strong>Not one peptide was flagged on structural similarity.</strong> Their median nearest-neighbour Tanimoto is 0.479, comfortably above the corpus's own 5th percentile of 0.330, because a peptide is built from amide bonds and ordinary amino-acid side chains, every one of which the training corpus contains in abundance. On ECFP4 they look familiar. It is only in descriptor space that they are obviously foreign: median Mahalanobis distance 8.92 against a threshold of 4.06. A similarity-only applicability domain, which is the common implementation, would have passed all 120 as in-domain.</p>
+
+<p>The converse also holds. On DrugBank, 52 molecules were caught by similarity that descriptor distance missed. Each view catches molecules the other does not, which is the empirical justification for carrying both.</p>
+
+<p>The DrugBank control behaves as a control should: drift moderate, no descriptor individually significant. The 126 refusals are mostly salt forms and metal-containing drugs — 104 multi-fragment, 107 off-whitelist elements, overlapping — which is correct behaviour, and a real deployment would desalt upstream rather than refuse. That 13% refusal rate on <em>approved drugs</em> is itself the finding: an intake pipeline that does not standardise will lose one in eight real compounds, silently, because ADMET-AI drops molecules it cannot featurise without raising. I saw that directly: two molecules in Solubility_AqSolDB's test set came back with no prediction at all, which surfaces as <code>NaN</code> and would quietly become a zero in anything that did not check.</p>
+
+<p>On the malformed batch, 12 of 15 were refused with a named rule: valence errors, dummy atoms, cisplatin, a ferricyanide complex, a bare sodium ion. The three that passed — a deprotonated acid, a dipeptide and a 20-atom chain — passed correctly. They are chemically real, and two of them carry size warnings.</p>
+
+<h3>What the applicability domain does not do</h3>
+
+<p>It does not tell you the prediction is wrong. It tells you the published accuracy figure does not cover this molecule. Those are different statements, and conflating them is the standard way applicability-domain work gets oversold. I did not calibrate flag rate against observed error, because doing that properly needs held-out measured data per endpoint and per chemical series, which I do not have. That is the obvious next piece of work and I am not claiming it here.</p>
+
+<h2><span class="num">Finding 6</span>Provenance: what an audit trail can and cannot establish</h2>
+
+<p>The provenance layer emits one hash-chained JSON record per prediction. Each record carries the input as received and its canonical form with content hashes of both; every validation finding; the applicability-domain score; the SHA-256 of every model checkpoint that contributed; resolved versions of the nine packages that can change a numeric prediction; the git commit <strong>and whether the working tree was clean</strong>; the container image digest; the dataset manifest digest; the predictions; and the hash of the previous record.</p>
+
+<p>It records withheld predictions too, with the reason. A trail that logs only released predictions cannot answer "was anything suppressed", which is the question an auditor actually asks.</p>
+
+<p>Verification re-checks both the per-record hashes and the chain, and distinguishes an <strong>edited</strong> record from a <strong>removed</strong> one. Both cases are tested. In the monitoring run, all three trails verified intact.</p>
+
+<p>The run header from the containerised monitoring run, abridged:</p>
+
+<pre><code>{
+  "code": {
+    "branch": "master",
+    "commit": "e0e80956d7a2f9e0fb6e29f42af69e376c7c6d70",
+    "uncommitted_file_count": 3,
+    "working_tree_clean": false
+  },
+  "container": {
+    "image_digest_env": "sha256:d7750f785dd1fab72cdd31d83a18eea6561bef579f259793bac78ae41b7dd8af",
+    "image_tag_env": "admet-assess:model",
+    "in_container": true
+  },
+  "dataset_manifest": {
+    "path": "data/tdc_group/manifest.json",
+    "sha256": "d503fa66432c7de9f42fd0f92001db5515d65d3496c5a9c63508f7edea7d37f2"
+  },
+  "software": {
+    "packages": {
+      "admet_ai": "2.0.1", "chemprop": "2.2.2", "lightning": "2.6.1",
+      "numpy": "2.4.2", "pandas": "2.3.3", "rdkit": "2025.9.5",
+      "scikit-learn": "1.8.0", "scipy": "1.17.0", "torch": "2.10.0+cpu"
+    },
+    "python": "3.13.18"
+  }
+}</code></pre>
+
+<p>Note <code>working_tree_clean: false</code>. The run was launched while three result files were being rewritten, and the header says so rather than quietly recording a commit that does not describe the code that ran. A trail that cannot admit this is worse than no trail, because it looks authoritative.</p>
+
+<p>And one prediction record from the same run:</p>
+
+<pre><code>{
+  "sequence": 2,
+  "input": {
+    "canonical_smiles": "CC(C)C[C@H](NC(=O)CNC(=O)[C@H](CCCCN)NC(=O)[C@@H](N)CC(N)=O)C(=O)N[C@@H](CC(N)=O)C(=O)O",
+    "canonical_sha256": "2ba9b376fb5c3219edb8eca03c7ee17e083850729af7b514663dcf532a863624"
+  },
+  "applicability_domain": {
+    "in_domain": false,
+    "knn_similarity": 0.4592,
+    "mahalanobis": 5.861,
+    "similarity_percentile_vs_training": 25.0,
+    "reasons": ["descriptor-space distance 5.86 exceeds the 95th-percentile training threshold of 4.06"]
+  },
+  "predictions": {"BBB_Martins": 0.1402, "Caco2_Wang": -7.6449, "DILI": 0.0187, "hERG": 0.0325},
+  "released": true,
+  "release_reason": "released with out-of-domain flag: descriptor-space distance 5.86 exceeds the 95th-percentile training threshold of 4.06",
+  "previous_record_hash": "bb317a0b3945dbab17de0add45c5f53a5045320a6cc11d6c3f0b21dcaf494930",
+  "record_hash": "4d7c9acbb3d81f52b945c553b9401f879648f8fc2440209e7ca9314c12c41ced"
+}</code></pre>
+
+<p>Those four numbers are exactly the kind that would otherwise be pasted into a spreadsheet with nothing attached. Here they arrive with the reason they should not be trusted on their own.</p>
+
+<h3>Would it withstand a regulatory question?</h3>
+
+<p>Asked honestly, in the only form I can answer it: as an engineer describing evidence, not as anyone's compliance advisor.</p>
+
+<p><strong>It answers "where did this number come from".</strong> Given a record you can identify the exact weights, code revision, library versions and input, and re-run them. That is more than most deployed models can produce, and it is the foundation everything else sits on.</p>
+
+<p><strong>It does not answer several things a reviewer would ask next.</strong></p>
+
+<ul>
+  <li><strong>Who, authenticated.</strong> The record captures the OS user. That is evidence of a process, not of a person. There is no authenticated identity and no signature, so the trail cannot attribute an action to an individual.</li>
+  <li><strong>Tamper-evident, not tamper-proof.</strong> The hash chain detects editing and removal of records in the middle. It does not stop anyone who can write the file from rewriting the whole chain from a chosen point. Making that hard requires an append-only store or external anchoring of chain heads. Neither is here, and claiming otherwise would be the easiest lie in this document.</li>
+  <li><strong>No clock you can trust.</strong> Timestamps come from the host clock, unattested.</li>
+  <li><strong>The container digest is self-reported.</strong> It is whatever was passed in at build time. A container can only report what it was told.</li>
+  <li><strong>Nothing is validated.</strong> The code has tests; it has no qualification evidence, no change-control record, no documented intended use. "Tested" and "validated" are different words in this industry and I am using the first one.</li>
+  <li><strong>The upstream data cannot be pinned by content.</strong> See finding 3.</li>
+</ul>
+
+<p>The most useful way to put it: this trail would let an engineer answer a regulator's question <em>factually</em>. It would not, on its own, satisfy a reviewer that the process producing the answer was under control. Those are genuinely different bars, and the gap between them is organisational — change control, qualification, intended-use documentation, authenticated identity — not technical. The technical part is the easy part, and it is the part I have done here.</p>
+
+<h2>What I would do next</h2>
+
+<ol>
+  <li><strong>Calibrate the applicability domain against observed error.</strong> Flagging novel molecules is only half the job; showing the error actually degrades past the threshold, per endpoint, is what makes the flag actionable.</li>
+  <li><strong>Complete the panel.</strong> The retraining covers 16 of 22 benchmark datasets; the six largest were excluded on compute grounds. Running them, and running a multitask arm, would let the finding 1 gap be decomposed into split effect and memorisation properly rather than bounded.</li>
+  <li><strong>Reconcile v1 against v2.</strong> The paper, the public web server and the installable package are not the same model. Quantifying the prediction-level disagreement between them would tell a user how much a citation to the paper is worth.</li>
+  <li><strong>Append-only storage for the audit trail.</strong> The chain is tamper-evident; making it tamper-resistant is a storage problem, not a cryptography problem.</li>
+</ol>
+
+<h2>Reading this as a vendor pitch</h2>
+
+<p>It partly is one, and saying so is better than pretending otherwise. What I think it demonstrates is narrow and specific: given an in-silico model that a decision depends on, I can establish what its stated accuracy actually measures, find the gap between that and the way it is being used, build the monitoring the model does not ship with, and produce an audit trail — and then tell you precisely where that trail stops being sufficient, rather than overselling it.</p>
+
+<p>The findings here are not exotic. Every one of them is the same defect class I spent years finding in production infrastructure: a metric measured in one place and displayed in another, data whose provenance nobody re-derived, and a system with no signal for "I am outside the conditions I was tested under". The chemistry is new to me. The failure modes are not.</p>
+
+</main>
+
+<footer>
+  <h2>Reproducing this</h2>
+  <p>Every figure in this report maps to a committed file under <code>results/</code> in the accompanying repository: <code>shipped_model_eval.json</code> (finding 1), <code>leakage/</code> and <code>label_noise.json</code> (finding 2), <code>determinism_host.json</code> and <code>determinism_container.json</code> (finding 3), <code>panel_results.json</code> (finding 4), <code>monitoring_demo.json</code> and <code>domain_breakdown.json</code> (finding 5), and <code>audit/*.jsonl</code> (finding 6). The pipelines that produced them are numbered in execution order, the container is built from a two-stage <code>Dockerfile</code>, and the operational layer carries 36 tests.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Swanson K, Walther P, Leitz J, Mukherjee S, Wu JC, Shivnaraine RV, Zou J. ADMET-AI: a machine learning ADMET platform for evaluation of large-scale chemical libraries. <em>Bioinformatics</em> 40(7):btae416, 2024. <a href="https://doi.org/10.1093/bioinformatics/btae416">doi:10.1093/bioinformatics/btae416</a></li>
+    <li><a href="https://github.com/swansonk14/admet_ai">ADMET-AI source repository</a></li>
+    <li><a href="https://tdcommons.ai/benchmark/admet_group/overview/">Therapeutics Data Commons, ADMET Benchmark Group protocol</a></li>
+    <li><a href="https://tdcommons.ai/benchmark/admet_group/07bbb/">TDC BBB_Martins leaderboard</a></li>
+    <li><a href="https://github.com/chemprop/chemprop">Chemprop</a></li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>
