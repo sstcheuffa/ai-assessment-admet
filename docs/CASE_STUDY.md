@@ -4,6 +4,50 @@
 
 ---
 
+## Summary
+
+Six findings, from 160 retrained models, 22 audited datasets and three monitored
+prediction batches. Every number traces to a run in the accompanying repository.
+
+1. **The accuracy figures ADMET-AI ships inside the package, and shows in its web
+   UI, are not held-out numbers.** They come from chemprop's default *random*
+   80/10/10 split of the all-TDC corpus, not the scaffold split the leaderboard
+   uses. Re-scoring the distributed checkpoints on TDC's official test molecules
+   gives a more optimistic figure in **all 22 datasets without exception** — BBB
+   AUROC 0.950 against a shipped 0.900, Caco-2 R² 0.848 against 0.707 — because
+   those molecules were in the training corpus.
+2. **TDC's splits are clean; its datasets are not.** Zero exact duplicates cross
+   the train/test boundary in any of the 22 sets. But 64% of PPBR_AZ's test rows
+   are repeat measurements of the same molecule, every duplicate group disagrees
+   with itself, and the widest disagreement is 62.8 percentage points. That puts a
+   hard ceiling of R² ≈ 0.91 on that endpoint for any structure-based model.
+3. **Inference is bit-for-bit reproducible; training provenance is not.**
+   Predictions hash identically across a host virtualenv and a container. Base
+   images are tag-pinned, the upstream datasets have no content-addressed release,
+   and the paper describes a different model version than the one you can install.
+4. **The split explains some of finding 1, but not most of it.** Under a controlled
+   comparison — same data, same architecture, only the split changed — random
+   splitting buys a mean of +0.026 AUROC and +0.074 Spearman, not the +0.05 to
+   +0.20 seen in finding 1. Two endpoints are worse than they look:
+   Bioavailability_Ma scores AUROC **0.462** under the honest protocol, below
+   chance, consistently.
+5. **A similarity-only applicability domain would have missed every out-of-domain
+   molecule that mattered.** Of 120 peptides fed to the model, zero were refused by
+   input validation and zero were flagged on fingerprint similarity — but 112 were
+   caught in descriptor space. The model returned confident numbers for all of
+   them.
+6. **The audit trail answers "where did this number come from" and not "was the
+   process under control."** It is tamper-evident, not tamper-proof; it records an
+   OS account, not an authenticated person; and nothing in it is validated in the
+   sense this industry means by that word.
+
+There is also a methodological aside in finding 4 that applies to every TDC
+leaderboard: the quoted ± is **5.3× smaller** than the seed-to-seed variation when
+the test set is allowed to vary, because TDC holds the test set fixed across all
+five seeds. It is not the uncertainty on the number.
+
+---
+
 ## Why this exists
 
 A medicinal chemistry team reads a number out of a property-prediction model and
@@ -167,6 +211,7 @@ Three narrower leakage channels do exist, and a string comparison misses all thr
 | Solubility_AqSolDB | 0 / 1997 | 11 / 1997 |
 | CYP2C9_Veith | 1 / 2419 | 6 / 2419 |
 | CYP2D6_Veith | 1 / 2626 | 4 / 2626 |
+| CYP3A4_Veith | 1 / 2467 | 2 / 2467 |
 | AMES | 3 / 1457 | 0 / 1457 |
 | BBB_Martins | 1 / 406 | 1 / 406 |
 
@@ -240,7 +285,10 @@ is no nondeterminism in the forward pass on CPU.
 That is a real and non-trivial property. A great many deployed models cannot say it.
 
 The container also builds and the 36-test suite passes inside it, so the
-environment is not just specified but exercised.
+environment is not just specified but exercised. Running the whole monitoring demo
+inside the container reproduced the host run exactly — same release counts, same
+flag counts, same drift verdicts — and the resulting audit records carry the image
+digest, the git commit and all nine package versions (see Finding 6).
 
 ### What does not
 
@@ -292,7 +340,100 @@ Partly, and the honest answer has three parts.
 
 ## Finding 4 — How much of a headline number is the split
 
-<!-- PANEL_SECTION -->
+To separate "the split was generous" from "the model is good", the two have to be
+varied one at a time. I retrained **160 Chemprop models**: 16 of the 22 benchmark
+datasets, two split regimes, five seeds each. Identical architecture, identical
+epochs, identical chemprop version; the *only* difference between arms is how the
+test set was drawn.
+
+* **scaffold** — TDC's official held-out scaffold test split, with TDC's own 5-fold
+  train/validation resplit of the remaining pool. This is the leaderboard protocol.
+* **random** — the same molecules, the same train/validation/test *sizes*, test set
+  drawn uniformly at random. This is the regime ADMET-AI's shipped table uses.
+
+The six largest datasets (the three CYP inhibition panels at 12k–13k molecules,
+Solubility_AqSolDB at 10k, AMES and LD50_Zhu at ~7k) were excluded for compute cost
+on four CPU cores — not for their results. These are single-task models, where
+ADMET-AI's production models are multitask, so the arms are comparable to each
+other but not directly to ADMET-AI's own figures.
+
+### Classification (mean of 5 seeds)
+
+| Dataset | Scaffold AUROC | Random AUROC | Gap |
+|---|---|---|---|
+| Bioavailability_Ma | 0.462 ± 0.010 | 0.643 ± 0.064 | **+0.181** |
+| CYP3A4_Substrate | 0.567 ± 0.003 | 0.639 ± 0.035 | +0.072 |
+| hERG | 0.776 ± 0.007 | 0.816 ± 0.034 | +0.041 |
+| BBB_Martins | 0.871 ± 0.006 | 0.911 ± 0.014 | +0.040 |
+| Pgp_Broccatelli | 0.909 ± 0.004 | 0.924 ± 0.022 | +0.015 |
+| CYP2D6_Substrate | 0.776 ± 0.005 | 0.762 ± 0.024 | −0.014 |
+| DILI | 0.914 ± 0.005 | 0.883 ± 0.034 | −0.032 |
+| HIA_Hou | 0.941 ± 0.013 | 0.909 ± 0.035 | −0.032 |
+| CYP2C9_Substrate | 0.628 ± 0.004 | 0.593 ± 0.043 | −0.035 |
+
+### Regression (mean of 5 seeds)
+
+| Dataset | Scaffold Spearman | Random Spearman | Gap | Scaffold R² | Random R² |
+|---|---|---|---|---|---|
+| Half_Life_Obach | 0.104 | 0.281 | **+0.177** | −0.238 | −0.203 |
+| Clearance_Hepatocyte_AZ | 0.343 | 0.473 | +0.129 | 0.059 | 0.177 |
+| PPBR_AZ | 0.647 | 0.731 | +0.084 | 0.357 | 0.572 |
+| Clearance_Microsome_AZ | 0.451 | 0.509 | +0.058 | 0.128 | 0.198 |
+| VDss_Lombardo | 0.475 | 0.529 | +0.054 | −0.094 | −0.067 |
+| Caco2_Wang | 0.798 | 0.813 | +0.015 | 0.700 | 0.695 |
+| Lipophilicity_AZ | 0.860 | 0.863 | +0.003 | 0.758 | 0.722 |
+
+### What this says
+
+**The split effect is real, modest on average, and highly heterogeneous.** Mean
+AUROC gap +0.026 (median +0.015), positive in 5 of 9 datasets. Spearman is the
+consistent one: positive in **7 of 7** regression datasets, mean +0.074. R² mean
++0.060.
+
+So a random split does make a model look better — but typically by one to four
+AUROC points, not by the five to twenty points seen in Finding 1. **Split choice
+alone does not explain the Finding 1 gap.** The remainder has to come from
+somewhere else, and the obvious candidate is that the distributed checkpoints were
+trained on the molecules being scored. I cannot prove that decomposition
+rigorously, because my panel is single-task and ADMET-AI's production models are
+multitask, so I will not claim it as proven — but the magnitudes do not permit the
+split to be the whole story.
+
+Taking BBB_Martins as the one endpoint where all four numbers exist: 0.871 (my
+scaffold arm, matching TDC's own Chemprop-RDKit baseline at 0.869 almost exactly,
+which is a useful validation that my pipeline is sane) → 0.911 (my random arm) →
+0.900 (ADMET-AI's shipped table, random split, multitask) → 0.950 (distributed
+model re-scored on molecules it saw in training). Each step up is a change in
+protocol, not in capability.
+
+**Two endpoints are worse than they look.** Bioavailability_Ma scores AUROC 0.462
+under the honest protocol — *below chance*, consistently, across five seeds with a
+standard deviation of 0.010. CYP3A4_Substrate manages 0.567. A single-task graph
+model on these endpoints is not learning anything transferable to a new scaffold.
+Anyone using an oral-bioavailability prediction to triage a novel series should know
+that. (ADMET-AI's multitask model does better here — 0.716 in its own table — which
+is a genuine argument for multitask learning on small, hard endpoints, and worth
+saying since most of this section is critical.)
+
+### The finding I did not expect: the error bars mean something different in each arm
+
+Averaged across the panel, the standard deviation across five seeds is **5.3× larger
+in the random arm than in the scaffold arm** for AUROC (0.034 vs 0.006), 2.4× for R²,
+1.4× for Spearman.
+
+That is not because random splits are noisier models. It is because in TDC's
+protocol **the test set is identical across all five seeds** — only the
+train/validation partition is resampled. In the random arm the test set is redrawn
+every seed. So the ± on a TDC leaderboard entry measures sensitivity to the
+train/validation partition, and says nothing at all about sensitivity to which
+molecules landed in the test set.
+
+That matters when reading any of these leaderboards. A quoted 0.871 ± 0.006 invites
+the reading "±0.006 is the uncertainty on this number". It is not. On a 406-molecule
+test set the binomial uncertainty alone is far larger, and my random arm — where the
+test set does vary — shows 0.014 on the same endpoint. The honest reading of a TDC
+error bar is "this is how much the number moves if you reshuffle training, holding
+the test set fixed", which is a narrower claim than readers give it credit for.
 
 ---
 
@@ -324,8 +465,9 @@ substructures with the corpus but sit outside it in size or lipophilicity.
 Thresholds are **calibrated, not chosen**: a held-out sample of the training corpus
 is scored against the rest, and the flag fires below that sample's 5th percentile.
 A flag therefore means "more novel than 95% of the model's own training data",
-which is a statement a reviewer can check. Calibrated against all 52,665 unique
-molecules in the 41 TDC ADMET datasets ADMET-AI trains on.
+which is a statement a reviewer can check. Calibrated against the 52,655 usable molecules of the 52,665 unique SMILES in the
+41 TDC ADMET datasets ADMET-AI trains on (10 do not parse under RDKit
+2025.09.5 — itself a small provenance signal).
 
 **Drift detection** (`drift.py`) — PSI on fixed reference quantile bins plus a
 two-sample KS test, per descriptor and per prediction column, against a stored
@@ -421,6 +563,71 @@ distinguishes an **edited** record from a **removed** one. Both cases are tested
 (`test_trail_detects_an_edited_record`, `test_trail_detects_a_removed_record`). In
 the monitoring run, all three trails verified intact.
 
+The run header from the containerised monitoring run, abridged
+(`results/audit/peptides.jsonl`):
+
+```json
+{
+  "code": {
+    "branch": "master",
+    "commit": "e0e80956d7a2f9e0fb6e29f42af69e376c7c6d70",
+    "uncommitted_file_count": 3,
+    "working_tree_clean": false
+  },
+  "container": {
+    "hostname": "97efd2f3d251",
+    "image_digest_env": "sha256:d7750f785dd1fab72cdd31d83a18eea6561bef579f259793bac78ae41b7dd8af",
+    "image_tag_env": "admet-assess:model",
+    "in_container": true
+  },
+  "dataset_manifest": {
+    "path": "data/tdc_group/manifest.json",
+    "sha256": "d503fa66432c7de9f42fd0f92001db5515d65d3496c5a9c63508f7edea7d37f2"
+  },
+  "software": {
+    "packages": {
+      "admet_ai": "2.0.1", "chemprop": "2.2.2", "lightning": "2.6.1",
+      "numpy": "2.4.2", "pandas": "2.3.3", "rdkit": "2025.9.5",
+      "scikit-learn": "1.8.0", "scipy": "1.17.0", "torch": "2.10.0+cpu"
+    },
+    "python": "3.13.18"
+  }
+}
+```
+
+Note `working_tree_clean: false`. The run was launched while three result files
+were being rewritten, and the header says so rather than quietly recording a
+commit that does not describe the code that ran. A trail that cannot admit this is
+worse than no trail, because it looks authoritative.
+
+And one prediction record from the same run:
+
+```json
+{
+  "sequence": 2,
+  "input": {
+    "canonical_smiles": "CC(C)C[C@H](NC(=O)CNC(=O)[C@H](CCCCN)NC(=O)[C@@H](N)CC(N)=O)C(=O)N[C@@H](CC(N)=O)C(=O)O",
+    "canonical_sha256": "2ba9b376fb5c3219edb8eca03c7ee17e083850729af7b514663dcf532a863624"
+  },
+  "applicability_domain": {
+    "in_domain": false,
+    "knn_similarity": 0.4592,
+    "mahalanobis": 5.861,
+    "similarity_percentile_vs_training": 25.0,
+    "reasons": ["descriptor-space distance 5.86 exceeds the 95th-percentile training threshold of 4.06"]
+  },
+  "predictions": {"BBB_Martins": 0.1402, "Caco2_Wang": -7.6449, "DILI": 0.0187, "hERG": 0.0325},
+  "released": true,
+  "release_reason": "released with out-of-domain flag: descriptor-space distance 5.86 exceeds the 95th-percentile training threshold of 4.06",
+  "previous_record_hash": "bb317a0b3945dbab17de0add45c5f53a5045320a6cc11d6c3f0b21dcaf494930",
+  "record_hash": "4d7c9acbb3d81f52b945c553b9401f879648f8fc2440209e7ca9314c12c41ced"
+}
+```
+
+Those four numbers are exactly the kind that would otherwise be pasted into a
+spreadsheet with nothing attached. Here they arrive with the reason they should
+not be trusted on their own.
+
 ### Would it withstand a regulatory question?
 
 Asked honestly, in the only form I can answer it — as an engineer describing
@@ -466,7 +673,9 @@ Honest about scope. Four things this assessment does not cover:
    molecules is only half the job; showing the error actually degrades past the
    threshold, per endpoint, is what makes the flag actionable.
 2. **Complete the panel.** The retraining in Finding 4 covers 16 of 22 benchmark
-   datasets; the five largest were excluded on compute grounds, not on results.
+   datasets; the six largest were excluded on compute grounds, not on results.
+   Running them, and running a multitask arm, would let the Finding 1 gap be
+   decomposed into split effect and memorisation properly rather than bounded.
 3. **Reconcile v1 against v2.** The paper, the public web server and the installable
    package are not the same model. Quantifying the prediction-level disagreement
    between them would tell a user how much a citation to the paper is worth.

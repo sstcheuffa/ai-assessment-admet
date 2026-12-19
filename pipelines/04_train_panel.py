@@ -37,10 +37,10 @@ import pandas as pd
 SEEDS = (1, 2, 3, 4, 5)
 
 #: Panel chosen to span every TDC ADMET category and both task types while
-#: staying inside a CPU-only compute budget. The five largest datasets
-#: (the CYP*_Veith panel and solubility_aqsoldb, 10k-13k molecules each) are
-#: excluded for cost, not for results; see docs/CASE_STUDY.md for what that
-#: does and does not let the panel support.
+#: staying inside a CPU-only compute budget. The six largest datasets
+#: (CYP2C9/2D6/3A4_Veith, Solubility_AqSolDB, AMES and LD50_Zhu, 7k-13k molecules
+#: each) are excluded for cost, not for results; see docs/CASE_STUDY.md for what
+#: that does and does not let the panel support.
 PANEL: dict[str, str] = {
     "caco2_wang": "regression",
     "hia_hou": "classification",

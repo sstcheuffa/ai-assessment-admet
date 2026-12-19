@@ -1,0 +1,1649 @@
+{
+  "per_run": [
+    {
+      "arm": "scaffold",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 0.31992520989011,
+      "r2": 0.6936678312236446,
+      "spearman": 0.7958996596985274
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 0.31907424395604406,
+      "r2": 0.6976587372856342,
+      "spearman": 0.7964678796178256
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 0.30828512692307697,
+      "r2": 0.7168916399157661,
+      "spearman": 0.8109076437073568
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 0.32021254395604404,
+      "r2": 0.6964379751861733,
+      "spearman": 0.7924195619120895
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 0.3210131967032968,
+      "r2": 0.6945752600559605,
+      "spearman": 0.7938361242021291
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.9382716049382717,
+      "prc_auc": 0.980132017578673
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.9506172839506173,
+      "prc_auc": 0.9848396525372356
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.9469135802469135,
+      "prc_auc": 0.9835029227869696
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.9193415637860083,
+      "prc_auc": 0.9713813640275337
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.9493827160493827,
+      "prc_auc": 0.9843904145209053
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.9084910690482538,
+      "prc_auc": 0.9107333277582643
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.9060917088776325,
+      "prc_auc": 0.9090649823913202
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.9038922953878965,
+      "prc_auc": 0.9081401613306652
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.9118901626233005,
+      "prc_auc": 0.9112800704485818
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.9132897893894962,
+      "prc_auc": 0.9195810786473269
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.4479547721982042,
+      "prc_auc": 0.76017870810506
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.4612570668440306,
+      "prc_auc": 0.7644695803271675
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.4602593947455936,
+      "prc_auc": 0.7678511483350745
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.4702361157299635,
+      "prc_auc": 0.7627675324889487
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.4718989025606917,
+      "prc_auc": 0.7686982983709428
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 0.4313742675557143,
+      "r2": 0.7654714530002451,
+      "spearman": 0.8602386983308096
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 0.4332254434857143,
+      "r2": 0.7613381638907377,
+      "spearman": 0.8602137140383633
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 0.4448703259984048,
+      "r2": 0.7499304605960381,
+      "spearman": 0.8612859025982753
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 0.4360879487279762,
+      "r2": 0.7600899393638341,
+      "spearman": 0.8608613113528207
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 0.4427607543797619,
+      "r2": 0.7537531176791448,
+      "spearman": 0.8568605041206045
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.8768370856785491,
+      "prc_auc": 0.9551532333762087
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.8672607879924953,
+      "prc_auc": 0.952996659033512
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.8616322701688555,
+      "prc_auc": 0.9486732283260381
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.873866479049406,
+      "prc_auc": 0.9544867283872809
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.8737492182614134,
+      "prc_auc": 0.9510379704088954
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 8.091113046511628,
+      "r2": 0.33806350217728065,
+      "spearman": 0.6453740088357386
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 8.127109384615386,
+      "r2": 0.3640259803008241,
+      "spearman": 0.6428765643342769
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 8.09061859391771,
+      "r2": 0.3396855148752892,
+      "spearman": 0.6440986449894859
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 7.770270198568873,
+      "r2": 0.40450238800542326,
+      "spearman": 0.6615514145726409
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 8.012604570125221,
+      "r2": 0.3405125894955332,
+      "spearman": 0.643341667408497
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 3.1143413282876105,
+      "r2": -0.39469117914058494,
+      "spearman": 0.5232120401990726
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 2.854186002477876,
+      "r2": -0.3212114816576175,
+      "spearman": 0.4396221482459947
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 2.3808723290309732,
+      "r2": 0.10941215153840611,
+      "spearman": 0.44136792736336244
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 3.24887469938938,
+      "r2": -0.006889544115228352,
+      "spearman": 0.5061383102576597
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 2.670994424247788,
+      "r2": 0.1436966854550793,
+      "spearman": 0.4667503111122777
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.7761627906976745,
+      "prc_auc": 0.6468930560519704
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.7683265925176946,
+      "prc_auc": 0.6322078410839194
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.7804600606673406,
+      "prc_auc": 0.6445565456325788
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.772623862487361,
+      "prc_auc": 0.6386011788360051
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.7807128412537917,
+      "prc_auc": 0.6498292036087177
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.5662296564195298,
+      "prc_auc": 0.6449636656978847
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.5637432188065099,
+      "prc_auc": 0.6374431308207924
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.5698462929475587,
+      "prc_auc": 0.6321349099145794
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.5709764918625678,
+      "prc_auc": 0.6328774128690757
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.5641952983725136,
+      "prc_auc": 0.6223721646426266
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.6315789473684211,
+      "prc_auc": 0.38965358241788195
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.6253391209983722,
+      "prc_auc": 0.3765558816478125
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.6261530113944656,
+      "prc_auc": 0.3798287584537576
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.6323928377645144,
+      "prc_auc": 0.3818091626265739
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.6226261530113946,
+      "prc_auc": 0.3801521518789961
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 11.224116262222223,
+      "r2": -0.04865832979243967,
+      "spearman": 0.21946079768113494
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 12.513691085407407,
+      "r2": -0.15885294286493434,
+      "spearman": 0.19344819000400112
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 16.853774199999997,
+      "r2": -0.2335819576642324,
+      "spearman": -0.07714390641502349
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 15.436159139481479,
+      "r2": -0.45730935006343953,
+      "spearman": 0.17212102249074676
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 18.089512476296296,
+      "r2": -0.2914970892396094,
+      "spearman": 0.013252649208973873
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 27.299960195113123,
+      "r2": 0.12831278284284053,
+      "spearman": 0.46032657076423583
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 28.73911696541176,
+      "r2": 0.10616670022766306,
+      "spearman": 0.4235608464228938
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 25.858929064162897,
+      "r2": 0.1797430237191362,
+      "spearman": 0.5050532026894091
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 27.490492954615387,
+      "r2": 0.11239572272933551,
+      "spearman": 0.43307269082995065
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 28.107033898687785,
+      "r2": 0.1128421873289378,
+      "spearman": 0.4326534265898259
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 35.06954857711934,
+      "r2": 0.02901576852042831,
+      "spearman": 0.3365646481273606
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 34.8426755100823,
+      "r2": 0.08027013972671926,
+      "spearman": 0.36137843045215
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 35.27664365300412,
+      "r2": 0.0660600474956674,
+      "spearman": 0.340272171441197
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 34.08986537037037,
+      "r2": 0.05395718588960663,
+      "spearman": 0.3335275539103838
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 35.04934335637861,
+      "r2": 0.06512871050612479,
+      "spearman": 0.34497266422199524
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.7698085419734905,
+      "prc_auc": 0.8979195406807788
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.7698085419734905,
+      "prc_auc": 0.8968028298802109
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.7839469808541973,
+      "prc_auc": 0.9058690872599474
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.7818851251840943,
+      "prc_auc": 0.9015345662403316
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.772459499263623,
+      "prc_auc": 0.898800009506109
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.9165217391304348,
+      "prc_auc": 0.8901665472026887
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.9078260869565218,
+      "prc_auc": 0.8804070252757448
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.9152173913043478,
+      "prc_auc": 0.8914439069011457
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.9121739130434783,
+      "prc_auc": 0.8857839669575016
+    },
+    {
+      "arm": "scaffold",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.9199999999999999,
+      "prc_auc": 0.9016703529791614
+    },
+    {
+      "arm": "random",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 0.3283465428571428,
+      "r2": 0.6876361451829174,
+      "spearman": 0.8227644883203893
+    },
+    {
+      "arm": "random",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 0.3396049554945054,
+      "r2": 0.6635363438896981,
+      "spearman": 0.8255537648789458
+    },
+    {
+      "arm": "random",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 0.3434618890109892,
+      "r2": 0.6845463647683243,
+      "spearman": 0.7915957506436857
+    },
+    {
+      "arm": "random",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 0.3406375049450549,
+      "r2": 0.6980071757223094,
+      "spearman": 0.8090569600451005
+    },
+    {
+      "arm": "random",
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 0.315873521978022,
+      "r2": 0.7409003298565728,
+      "spearman": 0.8140483800399828
+    },
+    {
+      "arm": "random",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.9396671289875174,
+      "prc_auc": 0.9905629563729187
+    },
+    {
+      "arm": "random",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.9241071428571429,
+      "prc_auc": 0.9786407785139005
+    },
+    {
+      "arm": "random",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.8719626168224299,
+      "prc_auc": 0.9843088335781157
+    },
+    {
+      "arm": "random",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.9377104377104377,
+      "prc_auc": 0.9867039485062105
+    },
+    {
+      "arm": "random",
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.8712871287128712,
+      "prc_auc": 0.964918377139198
+    },
+    {
+      "arm": "random",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.9429896344789961,
+      "prc_auc": 0.9563063442411162
+    },
+    {
+      "arm": "random",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.8996932106175803,
+      "prc_auc": 0.9027409513441087
+    },
+    {
+      "arm": "random",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.9239205886436207,
+      "prc_auc": 0.9547965357096294
+    },
+    {
+      "arm": "random",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.9053060678962844,
+      "prc_auc": 0.9200864374312359
+    },
+    {
+      "arm": "random",
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.9478548300053966,
+      "prc_auc": 0.9473337090778616
+    },
+    {
+      "arm": "random",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.7257059039237257,
+      "prc_auc": 0.8692024516444166
+    },
+    {
+      "arm": "random",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.5768243491015768,
+      "prc_auc": 0.8279022772624656
+    },
+    {
+      "arm": "random",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.6652734238941135,
+      "prc_auc": 0.8500151037228754
+    },
+    {
+      "arm": "random",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.5797101449275361,
+      "prc_auc": 0.8517151302297029
+    },
+    {
+      "arm": "random",
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.6687565308254965,
+      "prc_auc": 0.8546461533386221
+    },
+    {
+      "arm": "random",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 0.44446514078928573,
+      "r2": 0.7374375721291279,
+      "spearman": 0.8700632676095862
+    },
+    {
+      "arm": "random",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 0.4218372760109524,
+      "r2": 0.7636822751238377,
+      "spearman": 0.8590234543852608
+    },
+    {
+      "arm": "random",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 0.41609767258095237,
+      "r2": 0.7716188982066531,
+      "spearman": 0.8690780681881471
+    },
+    {
+      "arm": "random",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 0.4364228224333333,
+      "r2": 0.6030778266323168,
+      "spearman": 0.8568079930711616
+    },
+    {
+      "arm": "random",
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 0.4496677079321429,
+      "r2": 0.7328763318159608,
+      "spearman": 0.8586385257831081
+    },
+    {
+      "arm": "random",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.9218899088605929,
+      "prc_auc": 0.9685272018706303
+    },
+    {
+      "arm": "random",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.9221272554605888,
+      "prc_auc": 0.9737702602488101
+    },
+    {
+      "arm": "random",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.9091832588378708,
+      "prc_auc": 0.9514286219790111
+    },
+    {
+      "arm": "random",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.8880878438331855,
+      "prc_auc": 0.9534307293535444
+    },
+    {
+      "arm": "random",
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.9122834946510443,
+      "prc_auc": 0.9621536524133559
+    },
+    {
+      "arm": "random",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 7.790711000000001,
+      "r2": 0.5455543685815205,
+      "spearman": 0.7410535615056262
+    },
+    {
+      "arm": "random",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 7.907088854812165,
+      "r2": 0.48886192823161745,
+      "spearman": 0.6765675164904654
+    },
+    {
+      "arm": "random",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 7.369271685152055,
+      "r2": 0.6220766326207482,
+      "spearman": 0.7605356735370097
+    },
+    {
+      "arm": "random",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 7.767581212880144,
+      "r2": 0.5966701943710245,
+      "spearman": 0.752872863262348
+    },
+    {
+      "arm": "random",
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 7.125097347048301,
+      "r2": 0.6041524757619801,
+      "spearman": 0.7258180631862825
+    },
+    {
+      "arm": "random",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 3.5208314228097346,
+      "r2": -0.21745038429255592,
+      "spearman": 0.4422569541375549
+    },
+    {
+      "arm": "random",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 6.29636500283186,
+      "r2": 0.021338506428256743,
+      "spearman": 0.6522256832872151
+    },
+    {
+      "arm": "random",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 3.6439942864424775,
+      "r2": -0.6545950324412235,
+      "spearman": 0.500448488128985
+    },
+    {
+      "arm": "random",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 4.325418539690265,
+      "r2": 0.4353006765341395,
+      "spearman": 0.5295447054860326
+    },
+    {
+      "arm": "random",
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 3.8155868542477878,
+      "r2": 0.08010296881580303,
+      "spearman": 0.5223233526501189
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.7801660967269174,
+      "prc_auc": 0.610188620899283
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.7826912642430819,
+      "prc_auc": 0.5923114252041248
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.7451923076923077,
+      "prc_auc": 0.4830924592867112
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.7294736842105263,
+      "prc_auc": 0.4779681292583702
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.7723684210526316,
+      "prc_auc": 0.6310597086562443
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.6734143049932524,
+      "prc_auc": 0.7322859957453505
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.6569102112676056,
+      "prc_auc": 0.6693523497499454
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.5812472551602986,
+      "prc_auc": 0.5504466664162476
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.6369622475856014,
+      "prc_auc": 0.628877849400543
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.645906690140845,
+      "prc_auc": 0.6990193231062144
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.6515775034293553,
+      "prc_auc": 0.2681470686905367
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.5753722084367245,
+      "prc_auc": 0.28902482277575653
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.536697247706422,
+      "prc_auc": 0.20379569067066966
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.5861148197596795,
+      "prc_auc": 0.2451356300387108
+    },
+    {
+      "arm": "random",
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.6136507936507937,
+      "prc_auc": 0.2601758510969797
+    },
+    {
+      "arm": "random",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 10.005531130103705,
+      "r2": -1.132607387991186,
+      "spearman": 0.34106411652446006
+    },
+    {
+      "arm": "random",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 29.7721569,
+      "r2": -0.011357608221207238,
+      "spearman": 0.18941789596367764
+    },
+    {
+      "arm": "random",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 28.22219071555556,
+      "r2": 0.07074009070128084,
+      "spearman": 0.2971095902336447
+    },
+    {
+      "arm": "random",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 29.55430322592592,
+      "r2": 0.05961122073698655,
+      "spearman": 0.2890750218672534
+    },
+    {
+      "arm": "random",
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 23.324899715925927,
+      "r2": -0.003556209995736692,
+      "spearman": 0.28667944024157505
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 27.478680356945702,
+      "r2": 0.2414097077896864,
+      "spearman": 0.5248036090089953
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 30.67620695088688,
+      "r2": 0.2118786083150329,
+      "spearman": 0.5343232671511362
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 27.878369996018098,
+      "r2": 0.19767451924494828,
+      "spearman": 0.4940468594347636
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 29.2562914440724,
+      "r2": 0.26311208419651033,
+      "spearman": 0.6232833849661049
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 33.75214294027149,
+      "r2": 0.07433754559062544,
+      "spearman": 0.36769792902238585
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 1,
+      "mae": 36.57274571604939,
+      "r2": 0.18320728832399524,
+      "spearman": 0.4717119060968381
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 2,
+      "mae": 32.998292551028804,
+      "r2": 0.1559398710772758,
+      "spearman": 0.4796754283868611
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 3,
+      "mae": 30.328624243868312,
+      "r2": 0.19027729730631393,
+      "spearman": 0.4382554453101079
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 4,
+      "mae": 35.073778713580246,
+      "r2": 0.18618468113047604,
+      "spearman": 0.5189291929502642
+    },
+    {
+      "arm": "random",
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "seed": 5,
+      "mae": 35.98596712345679,
+      "r2": 0.1669680956426699,
+      "spearman": 0.45489210180618217
+    },
+    {
+      "arm": "random",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.8510582010582012,
+      "prc_auc": 0.9035535855435961
+    },
+    {
+      "arm": "random",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.8001322751322751,
+      "prc_auc": 0.8750797462755635
+    },
+    {
+      "arm": "random",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.8538952745849298,
+      "prc_auc": 0.8722276155809472
+    },
+    {
+      "arm": "random",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.7834146341463415,
+      "prc_auc": 0.8079178541320466
+    },
+    {
+      "arm": "random",
+      "dataset": "herg",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.7929418251998898,
+      "prc_auc": 0.8823159126504672
+    },
+    {
+      "arm": "random",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 1,
+      "roc_auc": 0.8374727668845316,
+      "prc_auc": 0.8110473177898392
+    },
+    {
+      "arm": "random",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 2,
+      "roc_auc": 0.8952173913043479,
+      "prc_auc": 0.8548729602391647
+    },
+    {
+      "arm": "random",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 3,
+      "roc_auc": 0.8832244008714597,
+      "prc_auc": 0.9075558040676936
+    },
+    {
+      "arm": "random",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 4,
+      "roc_auc": 0.8688666956144162,
+      "prc_auc": 0.8717559310194971
+    },
+    {
+      "arm": "random",
+      "dataset": "dili",
+      "task_type": "classification",
+      "seed": 5,
+      "roc_auc": 0.9292196007259528,
+      "prc_auc": 0.9648903377219258
+    }
+  ],
+  "per_dataset": [
+    {
+      "dataset": "bbb_martins",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.8707,
+      "scaffold_roc_auc_std": 0.0061,
+      "scaffold_prc_auc_mean": 0.9525,
+      "scaffold_prc_auc_std": 0.0026,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.9107,
+      "random_roc_auc_std": 0.0139,
+      "random_prc_auc_mean": 0.9619,
+      "random_prc_auc_std": 0.0096,
+      "gap_roc_auc_random_minus_scaffold": 0.04,
+      "gap_prc_auc_random_minus_scaffold": 0.0094
+    },
+    {
+      "dataset": "bioavailability_ma",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.4623,
+      "scaffold_roc_auc_std": 0.0096,
+      "scaffold_prc_auc_mean": 0.7648,
+      "scaffold_prc_auc_std": 0.0035,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.6433,
+      "random_roc_auc_std": 0.064,
+      "random_prc_auc_mean": 0.8507,
+      "random_prc_auc_std": 0.0148,
+      "gap_roc_auc_random_minus_scaffold": 0.181,
+      "gap_prc_auc_random_minus_scaffold": 0.0859
+    },
+    {
+      "dataset": "caco2_wang",
+      "task_type": "regression",
+      "n_seeds_scaffold": 5,
+      "scaffold_mae_mean": 0.3177,
+      "scaffold_mae_std": 0.0053,
+      "scaffold_r2_mean": 0.6998,
+      "scaffold_r2_std": 0.0097,
+      "scaffold_spearman_mean": 0.7979,
+      "scaffold_spearman_std": 0.0074,
+      "n_seeds_random": 5,
+      "random_mae_mean": 0.3336,
+      "random_mae_std": 0.0115,
+      "random_r2_mean": 0.6949,
+      "random_r2_std": 0.0286,
+      "random_spearman_mean": 0.8126,
+      "random_spearman_std": 0.0135,
+      "gap_mae_random_minus_scaffold": 0.0159,
+      "gap_r2_random_minus_scaffold": -0.0049,
+      "gap_spearman_random_minus_scaffold": 0.0147
+    },
+    {
+      "dataset": "clearance_hepatocyte_az",
+      "task_type": "regression",
+      "n_seeds_scaffold": 5,
+      "scaffold_mae_mean": 34.8656,
+      "scaffold_mae_std": 0.4601,
+      "scaffold_r2_mean": 0.0589,
+      "scaffold_r2_std": 0.0191,
+      "scaffold_spearman_mean": 0.3433,
+      "scaffold_spearman_std": 0.011,
+      "n_seeds_random": 5,
+      "random_mae_mean": 34.1919,
+      "random_mae_std": 2.5502,
+      "random_r2_mean": 0.1765,
+      "random_r2_std": 0.0145,
+      "random_spearman_mean": 0.4727,
+      "random_spearman_std": 0.0304,
+      "gap_mae_random_minus_scaffold": -0.6737,
+      "gap_r2_random_minus_scaffold": 0.1176,
+      "gap_spearman_random_minus_scaffold": 0.1294
+    },
+    {
+      "dataset": "clearance_microsome_az",
+      "task_type": "regression",
+      "n_seeds_scaffold": 5,
+      "scaffold_mae_mean": 27.4991,
+      "scaffold_mae_std": 1.0767,
+      "scaffold_r2_mean": 0.1279,
+      "scaffold_r2_std": 0.0301,
+      "scaffold_spearman_mean": 0.4509,
+      "scaffold_spearman_std": 0.0332,
+      "n_seeds_random": 5,
+      "random_mae_mean": 29.8083,
+      "random_mae_std": 2.5379,
+      "random_r2_mean": 0.1977,
+      "random_r2_std": 0.0735,
+      "random_spearman_mean": 0.5088,
+      "random_spearman_std": 0.0924,
+      "gap_mae_random_minus_scaffold": 2.3092,
+      "gap_r2_random_minus_scaffold": 0.0698,
+      "gap_spearman_random_minus_scaffold": 0.0579
+    },
+    {
+      "dataset": "cyp2c9_substrate_carbonmangels",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.6276,
+      "scaffold_roc_auc_std": 0.0042,
+      "scaffold_prc_auc_mean": 0.3816,
+      "scaffold_prc_auc_std": 0.0049,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.5927,
+      "random_roc_auc_std": 0.043,
+      "random_prc_auc_mean": 0.2533,
+      "random_prc_auc_std": 0.0319,
+      "gap_roc_auc_random_minus_scaffold": -0.0349,
+      "gap_prc_auc_random_minus_scaffold": -0.1283
+    },
+    {
+      "dataset": "cyp2d6_substrate_carbonmangels",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.7757,
+      "scaffold_roc_auc_std": 0.0053,
+      "scaffold_prc_auc_mean": 0.6424,
+      "scaffold_prc_auc_std": 0.007,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.762,
+      "random_roc_auc_std": 0.0235,
+      "random_prc_auc_mean": 0.5589,
+      "random_prc_auc_std": 0.0729,
+      "gap_roc_auc_random_minus_scaffold": -0.0137,
+      "gap_prc_auc_random_minus_scaffold": -0.0835
+    },
+    {
+      "dataset": "cyp3a4_substrate_carbonmangels",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.567,
+      "scaffold_roc_auc_std": 0.0033,
+      "scaffold_prc_auc_mean": 0.634,
+      "scaffold_prc_auc_std": 0.0082,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.6389,
+      "random_roc_auc_std": 0.035,
+      "random_prc_auc_mean": 0.656,
+      "random_prc_auc_std": 0.0702,
+      "gap_roc_auc_random_minus_scaffold": 0.0719,
+      "gap_prc_auc_random_minus_scaffold": 0.022
+    },
+    {
+      "dataset": "dili",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.9143,
+      "scaffold_roc_auc_std": 0.0046,
+      "scaffold_prc_auc_mean": 0.8899,
+      "scaffold_prc_auc_std": 0.0079,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.8828,
+      "random_roc_auc_std": 0.0338,
+      "random_prc_auc_mean": 0.882,
+      "random_prc_auc_std": 0.0579,
+      "gap_roc_auc_random_minus_scaffold": -0.0315,
+      "gap_prc_auc_random_minus_scaffold": -0.0079
+    },
+    {
+      "dataset": "half_life_obach",
+      "task_type": "regression",
+      "n_seeds_scaffold": 5,
+      "scaffold_mae_mean": 14.8235,
+      "scaffold_mae_std": 2.892,
+      "scaffold_r2_mean": -0.238,
+      "scaffold_r2_std": 0.1526,
+      "scaffold_spearman_mean": 0.1042,
+      "scaffold_spearman_std": 0.1294,
+      "n_seeds_random": 5,
+      "random_mae_mean": 24.1758,
+      "random_mae_std": 8.3388,
+      "random_r2_mean": -0.2034,
+      "random_r2_std": 0.5207,
+      "random_spearman_mean": 0.2807,
+      "random_spearman_std": 0.0556,
+      "gap_mae_random_minus_scaffold": 9.3523,
+      "gap_r2_random_minus_scaffold": 0.0346,
+      "gap_spearman_random_minus_scaffold": 0.1765
+    },
+    {
+      "dataset": "herg",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.7756,
+      "scaffold_roc_auc_std": 0.0068,
+      "scaffold_prc_auc_mean": 0.9002,
+      "scaffold_prc_auc_std": 0.0036,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.8163,
+      "random_roc_auc_std": 0.0336,
+      "random_prc_auc_mean": 0.8682,
+      "random_prc_auc_std": 0.0359,
+      "gap_roc_auc_random_minus_scaffold": 0.0407,
+      "gap_prc_auc_random_minus_scaffold": -0.032
+    },
+    {
+      "dataset": "hia_hou",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.9409,
+      "scaffold_roc_auc_std": 0.013,
+      "scaffold_prc_auc_mean": 0.9808,
+      "scaffold_prc_auc_std": 0.0056,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.9089,
+      "random_roc_auc_std": 0.0346,
+      "random_prc_auc_mean": 0.981,
+      "random_prc_auc_std": 0.01,
+      "gap_roc_auc_random_minus_scaffold": -0.032,
+      "gap_prc_auc_random_minus_scaffold": 0.0002
+    },
+    {
+      "dataset": "lipophilicity_astrazeneca",
+      "task_type": "regression",
+      "n_seeds_scaffold": 5,
+      "scaffold_mae_mean": 0.4377,
+      "scaffold_mae_std": 0.0059,
+      "scaffold_r2_mean": 0.7581,
+      "scaffold_r2_std": 0.0062,
+      "scaffold_spearman_mean": 0.8599,
+      "scaffold_spearman_std": 0.0018,
+      "n_seeds_random": 5,
+      "random_mae_mean": 0.4337,
+      "random_mae_std": 0.0144,
+      "random_r2_mean": 0.7217,
+      "random_r2_std": 0.0684,
+      "random_spearman_mean": 0.8627,
+      "random_spearman_std": 0.0063,
+      "gap_mae_random_minus_scaffold": -0.004,
+      "gap_r2_random_minus_scaffold": -0.0364,
+      "gap_spearman_random_minus_scaffold": 0.0028
+    },
+    {
+      "dataset": "pgp_broccatelli",
+      "task_type": "classification",
+      "n_seeds_scaffold": 5,
+      "scaffold_roc_auc_mean": 0.9087,
+      "scaffold_roc_auc_std": 0.0039,
+      "scaffold_prc_auc_mean": 0.9118,
+      "scaffold_prc_auc_std": 0.0046,
+      "n_seeds_random": 5,
+      "random_roc_auc_mean": 0.924,
+      "random_roc_auc_std": 0.0216,
+      "random_prc_auc_mean": 0.9363,
+      "random_prc_auc_std": 0.0237,
+      "gap_roc_auc_random_minus_scaffold": 0.0153,
+      "gap_prc_auc_random_minus_scaffold": 0.0245
+    },
+    {
+      "dataset": "ppbr_az",
+      "task_type": "regression",
+      "n_seeds_scaffold": 5,
+      "scaffold_mae_mean": 8.0183,
+      "scaffold_mae_std": 0.1448,
+      "scaffold_r2_mean": 0.3574,
+      "scaffold_r2_std": 0.0284,
+      "scaffold_spearman_mean": 0.6474,
+      "scaffold_spearman_std": 0.0079,
+      "n_seeds_random": 5,
+      "random_mae_mean": 7.592,
+      "random_mae_std": 0.3306,
+      "random_r2_mean": 0.5715,
+      "random_r2_std": 0.0542,
+      "random_spearman_mean": 0.7314,
+      "random_spearman_std": 0.0333,
+      "gap_mae_random_minus_scaffold": -0.4263,
+      "gap_r2_random_minus_scaffold": 0.2141,
+      "gap_spearman_random_minus_scaffold": 0.084
+    },
+    {
+      "dataset": "vdss_lombardo",
+      "task_type": "regression",
+      "n_seeds_scaffold": 5,
+      "scaffold_mae_mean": 2.8539,
+      "scaffold_mae_std": 0.3468,
+      "scaffold_r2_mean": -0.0939,
+      "scaffold_r2_std": 0.2487,
+      "scaffold_spearman_mean": 0.4754,
+      "scaffold_spearman_std": 0.0379,
+      "n_seeds_random": 5,
+      "random_mae_mean": 4.3204,
+      "random_mae_std": 1.1463,
+      "random_r2_mean": -0.0671,
+      "random_r2_std": 0.403,
+      "random_spearman_mean": 0.5294,
+      "random_spearman_std": 0.0768,
+      "gap_mae_random_minus_scaffold": 1.4665,
+      "gap_r2_random_minus_scaffold": 0.0268,
+      "gap_spearman_random_minus_scaffold": 0.054
+    }
+  ],
+  "n_runs": 160,
+  "note": "Both arms use identical data, architecture, epochs and chemprop version. The only difference is how the test set was drawn: TDC's official scaffold split, or a uniform random split of the same molecules at the same sizes."
+}

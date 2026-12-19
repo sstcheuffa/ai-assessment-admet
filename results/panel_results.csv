@@ -1,0 +1,17 @@
+dataset,task_type,n_seeds_scaffold,scaffold_roc_auc_mean,scaffold_roc_auc_std,scaffold_prc_auc_mean,scaffold_prc_auc_std,n_seeds_random,random_roc_auc_mean,random_roc_auc_std,random_prc_auc_mean,random_prc_auc_std,gap_roc_auc_random_minus_scaffold,gap_prc_auc_random_minus_scaffold,scaffold_mae_mean,scaffold_mae_std,scaffold_r2_mean,scaffold_r2_std,scaffold_spearman_mean,scaffold_spearman_std,random_mae_mean,random_mae_std,random_r2_mean,random_r2_std,random_spearman_mean,random_spearman_std,gap_mae_random_minus_scaffold,gap_r2_random_minus_scaffold,gap_spearman_random_minus_scaffold
+bbb_martins,classification,5,0.8707,0.0061,0.9525,0.0026,5,0.9107,0.0139,0.9619,0.0096,0.04,0.0094,,,,,,,,,,,,,,,
+bioavailability_ma,classification,5,0.4623,0.0096,0.7648,0.0035,5,0.6433,0.064,0.8507,0.0148,0.181,0.0859,,,,,,,,,,,,,,,
+caco2_wang,regression,5,,,,,5,,,,,,,0.3177,0.0053,0.6998,0.0097,0.7979,0.0074,0.3336,0.0115,0.6949,0.0286,0.8126,0.0135,0.0159,-0.0049,0.0147
+clearance_hepatocyte_az,regression,5,,,,,5,,,,,,,34.8656,0.4601,0.0589,0.0191,0.3433,0.011,34.1919,2.5502,0.1765,0.0145,0.4727,0.0304,-0.6737,0.1176,0.1294
+clearance_microsome_az,regression,5,,,,,5,,,,,,,27.4991,1.0767,0.1279,0.0301,0.4509,0.0332,29.8083,2.5379,0.1977,0.0735,0.5088,0.0924,2.3092,0.0698,0.0579
+cyp2c9_substrate_carbonmangels,classification,5,0.6276,0.0042,0.3816,0.0049,5,0.5927,0.043,0.2533,0.0319,-0.0349,-0.1283,,,,,,,,,,,,,,,
+cyp2d6_substrate_carbonmangels,classification,5,0.7757,0.0053,0.6424,0.007,5,0.762,0.0235,0.5589,0.0729,-0.0137,-0.0835,,,,,,,,,,,,,,,
+cyp3a4_substrate_carbonmangels,classification,5,0.567,0.0033,0.634,0.0082,5,0.6389,0.035,0.656,0.0702,0.0719,0.022,,,,,,,,,,,,,,,
+dili,classification,5,0.9143,0.0046,0.8899,0.0079,5,0.8828,0.0338,0.882,0.0579,-0.0315,-0.0079,,,,,,,,,,,,,,,
+half_life_obach,regression,5,,,,,5,,,,,,,14.8235,2.892,-0.238,0.1526,0.1042,0.1294,24.1758,8.3388,-0.2034,0.5207,0.2807,0.0556,9.3523,0.0346,0.1765
+herg,classification,5,0.7756,0.0068,0.9002,0.0036,5,0.8163,0.0336,0.8682,0.0359,0.0407,-0.032,,,,,,,,,,,,,,,
+hia_hou,classification,5,0.9409,0.013,0.9808,0.0056,5,0.9089,0.0346,0.981,0.01,-0.032,0.0002,,,,,,,,,,,,,,,
+lipophilicity_astrazeneca,regression,5,,,,,5,,,,,,,0.4377,0.0059,0.7581,0.0062,0.8599,0.0018,0.4337,0.0144,0.7217,0.0684,0.8627,0.0063,-0.004,-0.0364,0.0028
+pgp_broccatelli,classification,5,0.9087,0.0039,0.9118,0.0046,5,0.924,0.0216,0.9363,0.0237,0.0153,0.0245,,,,,,,,,,,,,,,
+ppbr_az,regression,5,,,,,5,,,,,,,8.0183,0.1448,0.3574,0.0284,0.6474,0.0079,7.592,0.3306,0.5715,0.0542,0.7314,0.0333,-0.4263,0.2141,0.084
+vdss_lombardo,regression,5,,,,,5,,,,,,,2.8539,0.3468,-0.0939,0.2487,0.4754,0.0379,4.3204,1.1463,-0.0671,0.403,0.5294,0.0768,1.4665,0.0268,0.054
