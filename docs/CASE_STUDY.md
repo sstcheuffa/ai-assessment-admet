@@ -154,16 +154,118 @@ Full table for all 22 datasets: `results/shipped_model_eval.json`.
 single one gets worse. A uniform direction across 22 independent datasets is what
 memorisation looks like; it is not what sampling noise looks like.
 
-For scale, TDC's own architecture-matched baseline, *Chemprop-RDKit*, scores
+For scale, TDC's architecture-matched baseline *Chemprop-RDKit* scores
 **0.869 ± 0.027** AUROC on BBB_Martins under the official scaffold protocol
 ([TDC leaderboard](https://tdcommons.ai/benchmark/admet_group/07bbb/)). So for this
 one endpoint there are three different numbers in circulation — roughly 0.87 under
 the honest protocol, 0.900 in the shipped table, and 0.950 if you re-score the
 distributed model on the benchmark — and nothing in the package distinguishes them.
-(ADMET-AI itself does not appear on that leaderboard under its own name; the paper
-reports benchmark-group results in a supplementary table I was not able to
-retrieve, so Chemprop-RDKit is used here as the architecture-matched reference
-point, not as a stand-in for ADMET-AI's own submission.)
+
+That Chemprop-RDKit entry is not an architecture-matched *proxy* for ADMET-AI. It
+is ADMET-AI's own benchmark-group result, under a different name.
+
+> **Correction.** An earlier version of this report said that ADMET-AI did not
+> appear on the TDC leaderboard under its own name, and that the paper's
+> benchmark-group figures were in a supplementary table I had not been able to
+> retrieve — so it used Chemprop-RDKit as an architecture-matched *proxy*. That was
+> wrong. The section below is the corrected account, arrived at by going back for
+> the figures. I am leaving the correction visible rather than quietly editing it
+> out: an assessment that hides its own revisions is worth less than one that shows
+> them.
+
+### Where the paper's benchmark numbers actually live
+
+The paper cites its per-dataset benchmark-group results to a supplementary table
+that is not in the open-access full text. The numbers are, however, in a file the
+authors released themselves. `docs/reproduce.md` at tag `v_1.4.0` of the ADMET-AI
+repository tells the reader to download `TDC ADMET Results.xlsx` from a public
+Google Sheet and feed it to `scripts/plot_tdc_results.py`, which is the script that
+draws the paper's TDC figures. I downloaded that workbook (26 sheets, 80,443 bytes)
+and read it.
+
+Two things in it settle the question.
+
+**First, "Chemprop-RDKit" is the name ADMET-AI is benchmarked under.** The
+workbook's summary sheets carry columns `Leaderboard Mean` and
+`Leaderboard Standard Deviation`, and for **all 22 datasets** those values are
+identical, to the digit, to the TDC leaderboard's *Chemprop-RDKit* entry — which is
+submitted by Kyle Swanson, ADMET-AI's first author. The plotting script makes it
+explicit; at line 80 it renames the model before drawing:
+
+```python
+model_to_new_name = {
+    "Chemprop-RDKit": "ADMET-AI",
+    ...
+}
+```
+
+That is the whole answer to "why is ADMET-AI not on the leaderboard". It is on the
+leaderboard, under the name of the architecture it uses. The paper's own text
+agrees: it describes the benchmark arm as "one Chemprop-RDKit model per each of the
+five train/validation/test splits".
+
+**Second, the ensemble figure is not on the leaderboard at all.** The workbook has a
+separate `Leaderboard Ensemble` column — one figure per dataset, no ±. The plotting
+script maps `Leaderboard Mean` → `Single` and `Leaderboard Ensemble` → `Ensemble`
+(lines 254–256), so this is the paper's single-versus-ensemble comparison. The
+ensemble is the better figure on **20 of 22** datasets, equal on 1 (HIA_Hou) and
+worse on 1 (CYP2C9_Substrate). It is also the configuration ADMET-AI actually
+ships. No leaderboard entry corresponds to it.
+
+### The authors' reported figures beside mine
+
+Every column below is a real measurement: the first two are read out of the
+authors' released workbook, the third is my re-score of the distributed
+checkpoints, the fourth is the mean of my own five-seed scaffold runs.
+
+| Dataset | Metric | Authors, single model | Authors, ensemble | Shipped checkpoints re-scored | My scaffold runs (5 seeds) |
+|---|---|---|---|---|---|
+| Caco2_Wang | MAE | 0.330 ± 0.024 | 0.318 | 0.218 | 0.318 ± 0.005 |
+| Lipophilicity_AstraZeneca | MAE | 0.467 ± 0.006 | 0.456 | 0.291 | 0.438 ± 0.006 |
+| Solubility_AqSolDB | MAE | 0.761 ± 0.025 | 0.729 | 0.537 | — |
+| PPBR_AZ | MAE | 8.288 ± 0.173 | 8.095 | 5.676 | 8.018 ± 0.145 |
+| VDss_Lombardo | Spearman | 0.389 ± 0.075 | 0.448 | 0.478 | 0.475 ± 0.038 |
+| Clearance_Hepatocyte_AZ | Spearman | 0.430 ± 0.021 | 0.435 | 0.673 | 0.343 ± 0.011 |
+| Clearance_Microsome_AZ | Spearman | 0.599 ± 0.025 | 0.618 | 0.758 | 0.451 ± 0.033 |
+| Half_Life_Obach | Spearman | 0.239 ± 0.019 | 0.244 | 0.449 | 0.104 ± 0.129 |
+| LD50_Zhu | MAE | 0.625 ± 0.022 | 0.609 | 0.336 | — |
+| Bioavailability_Ma | AUROC | 0.667 ± 0.068 | 0.692 | 0.841 | 0.462 ± 0.010 |
+| HIA_Hou | AUROC | 0.981 ± 0.002 | 0.981 | 0.999 | 0.941 ± 0.013 |
+| Pgp_Broccatelli | AUROC | 0.886 ± 0.016 | 0.890 | 0.965 | 0.909 ± 0.004 |
+| BBB_Martins | AUROC | 0.869 ± 0.027 | 0.912 | 0.950 | 0.871 ± 0.006 |
+| CYP2C9_Substrate_CarbonMangels | AUPRC | 0.400 ± 0.008 | 0.395 | 0.568 | 0.382 ± 0.005 |
+| CYP2C9_Veith | AUPRC | 0.777 ± 0.003 | 0.786 | 0.871 | — |
+| CYP2D6_Substrate_CarbonMangels | AUPRC | 0.686 ± 0.031 | 0.710 | 0.790 | 0.642 ± 0.007 |
+| CYP2D6_Veith | AUPRC | 0.673 ± 0.007 | 0.688 | 0.805 | — |
+| CYP3A4_Substrate_CarbonMangels | AUROC | 0.619 ± 0.030 | 0.637 | 0.751 | 0.567 ± 0.003 |
+| CYP3A4_Veith | AUPRC | 0.876 ± 0.003 | 0.883 | 0.931 | — |
+| AMES | AUROC | 0.850 ± 0.004 | 0.862 | 0.930 | — |
+| DILI | AUROC | 0.887 ± 0.011 | 0.896 | 0.956 | 0.914 ± 0.005 |
+| hERG | AUROC | 0.840 ± 0.007 | 0.846 | 0.911 | 0.776 ± 0.007 |
+
+Machine-readable: `results/authors_reported_comparison.json`.
+
+Three things to take from the table.
+
+* **The re-score is more optimistic than the authors' ensemble figure on all 22
+  datasets.** That is the same uniform direction reported above, now measured
+  against the authors' best published number rather than the shipped table. It is
+  the strongest single piece of evidence that the re-score reflects memorisation.
+* **My scaffold runs are not a replication, and the gap shows why.** They land
+  within a few points on the structural endpoints — Caco2 0.318 vs 0.330,
+  PPBR 8.018 vs 8.288, BBB 0.871 vs 0.869, Pgp 0.909 vs 0.886, DILI 0.914 vs
+  0.887 — but fall well short on the rank-correlation endpoints
+  (Clearance_Microsome 0.451 vs 0.599, Half_Life 0.104 vs 0.239) and on
+  Bioavailability_Ma (0.462 vs 0.667). Across the 16 datasets I ran, mine are
+  better on 7 and worse on 9. The known difference is the feature set: the authors'
+  entry is Chemprop-**RDKit**, chemprop v1 with 200 RDKit 2D descriptors appended,
+  while my panel is plain Chemprop 2.2.2 with no descriptor features. My runs
+  answer a different question — how much of a headline number is the split
+  (Finding 4) — and they are internally controlled for that. They are not a
+  reproduction attempt of the paper's figures, and I do not present them as one.
+* **The ± in the published figures is still the across-split ±**, not a
+  cross-validation interval. That is Finding 2, and the workbook does not change
+  it.
 
 ### A second, quieter mismatch
 
@@ -331,10 +433,12 @@ Partly, and the honest answer has three parts.
   instead, which is the more useful result.
 * The **inference artefact** reproduces exactly across environments.
 * The **benchmark-group numbers** I regenerated myself under the official protocol
-  — see Finding 4. These are my own runs with chemprop 2.2.2, not a replication of
-  the paper's v1 chemprop-RDKit runs, and the paper's own per-dataset table was in
-  a supplementary file I could not retrieve, so I cannot claim to have reproduced
-  or failed to reproduce it.
+  — see Finding 4. I did retrieve the authors' own per-dataset figures, from the
+  results workbook their reproduction guide points to, and the comparison is in
+  Finding 1. My runs are plain Chemprop 2.2.2 single-task models where theirs are
+  Chemprop-RDKit, so the two are not the same experiment and I do not claim to have
+  reproduced or failed to reproduce their table. What I can now state exactly is
+  the size of the gap, dataset by dataset.
 
 ---
 
@@ -726,4 +830,7 @@ file under `results/`:
   <https://tdcommons.ai/benchmark/admet_group/overview/>
 - TDC BBB_Martins leaderboard.
   <https://tdcommons.ai/benchmark/admet_group/07bbb/>
+- ADMET-AI authors' released results workbook, `TDC ADMET Results.xlsx`, linked from
+  `docs/reproduce.md` at tag `v_1.4.0` of the ADMET-AI repository.
+  <https://docs.google.com/spreadsheets/d/1bh9FEHqhbfHKF-Nxjad0Cpy2p5ztH__p0pijB43yc94/edit>
 - Chemprop. <https://github.com/chemprop/chemprop>

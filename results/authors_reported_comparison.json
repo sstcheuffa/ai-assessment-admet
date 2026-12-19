@@ -1,0 +1,280 @@
+{
+  "workbook": "/tmp/TDC_ADMET_Results.xlsx",
+  "chemprop_rdkit_cross_check": {
+    "datasets_checked": 22,
+    "mismatches": []
+  },
+  "summary": {
+    "ensemble_vs_single_model": {
+      "better": 20,
+      "equal": 1,
+      "worse": 1
+    },
+    "rescored_more_optimistic_than_authors_ensemble": 22,
+    "datasets_with_a_rescore": 22
+  },
+  "datasets": [
+    {
+      "dataset": "Caco2_Wang",
+      "our_key": "caco2_wang",
+      "metric": "MAE",
+      "authors_single_model": 0.33,
+      "authors_single_model_std": 0.024,
+      "authors_ensemble": 0.318,
+      "our_shipped_checkpoints_on_official_test": 0.2177,
+      "our_scaffold_mean": 0.3177,
+      "our_scaffold_std": 0.0053,
+      "our_random_mean": 0.3336,
+      "our_random_std": 0.0115
+    },
+    {
+      "dataset": "Lipophilicity_AstraZeneca",
+      "our_key": "lipophilicity_astrazeneca",
+      "metric": "MAE",
+      "authors_single_model": 0.467,
+      "authors_single_model_std": 0.006,
+      "authors_ensemble": 0.456,
+      "our_shipped_checkpoints_on_official_test": 0.2914,
+      "our_scaffold_mean": 0.4377,
+      "our_scaffold_std": 0.0059,
+      "our_random_mean": 0.4337,
+      "our_random_std": 0.0144
+    },
+    {
+      "dataset": "Solubility_AqSolDB",
+      "our_key": "solubility_aqsoldb",
+      "metric": "MAE",
+      "authors_single_model": 0.761,
+      "authors_single_model_std": 0.025,
+      "authors_ensemble": 0.729,
+      "our_shipped_checkpoints_on_official_test": 0.537
+    },
+    {
+      "dataset": "PPBR_AZ",
+      "our_key": "ppbr_az",
+      "metric": "MAE",
+      "authors_single_model": 8.288,
+      "authors_single_model_std": 0.173,
+      "authors_ensemble": 8.095,
+      "our_shipped_checkpoints_on_official_test": 5.6757,
+      "our_scaffold_mean": 8.0183,
+      "our_scaffold_std": 0.1448,
+      "our_random_mean": 7.592,
+      "our_random_std": 0.3306
+    },
+    {
+      "dataset": "VDss_Lombardo",
+      "our_key": "vdss_lombardo",
+      "metric": "Spearman",
+      "authors_single_model": 0.389,
+      "authors_single_model_std": 0.075,
+      "authors_ensemble": 0.448,
+      "our_shipped_checkpoints_on_official_test": 0.4777,
+      "our_scaffold_mean": 0.4754,
+      "our_scaffold_std": 0.0379,
+      "our_random_mean": 0.5294,
+      "our_random_std": 0.0768
+    },
+    {
+      "dataset": "Clearance_Hepatocyte_AZ",
+      "our_key": "clearance_hepatocyte_az",
+      "metric": "Spearman",
+      "authors_single_model": 0.43,
+      "authors_single_model_std": 0.021,
+      "authors_ensemble": 0.435,
+      "our_shipped_checkpoints_on_official_test": 0.6727,
+      "our_scaffold_mean": 0.3433,
+      "our_scaffold_std": 0.011,
+      "our_random_mean": 0.4727,
+      "our_random_std": 0.0304
+    },
+    {
+      "dataset": "Clearance_Microsome_AZ",
+      "our_key": "clearance_microsome_az",
+      "metric": "Spearman",
+      "authors_single_model": 0.599,
+      "authors_single_model_std": 0.025,
+      "authors_ensemble": 0.618,
+      "our_shipped_checkpoints_on_official_test": 0.7582,
+      "our_scaffold_mean": 0.4509,
+      "our_scaffold_std": 0.0332,
+      "our_random_mean": 0.5088,
+      "our_random_std": 0.0924
+    },
+    {
+      "dataset": "Half_Life_Obach",
+      "our_key": "half_life_obach",
+      "metric": "Spearman",
+      "authors_single_model": 0.239,
+      "authors_single_model_std": 0.019,
+      "authors_ensemble": 0.244,
+      "our_shipped_checkpoints_on_official_test": 0.4487,
+      "our_scaffold_mean": 0.1042,
+      "our_scaffold_std": 0.1294,
+      "our_random_mean": 0.2807,
+      "our_random_std": 0.0556
+    },
+    {
+      "dataset": "LD50_Zhu",
+      "our_key": "ld50_zhu",
+      "metric": "MAE",
+      "authors_single_model": 0.625,
+      "authors_single_model_std": 0.022,
+      "authors_ensemble": 0.609,
+      "our_shipped_checkpoints_on_official_test": 0.3361
+    },
+    {
+      "dataset": "Bioavailability_Ma",
+      "our_key": "bioavailability_ma",
+      "metric": "AUROC",
+      "authors_single_model": 0.667,
+      "authors_single_model_std": 0.068,
+      "authors_ensemble": 0.692,
+      "our_shipped_checkpoints_on_official_test": 0.8407,
+      "our_scaffold_mean": 0.4623,
+      "our_scaffold_std": 0.0096,
+      "our_random_mean": 0.6433,
+      "our_random_std": 0.064
+    },
+    {
+      "dataset": "HIA_Hou",
+      "our_key": "hia_hou",
+      "metric": "AUROC",
+      "authors_single_model": 0.981,
+      "authors_single_model_std": 0.002,
+      "authors_ensemble": 0.981,
+      "our_shipped_checkpoints_on_official_test": 0.9988,
+      "our_scaffold_mean": 0.9409,
+      "our_scaffold_std": 0.013,
+      "our_random_mean": 0.9089,
+      "our_random_std": 0.0346
+    },
+    {
+      "dataset": "Pgp_Broccatelli",
+      "our_key": "pgp_broccatelli",
+      "metric": "AUROC",
+      "authors_single_model": 0.886,
+      "authors_single_model_std": 0.016,
+      "authors_ensemble": 0.89,
+      "our_shipped_checkpoints_on_official_test": 0.9651,
+      "our_scaffold_mean": 0.9087,
+      "our_scaffold_std": 0.0039,
+      "our_random_mean": 0.924,
+      "our_random_std": 0.0216
+    },
+    {
+      "dataset": "BBB_Martins",
+      "our_key": "bbb_martins",
+      "metric": "AUROC",
+      "authors_single_model": 0.869,
+      "authors_single_model_std": 0.027,
+      "authors_ensemble": 0.912,
+      "our_shipped_checkpoints_on_official_test": 0.9504,
+      "our_scaffold_mean": 0.8707,
+      "our_scaffold_std": 0.0061,
+      "our_random_mean": 0.9107,
+      "our_random_std": 0.0139
+    },
+    {
+      "dataset": "CYP2C9_Substrate_CarbonMangels",
+      "our_key": "cyp2c9_substrate_carbonmangels",
+      "metric": "AUPRC",
+      "authors_single_model": 0.4,
+      "authors_single_model_std": 0.008,
+      "authors_ensemble": 0.395,
+      "our_shipped_checkpoints_on_official_test": 0.5684,
+      "our_scaffold_mean": 0.3816,
+      "our_scaffold_std": 0.0049,
+      "our_random_mean": 0.2533,
+      "our_random_std": 0.0319
+    },
+    {
+      "dataset": "CYP2C9_Veith",
+      "our_key": "cyp2c9_veith",
+      "metric": "AUPRC",
+      "authors_single_model": 0.777,
+      "authors_single_model_std": 0.003,
+      "authors_ensemble": 0.786,
+      "our_shipped_checkpoints_on_official_test": 0.8709
+    },
+    {
+      "dataset": "CYP2D6_Substrate_CarbonMangels",
+      "our_key": "cyp2d6_substrate_carbonmangels",
+      "metric": "AUPRC",
+      "authors_single_model": 0.686,
+      "authors_single_model_std": 0.031,
+      "authors_ensemble": 0.71,
+      "our_shipped_checkpoints_on_official_test": 0.7905,
+      "our_scaffold_mean": 0.6424,
+      "our_scaffold_std": 0.007,
+      "our_random_mean": 0.5589,
+      "our_random_std": 0.0729
+    },
+    {
+      "dataset": "CYP2D6_Veith",
+      "our_key": "cyp2d6_veith",
+      "metric": "AUPRC",
+      "authors_single_model": 0.673,
+      "authors_single_model_std": 0.007,
+      "authors_ensemble": 0.688,
+      "our_shipped_checkpoints_on_official_test": 0.8052
+    },
+    {
+      "dataset": "CYP3A4_Substrate_CarbonMangels",
+      "our_key": "cyp3a4_substrate_carbonmangels",
+      "metric": "AUROC",
+      "authors_single_model": 0.619,
+      "authors_single_model_std": 0.03,
+      "authors_ensemble": 0.637,
+      "our_shipped_checkpoints_on_official_test": 0.7509,
+      "our_scaffold_mean": 0.567,
+      "our_scaffold_std": 0.0033,
+      "our_random_mean": 0.6389,
+      "our_random_std": 0.035
+    },
+    {
+      "dataset": "CYP3A4_Veith",
+      "our_key": "cyp3a4_veith",
+      "metric": "AUPRC",
+      "authors_single_model": 0.876,
+      "authors_single_model_std": 0.003,
+      "authors_ensemble": 0.883,
+      "our_shipped_checkpoints_on_official_test": 0.9311
+    },
+    {
+      "dataset": "AMES",
+      "our_key": "ames",
+      "metric": "AUROC",
+      "authors_single_model": 0.85,
+      "authors_single_model_std": 0.004,
+      "authors_ensemble": 0.862,
+      "our_shipped_checkpoints_on_official_test": 0.9303
+    },
+    {
+      "dataset": "DILI",
+      "our_key": "dili",
+      "metric": "AUROC",
+      "authors_single_model": 0.887,
+      "authors_single_model_std": 0.011,
+      "authors_ensemble": 0.896,
+      "our_shipped_checkpoints_on_official_test": 0.9557,
+      "our_scaffold_mean": 0.9143,
+      "our_scaffold_std": 0.0046,
+      "our_random_mean": 0.8828,
+      "our_random_std": 0.0338
+    },
+    {
+      "dataset": "hERG",
+      "our_key": "herg",
+      "metric": "AUROC",
+      "authors_single_model": 0.84,
+      "authors_single_model_std": 0.007,
+      "authors_ensemble": 0.846,
+      "our_shipped_checkpoints_on_official_test": 0.9115,
+      "our_scaffold_mean": 0.7756,
+      "our_scaffold_std": 0.0068,
+      "our_random_mean": 0.8163,
+      "our_random_std": 0.0336
+    }
+  ]
+}
